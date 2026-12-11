@@ -1,0 +1,836 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>桃園流</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><style>html{background:#faf7f3}body{background:#faf7f3;color:#39342f}a[href="../../projects.html"],a[href="../../index.html"]{color:#39342f!important;background:#e9ded7!important;border-radius:24px!important;padding:8px 16px!important;text-decoration:none!important}</style><style>body{background:linear-gradient(135deg,#f9e0ed,#e7daf7 55%,#d9ebfa) fixed !important;min-height:100vh} .backlink{background:linear-gradient(120deg,#f5d0e4,#d4e9f9)!important;border-radius:24px}</style><style>html{min-height:100%;background:radial-gradient(ellipse at 0% 0%,#f5cfe3,transparent 55%),radial-gradient(ellipse at 100% 10%,#c5ddf8,transparent 55%),linear-gradient(145deg,#f5e9f5,#e2d8f5);background-attachment:fixed}body{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:clamp(16px,4vw,48px)!important;box-shadow:0 12px 38px #51457512;color:#34334c!important;box-sizing:border-box} </style></head><body><a href="../../projects.html" style="display:block;margin:16px 0;color:#75699e">← 返回個人作品集</a><article class="page sans" id="3f6a3e84-2819-8014-8bac-dafa50739b55"><header><h1 class="page-title" dir="auto">桃園流</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><details class="toggle" dir="auto" id="3f6a3e84-2819-802d-a189-ca04a95db4fe" open=""><summary>討論markdown</summary><div class="indented"><h1 class="" dir="auto" id="3f6a3e84-2819-80f8-987e-e6739a7dfdfd">2026 台灣設計展｜青埔展區看展筆記</h1><blockquote class="" dir="auto" id="3f6a3e84-2819-8088-b91c-c5f372a0751b"><strong>看展目的：</strong><p class="" dir="auto" id="3f6a3e84-2819-8014-b11d-d6f4b48ab4b8">不是單純參觀，而是以「品牌設計／Logo 創意」的角度觀察展覽，學習如何將一個抽象概念轉換成 <strong>Logo、視覺識別、空間、材料、互動與完整的品牌體驗</strong>。</p></blockquote><hr dir="auto" id="3f6a3e84-2819-80fd-a3c9-df5d33a8c9bc"/><h1 class="" dir="auto" id="3f6a3e84-2819-80e1-bbce-e6b584ec3d73">一、這次看展的核心學習方向</h1><p class="" dir="auto" id="3f6a3e84-2819-8057-a755-ed26bb888beb">目前正在學習 Logo／品牌設計，因此看展時不要只問：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8080-ac81-ed39d131d33c">「這個展覽好不好看？」</blockquote><p class="" dir="auto" id="3f6a3e84-2819-8035-b9af-f4398ee5fa99">而是要進一步問：</p><h3 class="" dir="auto" id="3f6a3e84-2819-80ff-8747-e1ad6fb6efa6">① 品牌是怎麼被建立的？</h3><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8068-91cd-f3468ad5ccc3"><li style="list-style-type:disc">Logo</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80aa-85e0-f53e0ec02e4f"><li style="list-style-type:disc">色彩</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8008-b12f-e591a8cdd0e8"><li style="list-style-type:disc">字體</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-805e-83d3-f994c703e5af"><li style="list-style-type:disc">圖像</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8022-bd0d-d784bddda6a4"><li style="list-style-type:disc">主視覺</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8074-bcd5-dab60830e747"><li style="list-style-type:disc">空間</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8022-94fd-f89c8db97160"><li style="list-style-type:disc">展場動線</li></ul><h3 class="" dir="auto" id="3f6a3e84-2819-80c8-bae1-eae50a0d1f26">② 抽象概念怎麼變成設計？</h3><p class="" dir="auto" id="3f6a3e84-2819-80bc-a078-fa117dc5e3d7">例如：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80c8-8b7b-c316c3f73401">「永續」<p class="" dir="auto" id="3f6a3e84-2819-80c1-9429-c736e3dab91d">↓</p><p class="" dir="auto" id="3f6a3e84-2819-8074-aa54-c633e218ac7d">材料、互動、數據、空間</p><p class="" dir="auto" id="3f6a3e84-2819-80ac-b9b6-fcee7b369728">↓</p><p class="" dir="auto" id="3f6a3e84-2819-80f6-afbc-d861a6e14361">觀眾真正感受到「永續」</p></blockquote><h3 class="" dir="auto" id="3f6a3e84-2819-8040-a1d2-f20b679aa4e9">③ 設計是為誰而做？</h3><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80ad-8a5f-e8b802a0ca1a"><li style="list-style-type:disc">觀眾是誰？</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8091-b4f9-c4c1fcc4fa4d"><li style="list-style-type:disc">他們需要什麼？</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8089-a6dc-d0214c5150f9"><li style="list-style-type:disc">設計如何回應人的需求？</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-806e-85a6-db571619310f"><li style="list-style-type:disc">有沒有經過田調、訪談或使用者研究？</li></ul><h3 class="" dir="auto" id="3f6a3e84-2819-8051-84a8-e54a5a63ed0e">④ Logo 是否延伸成完整的品牌體驗？</h3><p class="" dir="auto" id="3f6a3e84-2819-80a3-9fa8-e51c094e98f7">不要只看 Logo 本身，而要觀察：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-808c-ad51-f1b335868f98"><strong>Logo → 視覺 → 空間 → 互動 → 服務 → 使用者體驗</strong></blockquote><hr dir="auto" id="3f6a3e84-2819-80b4-9d88-d2a290683a1b"/><h1 class="" dir="auto" id="3f6a3e84-2819-808e-ad77-d65f83bac67c">二、推薦看展動線</h1><h2 class="" dir="auto" id="3f6a3e84-2819-80ce-b196-f39cb079fba4">⭐ 最推薦順序</h2><p class="" dir="auto" id="3f6a3e84-2819-8012-99e0-c084fac3c8b2"><strong>A1 → A13 → A11 → A9 → A2 → 休息 → 三展比較</strong></p><p class="" dir="auto" id="3f6a3e84-2819-80c0-85af-f07e64ad5c65">其中：</p><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80d9-8788-dc8a84f432d5"><li style="list-style-type:disc">⭐ A13：城市品牌</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8058-9876-ed7e9e1f3785"><li style="list-style-type:disc">⭐⭐⭐ A11：人 × 城市 × 文化</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80bc-be87-ed0a14ec8f72"><li style="list-style-type:disc">⭐⭐⭐ A9：概念轉譯 × 永續 × 視覺設計</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80d5-995c-f77b5843d635"><li style="list-style-type:disc">⭐⭐⭐ A2：城市未來 × 沉浸式體驗</li></ul><h3 class="" dir="auto" id="3f6a3e84-2819-803d-abfb-f1656309df0a">為什麼這樣排？</h3><p class="" dir="auto" id="3f6a3e84-2819-807d-b80a-db3a0b940a73">可以形成一條完整的設計思考：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8044-bbcc-db056c333706"><strong>A13：城市是什麼？</strong><p class="" dir="auto" id="3f6a3e84-2819-806e-9ad4-e2e51cc505d0">↓</p><p class="" dir="auto" id="3f6a3e84-2819-8074-ab85-f216487b8b4f"><strong>A11：為誰設計？</strong></p><p class="" dir="auto" id="3f6a3e84-2819-8057-ab81-e01426cccbd6">↓</p><p class="" dir="auto" id="3f6a3e84-2819-8029-84c0-f1551267a12a"><strong>A9：如何把概念設計出來？</strong></p><p class="" dir="auto" id="3f6a3e84-2819-804b-b3a1-c2daba1b9eee">↓</p><p class="" dir="auto" id="3f6a3e84-2819-8042-bef6-d12a7e7124b1"><strong>A2：如何讓人真正體驗？</strong></p></blockquote><hr dir="auto" id="3f6a3e84-2819-804f-9d07-da1987dd5f46"/><h1 class="" dir="auto" id="3f6a3e84-2819-8086-a8c4-eadd5ca7b0ee">三、半日完整行程</h1><table class="simple-table" dir="ltr" id="3f6a3e84-2819-8005-a5b1-e377a3349a2a"><thead class="simple-table-header"><tr dir="ltr" id="3f6a3e84-2819-80c3-929e-dbcbe8774160"><th class="simple-table-header-color simple-table-header" id="Daig">時間</th><th class="simple-table-header-color simple-table-header" id="W_;=">展區</th><th class="simple-table-header-color simple-table-header" id="TNJI">停留時間</th><th class="simple-table-header-color simple-table-header" id="pzuF">主要任務</th></tr></thead><tbody><tr dir="ltr" id="3f6a3e84-2819-806d-9548-cb41cb4aa6e0"><td class="" id="Daig">10:30–10:50</td><td class="" id="W_;=">A1</td><td class="" id="TNJI">20 分鐘</td><td class="" id="pzuF">建立整體展覽印象</td></tr><tr dir="ltr" id="3f6a3e84-2819-8068-949c-e5fb0992068f"><td class="" id="Daig">10:50–11:30</td><td class="" id="W_;=">A13</td><td class="" id="TNJI">40 分鐘</td><td class="" id="pzuF">觀察城市品牌與識別</td></tr><tr dir="ltr" id="3f6a3e84-2819-80ff-9272-c784ca7f63f3"><td class="" id="Daig">11:30–12:20</td><td class="" id="W_;="><strong>A11</strong></td><td class="" id="TNJI"><strong>50 分鐘</strong></td><td class="" id="pzuF">觀察人、文化、田調與設計</td></tr><tr dir="ltr" id="3f6a3e84-2819-802b-b4d4-d77754e120c4"><td class="" id="Daig">12:20–13:10</td><td class="" id="W_;="><strong>A9</strong></td><td class="" id="TNJI"><strong>50 分鐘</strong></td><td class="" id="pzuF">觀察永續、數據、材料與概念轉譯</td></tr><tr dir="ltr" id="3f6a3e84-2819-8026-8744-e15edafef914"><td class="" id="Daig">13:10–13:55</td><td class="" id="W_;="><strong>A2</strong></td><td class="" id="TNJI"><strong>45 分鐘</strong></td><td class="" id="pzuF">沉浸式體驗與城市品牌</td></tr><tr dir="ltr" id="3f6a3e84-2819-80ad-8161-c71ac240ddcf"><td class="" id="Daig">13:55–14:15</td><td class="" id="W_;=">☕ 休息</td><td class="" id="TNJI">20 分鐘</td><td class="" id="pzuF">整理照片與筆記</td></tr><tr dir="ltr" id="3f6a3e84-2819-8061-b5ea-d970906482f7"><td class="" id="Daig">14:15–14:35</td><td class="" id="W_;=">📝 討論</td><td class="" id="TNJI">20 分鐘</td><td class="" id="pzuF">三個展區比較</td></tr><tr dir="ltr" id="3f6a3e84-2819-8036-91a6-cc46cb40d18d"><td class="" id="Daig">14:35 左右</td><td class="" id="W_;=">離開</td><td class="" id="TNJI">—</td><td class="" id="pzuF">—</td></tr></tbody></table><blockquote class="" dir="auto" id="3f6a3e84-2819-80fa-bb61-d613e5f6d4b7">如果時間不足，建議<strong>縮短 A1、A13，不要犧牲 A11、A9、A2 的時間</strong>。</blockquote><hr dir="auto" id="3f6a3e84-2819-8005-b1cd-f4b922ade411"/><h1 class="" dir="auto" id="3f6a3e84-2819-80ec-a4e2-f67171e6af97">四、A13｜城市品牌</h1><h2 class="" dir="auto" id="3f6a3e84-2819-802b-b45e-df636e8d65fd">核心概念</h2><p class="" dir="auto" id="3f6a3e84-2819-80c2-b6ac-d94af38685f0">A13 適合當作這次看展的「城市品牌入門」。</p><p class="" dir="auto" id="3f6a3e84-2819-80eb-8bba-d7153a4f888f">重點不是單純看桃園有哪些特色，而是觀察：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80e8-9f12-f64497960b70"><strong>一個城市如何被轉換成一套可以被辨識的品牌語言？</strong></blockquote><hr dir="auto" id="3f6a3e84-2819-80f0-8db2-d17498244e8a"/><h2 class="" dir="auto" id="3f6a3e84-2819-8043-997d-e038bfe2272a">👀 需要仔細看</h2><h3 class="" dir="auto" id="3f6a3e84-2819-80dc-8eb1-e64be6c1ef42">視覺</h3><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8067-9d37-f13c07d654c7"><li style="list-style-type:disc">Logo</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8019-ab67-d5f961e2be58"><li style="list-style-type:disc">主視覺</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8096-af5e-c25a280510cc"><li style="list-style-type:disc">色彩</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8019-b6bd-cc002ac085a0"><li style="list-style-type:disc">字體</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8082-985e-c40f85ca55c0"><li style="list-style-type:disc">圖像</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-801d-a47a-ef00da20a9ba"><li style="list-style-type:disc">圖形系統</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80bb-bb55-f63565f8f89c"><li style="list-style-type:disc">是否有重複出現的視覺元素</li></ul><h3 class="" dir="auto" id="3f6a3e84-2819-8064-ac2c-f1aa083a9246">城市元素</h3><p class="" dir="auto" id="3f6a3e84-2819-80ff-8ed8-eb519f8f8592">注意桃園的：</p><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-804c-8e97-d743711fc041"><li style="list-style-type:disc">地方特色</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-802b-a77a-f9ef5c3046ea"><li style="list-style-type:disc">人文</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-800b-b5a9-f85f6a0a9618"><li style="list-style-type:disc">產業</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-808a-997d-e63b7323c82d"><li style="list-style-type:disc">文化</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80c9-ba95-d2f5167806a4"><li style="list-style-type:disc">城市生活</li></ul><p class="" dir="auto" id="3f6a3e84-2819-80e6-9351-f78aa706a8e6">如何被轉化成設計。</p><hr dir="auto" id="3f6a3e84-2819-806e-9407-e98b413b3192"/><h2 class="" dir="auto" id="3f6a3e84-2819-8057-98a3-c7464ef2c4b3">💬 可以討論</h2><ol class="numbered-list" dir="auto" id="3f6a3e84-2819-8062-aeaf-c9cd8e2a0d52" start="1" type="1"><li>如果桃園是一個品牌，它的「品牌個性」是什麼？</li></ol><ol class="numbered-list" dir="auto" id="3f6a3e84-2819-80b7-afe5-df6ab23bc0b6" start="2" type="1"><li>哪些元素最能代表桃園？</li></ol><ol class="numbered-list" dir="auto" id="3f6a3e84-2819-80d3-8202-f626f5adbaea" start="3" type="1"><li>城市品牌如何避免變成普通的觀光 Logo？</li></ol><ol class="numbered-list" dir="auto" id="3f6a3e84-2819-8041-8a4b-cbc4c5cd9cf4" start="4" type="1"><li>「地方特色」要怎麼轉化才不會太俗套？</li></ol><ol class="numbered-list" dir="auto" id="3f6a3e84-2819-80d8-bcd2-fb4318dd69d7" start="5" type="1"><li>如果讓我們重新設計桃園 Logo，我們會選什麼元素？</li></ol><hr dir="auto" id="3f6a3e84-2819-8048-b24f-f771f6694179"/><h1 class="" dir="auto" id="3f6a3e84-2819-80cb-bd5b-f8e017fe167e">五、A11｜文化 Well-being・＿＿生成中</h1><h2 class="" dir="auto" id="3f6a3e84-2819-8063-83ac-f496dfe3f043">⭐ 建議停留：40–50 分鐘</h2><p class="" dir="auto" id="3f6a3e84-2819-8053-bc4f-e1f5695d3a17">這是很值得你們深入看的展區。</p><h3 class="" dir="auto" id="3f6a3e84-2819-80ce-be43-d3bf454eb77b">核心概念</h3><p class="" dir="auto" id="3f6a3e84-2819-80b0-81cd-ed4ffbc47ebd">A11 關注的是：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8041-9631-fad6a7b87246"><strong>人 × 城市 × 文化 × 日常生活</strong></blockquote><p class="" dir="auto" id="3f6a3e84-2819-8068-90c3-cdd728552bcb">「生成中」的概念也很重要。</p><p class="" dir="auto" id="3f6a3e84-2819-80a9-9b04-f50744899b98">它不是把桃園當成一個已經完成的城市，而是認為：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80d0-931d-da9e2a3e8e7f">城市會因為人的生活、移動、文化與交流持續變化。</blockquote><hr dir="auto" id="3f6a3e84-2819-8074-b696-c16b8ef39ada"/><h1 class="" dir="auto" id="3f6a3e84-2819-8072-92b4-c28f788704a8">A11 要怎麼看？</h1><h2 class="" dir="auto" id="3f6a3e84-2819-8058-b422-dd3aa19ae87a">第一階段｜5 分鐘</h2><h3 class="" dir="auto" id="3f6a3e84-2819-800c-972b-f102b35ea14e">❌ 先不要看文字</h3><p class="" dir="auto" id="3f6a3e84-2819-801b-b34e-ef67df43ea8e">直接走進去。</p><p class="" dir="auto" id="3f6a3e84-2819-80d6-806c-d8b4eaabbc55">觀察：</p><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8076-b6af-da91ea36efa8"><li style="list-style-type:disc">第一眼看到什麼？</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-809c-96cc-e7c3c819eec9"><li style="list-style-type:disc">顏色是什麼？</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8066-8198-e79a1614a732"><li style="list-style-type:disc">空間感如何？</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80b6-99ee-dc0df10f4242"><li style="list-style-type:disc">哪些圖像最吸引你？</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80a4-9fb2-cefa3b5d3bc0"><li style="list-style-type:disc">動線如何引導你？</li></ul><p class="" dir="auto" id="3f6a3e84-2819-801b-8c72-d7faa6b96895">思考：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80b4-886e-ff3e39109dac">如果我不知道這個展覽在講什麼，我會怎麼形容它？</blockquote><hr dir="auto" id="3f6a3e84-2819-8062-a52c-ca3ea5c67c0f"/><h2 class="" dir="auto" id="3f6a3e84-2819-805b-9620-df0a14aaf8cf">第二階段｜15 分鐘</h2><p class="" dir="auto" id="3f6a3e84-2819-803f-b28b-ed55c370ac72">開始閱讀展覽內容。</p><p class="" dir="auto" id="3f6a3e84-2819-8067-8e18-da03acc2740c">特別注意：</p><h3 class="" dir="auto" id="3f6a3e84-2819-80d9-8501-ec91a5f275c7">「研究 → 發現 → 設計」</h3><p class="" dir="auto" id="3f6a3e84-2819-8055-a5c8-c1b33997076a">也就是：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8035-8525-e840cdd95915">研究誰？<p class="" dir="auto" id="3f6a3e84-2819-8000-9062-f0eaaad64d5a">↓</p><p class="" dir="auto" id="3f6a3e84-2819-8056-90b1-c79fe9c079cd">發現什麼問題？</p><p class="" dir="auto" id="3f6a3e84-2819-806b-98a2-f2ad7946f9e7">↓</p><p class="" dir="auto" id="3f6a3e84-2819-8048-9a90-c6444bd9d60d">得到什麼洞察？</p><p class="" dir="auto" id="3f6a3e84-2819-80df-b133-f9e180522028">↓</p><p class="" dir="auto" id="3f6a3e84-2819-80cd-be24-cbe1ee779e09">如何轉成設計？</p><p class="" dir="auto" id="3f6a3e84-2819-8022-8ec2-e5531c411e88">↓</p><p class="" dir="auto" id="3f6a3e84-2819-8022-9ae4-f3656159553c">最後觀眾看到什麼？</p></blockquote><hr dir="auto" id="3f6a3e84-2819-80ba-a300-eb34009e935a"/><h2 class="" dir="auto" id="3f6a3e84-2819-808e-a78b-c325157536ca">第三階段｜15 分鐘</h2><p class="" dir="auto" id="3f6a3e84-2819-80fd-beb8-e2c78ed9abd6">每個人選一個自己最有印象的案例。</p><p class="" dir="auto" id="3f6a3e84-2819-80f5-a800-f1e531a84650">不要只說：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-800f-9443-d852bec3546c">「我覺得很好看。」</blockquote><p class="" dir="auto" id="3f6a3e84-2819-8047-ad80-ced1e231f177">而是回答：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8024-8d86-e82930982a64"><strong>「這個設計解決了什麼問題？」</strong></blockquote><p class="" dir="auto" id="3f6a3e84-2819-804c-993d-db5b129411a7">以及：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8093-87f6-fd442c55572a"><strong>「如果我要把這個案例做成 Logo，我會留下什麼？」</strong></blockquote><p class="" dir="auto" id="3f6a3e84-2819-80d0-981b-e4f4398be032">可以從：</p><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8002-94f7-eba92995acda"><li style="list-style-type:disc">人</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80dc-841d-c898612a95f9"><li style="list-style-type:disc">地方</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80de-a122-d6a3f4925529"><li style="list-style-type:disc">故事</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8049-b490-d08a55bedd8a"><li style="list-style-type:disc">文化</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80f8-8971-e414815dec19"><li style="list-style-type:disc">符號</li></ul><p class="" dir="auto" id="3f6a3e84-2819-80c6-a454-c77b4d6b6311">中選一個核心。</p><hr dir="auto" id="3f6a3e84-2819-80f6-9a81-c6c332c3cbe1"/><h2 class="" dir="auto" id="3f6a3e84-2819-80d0-9ac2-d7e5c2c5a0b9">💡 A11 最值得學的地方</h2><h3 class="" dir="auto" id="3f6a3e84-2819-80d6-a870-d5474604650f">Logo 不是設計的第一步</h3><p class="" dir="auto" id="3f6a3e84-2819-8071-94e4-e788178a2cb9">真正的流程可能是：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80c7-9354-c151fc5cb845"><strong>理解人</strong><p class="" dir="auto" id="3f6a3e84-2819-8023-a468-f63d1228c0b3">→ <strong>田調</strong></p><p class="" dir="auto" id="3f6a3e84-2819-80ec-b94c-cd42cd485cc5">→ <strong>發現問題</strong></p><p class="" dir="auto" id="3f6a3e84-2819-80d1-83c0-d9e2be8fe8f4">→ <strong>定義概念</strong></p><p class="" dir="auto" id="3f6a3e84-2819-8092-adfc-e51e322a6b10">→ <strong>建立設計語言</strong></p><p class="" dir="auto" id="3f6a3e84-2819-80af-95f6-c1e9cf4d77ae">→ <strong>Logo／視覺／空間</strong></p></blockquote><p class="" dir="auto" id="3f6a3e84-2819-80ec-98c3-fee6305159db">所以 A11 很適合學習：</p><h3 class="" dir="auto" id="3f6a3e84-2819-8030-9e05-f0991b71ba88">User-centered Design</h3><hr dir="auto" id="3f6a3e84-2819-80b0-a7ca-c6667ad6afa9"/><h1 class="" dir="auto" id="3f6a3e84-2819-80f1-baf3-c2f5e71fa774">六、A9｜桃園演算室 TAOYUAN RE:CODE</h1><h2 class="" dir="auto" id="3f6a3e84-2819-801c-bb66-ef35ec76d6d7">⭐⭐⭐ 建議停留：45–50 分鐘</h2><p class="" dir="auto" id="3f6a3e84-2819-805a-9423-e0783036921a">如果是以你們現在的 <strong>Logo／品牌設計課</strong>來說，我會特別推薦 A9。</p><p class="" dir="auto" id="3f6a3e84-2819-801b-9299-eafc80176281">因為它很適合觀察：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80b5-9e08-e7a31b41ba47"><strong>抽象概念 → 視覺語言 → 空間 → 材料 → 體驗</strong></blockquote><hr dir="auto" id="3f6a3e84-2819-8012-9d66-f6ad0abf18d1"/><h1 class="" dir="auto" id="3f6a3e84-2819-808c-a753-c44765775d77">A9 的核心概念</h1><p class="" dir="auto" id="3f6a3e84-2819-80c0-8727-c976968c58bd">展覽將：</p><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8044-9278-f055a82bbc53"><li style="list-style-type:disc">數據</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80ee-80e2-cc31f82c4526"><li style="list-style-type:disc">能源</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8051-a549-f8ba255d2e84"><li style="list-style-type:disc">碳排</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80bc-9010-d72880dd9998"><li style="list-style-type:disc">日常行為</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80a9-873d-c7025084d075"><li style="list-style-type:disc">永續</li></ul><p class="" dir="auto" id="3f6a3e84-2819-8018-8ade-dc174014d696">轉化成可以被觀眾<strong>看到、操作、感受到</strong>的體驗。</p><hr dir="auto" id="3f6a3e84-2819-80b4-8ec5-d19388fcb1bd"/><h1 class="" dir="auto" id="3f6a3e84-2819-803c-838f-d2234ceaa26e">A9 三個重要觀看重點</h1><h2 class="" dir="auto" id="3f6a3e84-2819-80f1-a5a4-f2149bb349cf">① 10 公尺即時生成地景</h2><h3 class="" dir="auto" id="3f6a3e84-2819-809a-8e37-d762a9d0f3f3">看什麼？</h3><p class="" dir="auto" id="3f6a3e84-2819-80fb-8709-e7189a96b358">不要只看：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8073-8453-cc29604d5345">「畫面很酷。」</blockquote><p class="" dir="auto" id="3f6a3e84-2819-80d2-951a-c72d39caf638">而要想：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-802a-899a-c735ee385d6b"><strong>它到底把什麼資料轉換成這個畫面？</strong></blockquote><p class="" dir="auto" id="3f6a3e84-2819-80da-9fb5-fab51d0b225d">可以思考：</p><p class="" dir="auto" id="3f6a3e84-2819-80fd-9c69-fc0af32d60b1"><strong>Data → Algorithm → Visual</strong></p><p class="" dir="auto" id="3f6a3e84-2819-8011-9ec0-ffd4c39981ec">也就是：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80f6-a65c-ffb65ebefd4a">數據<p class="" dir="auto" id="3f6a3e84-2819-80c4-a907-ede9ba1a1caa">↓</p><p class="" dir="auto" id="3f6a3e84-2819-8096-b16a-dddadfaf437b">演算</p><p class="" dir="auto" id="3f6a3e84-2819-8027-a8b4-f28220773f28">↓</p><p class="" dir="auto" id="3f6a3e84-2819-80f3-b759-c31e482ae617">視覺</p></blockquote><p class="" dir="auto" id="3f6a3e84-2819-8058-88f8-e1ef0be11b10">這是一種很值得學習的視覺轉譯方式。</p><hr dir="auto" id="3f6a3e84-2819-806f-bea9-c978bca16671"/><h2 class="" dir="auto" id="3f6a3e84-2819-8080-ba37-d8f073c003d6">② 碳排重量體驗</h2><h3 class="" dir="auto" id="3f6a3e84-2819-8012-9365-ff519c55260e">⭐ 建議一定要實際操作</h3><p class="" dir="auto" id="3f6a3e84-2819-8000-aca8-e02987dbf7d3">原本「碳排」是一個很抽象的概念。</p><p class="" dir="auto" id="3f6a3e84-2819-8091-bccd-e750bac13435">但展覽把它轉換成：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8073-9857-ea11d18b8900"><strong>重量</strong></blockquote><p class="" dir="auto" id="3f6a3e84-2819-80c6-9c40-df97f4759c1e">讓人直接感覺：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80fb-b7d4-e815b3d6947f">「原來我的生活選擇會產生這麼多環境負擔。」</blockquote><p class="" dir="auto" id="3f6a3e84-2819-8056-af07-f4a11e82a72e">這是一個很好的：</p><h3 class="" dir="auto" id="3f6a3e84-2819-8039-8747-e612aec13858">Abstract Concept → Physical Experience</h3><hr dir="auto" id="3f6a3e84-2819-8059-abeb-c2856b9ed6eb"/><h2 class="" dir="auto" id="3f6a3e84-2819-8000-8f2e-f4a0575abc81">💬 可以討論</h2><p class="" dir="auto" id="3f6a3e84-2819-8005-92a0-ee4b5db8bf8b">如果：</p><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80ef-b53c-f96921689231"><li style="list-style-type:disc">「焦慮」是一個設計主題，你會把它變成什麼？</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8074-9bb3-d994028d15f7"><li style="list-style-type:disc">「自由」要怎麼被設計？</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-807b-826d-f87f15f9138f"><li style="list-style-type:disc">「孤獨」可以用什麼材質？</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8081-abff-e59dbdf91fbb"><li style="list-style-type:disc">「永續」如果不能使用葉子，你會怎麼表現？</li></ul><hr dir="auto" id="3f6a3e84-2819-8027-a456-d94fda8c5a4c"/><h1 class="" dir="auto" id="3f6a3e84-2819-80d0-8eed-dd7fd4bfd1b6">七、A9｜什麼是「永續咖啡廳」？</h1><p class="" dir="auto" id="3f6a3e84-2819-8059-bf73-e700110efe4c">這是 A9 很值得看的部分。</p><p class="" dir="auto" id="3f6a3e84-2819-80f4-8fcb-d8bb7121f89e">它不是單純：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80f2-bf9a-e9f3c66519b3">「做一個環保風格的咖啡廳。」</blockquote><p class="" dir="auto" id="3f6a3e84-2819-80d1-a46f-e4552035b9da">而是把：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80db-a5da-d1eabd9206f8"><strong>永續 → 日常生活</strong></blockquote><p class="" dir="auto" id="3f6a3e84-2819-8001-8643-d7a04db81308">變成一個實際的體驗。</p><hr dir="auto" id="3f6a3e84-2819-8020-8dac-cb8e33ed14db"/><h2 class="" dir="auto" id="3f6a3e84-2819-80a8-80ae-f5cbe63c11e8">☕ 可以喝咖啡嗎？</h2><p class="" dir="auto" id="3f6a3e84-2819-80d7-b6a6-cdbac2172406"><strong>可以有實際的低碳咖啡體驗。</strong></p><p class="" dir="auto" id="3f6a3e84-2819-8096-8fa0-c27e8fd2d33c">官方介紹提到「手捧一杯低碳咖啡」，並結合桃園循環杯租借與咖啡生命週期碳足跡等概念。</p><p class="" dir="auto" id="3f6a3e84-2819-80e7-8c42-f33a4ad375c1">但它不是一般可以自由坐下吃喝的商業咖啡廳，現場仍應依展場工作人員的實際規定為準。</p><hr dir="auto" id="3f6a3e84-2819-805a-a9f4-c2dd46b8a031"/><h1 class="" dir="auto" id="3f6a3e84-2819-80aa-9a21-c532d9981b93">♻️ 永續咖啡廳值得看的 4 個地方</h1><h2 class="" dir="auto" id="3f6a3e84-2819-808e-a799-c9e203b58881">① 回收電子廢棄物 → 吧台</h2><p class="" dir="auto" id="3f6a3e84-2819-808b-a870-d03a246b91cd">吧台材料使用回收電子廢棄物製成的人造石。</p><p class="" dir="auto" id="3f6a3e84-2819-806e-95ad-c7dfc175fe6e">概念：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80b7-a8dd-e0b454a88ad5">廢棄物<p class="" dir="auto" id="3f6a3e84-2819-8055-964a-e9a8203744b0">↓</p><p class="" dir="auto" id="3f6a3e84-2819-8077-a972-eb6f2358e1f1">新材料</p><p class="" dir="auto" id="3f6a3e84-2819-8037-8eb8-d120cc80023f">↓</p><p class="" dir="auto" id="3f6a3e84-2819-805c-b8f7-d99eb0f4a56c">空間設計</p></blockquote><hr dir="auto" id="3f6a3e84-2819-80ba-b00b-d7ad6303397e"/><h2 class="" dir="auto" id="3f6a3e84-2819-80c4-ab63-db3043d4df4b">② 回收材料 → 3D 列印家具</h2><p class="" dir="auto" id="3f6a3e84-2819-80c2-a35a-e3f98315c333">座椅使用再生材料製作。</p><p class="" dir="auto" id="3f6a3e84-2819-8083-b92b-f1e36e6cf3a3">這代表：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-801f-bde1-ff4d064ccd6d">永續不只是寫在牆上的 slogan，</blockquote><p class="" dir="auto" id="3f6a3e84-2819-8067-9c57-f039cada53d6">而是直接進入：</p><p class="" dir="auto" id="3f6a3e84-2819-807b-b133-d58380f9298e"><strong>產品 × 材料 × 使用</strong></p><hr dir="auto" id="3f6a3e84-2819-8072-8124-eb67d8a3f16d"/><h2 class="" dir="auto" id="3f6a3e84-2819-80f0-8232-f3ff57876e88">③ 廢棄尿布 → 吊燈</h2><p class="" dir="auto" id="3f6a3e84-2819-80d1-8243-f0d665581b4e">其中很有記憶點的案例是：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80fa-bcc3-cd090e0097df"><strong>廢棄尿布 → 再生紙漿 → 大型吊燈</strong></blockquote><p class="" dir="auto" id="3f6a3e84-2819-80b1-aaff-d972dce3a769">這是一個非常好的：</p><h3 class="" dir="auto" id="3f6a3e84-2819-80fa-a656-ea018020a00a">Concept Translation</h3><p class="" dir="auto" id="3f6a3e84-2819-8090-b742-c797bcd3fc05">因為大家看到一盞漂亮的燈，知道它原本竟然是尿布時，會產生：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8074-a4ea-e4965012c38d">「原來廢棄物也可以變成設計。」</blockquote><p class="" dir="auto" id="3f6a3e84-2819-8074-adc4-db78ce8c32a4">這種記憶點。</p><hr dir="auto" id="3f6a3e84-2819-80c3-97b4-e1315b73590b"/><h2 class="" dir="auto" id="3f6a3e84-2819-80a5-9b5e-d01a7b1af9e9">④ 低碳咖啡 × 循環杯</h2><p class="" dir="auto" id="3f6a3e84-2819-80fc-baa1-fdea9d2ea233">把「永續」從：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-809d-a83d-d259951aa097">展覽理念</blockquote><p class="" dir="auto" id="3f6a3e84-2819-8042-b8cd-c94ae712066c">變成：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80e5-9e55-cb5bc8c0dcaa"><strong>一個人喝咖啡時就能實踐的行為。</strong></blockquote><hr dir="auto" id="3f6a3e84-2819-8056-b542-f4d59a7e129e"/><h1 class="" dir="auto" id="3f6a3e84-2819-802a-a902-d13e56279b23">💡 A9 最重要的學習</h1><p class="" dir="auto" id="3f6a3e84-2819-8014-b303-fb415d3f5c20">不要只問：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-802f-b31b-f35209ce2fac">「這個展覽怎麼做得很環保？」</blockquote><p class="" dir="auto" id="3f6a3e84-2819-80f7-bf27-d1b49a32d790">而要問：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-801a-839d-d94348aaec0d"><strong>「他們怎麼把『永續』這個抽象概念設計出來？」</strong></blockquote><p class="" dir="auto" id="3f6a3e84-2819-8096-a4a3-f015b493f8e3">例如：</p><table class="simple-table" dir="ltr" id="3f6a3e84-2819-8048-86e8-c12116f8fcd5"><thead class="simple-table-header"><tr dir="ltr" id="3f6a3e84-2819-8043-9fc9-e2037040eeb6"><th class="simple-table-header-color simple-table-header" id="cu|y">抽象概念</th><th class="simple-table-header-color simple-table-header" id="@IKO">A9 的具體設計</th></tr></thead><tbody><tr dir="ltr" id="3f6a3e84-2819-804c-9d0a-f930f3172e90"><td class="" id="cu|y">碳排</td><td class="" id="@IKO">→ 重量</td></tr><tr dir="ltr" id="3f6a3e84-2819-809b-8bcf-e49e31cabc36"><td class="" id="cu|y">數據</td><td class="" id="@IKO">→ 即時生成影像</td></tr><tr dir="ltr" id="3f6a3e84-2819-80e3-b18a-eb9f11c8f9dc"><td class="" id="cu|y">永續</td><td class="" id="@IKO">→ 循環材料</td></tr><tr dir="ltr" id="3f6a3e84-2819-80ad-98db-f31816d0a1e5"><td class="" id="cu|y">循環</td><td class="" id="@IKO">→ 廢棄物重新變家具</td></tr><tr dir="ltr" id="3f6a3e84-2819-800f-81dd-cf723b25cf64"><td class="" id="cu|y">低碳生活</td><td class="" id="@IKO">→ 咖啡</td></tr><tr dir="ltr" id="3f6a3e84-2819-809c-9e46-d6117b2d0a4d"><td class="" id="cu|y">個人選擇</td><td class="" id="@IKO">→ 互動</td></tr><tr dir="ltr" id="3f6a3e84-2819-8007-bbe9-e596cdd9fa9e"><td class="" id="cu|y">城市未來</td><td class="" id="@IKO">→ 數據＋空間</td></tr></tbody></table><h3 class="" dir="auto" id="3f6a3e84-2819-80bf-9573-ff0af3722a9d">最重要的一句：</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-80dd-924d-e26c6b57831d"><strong>A9 沒有只用「綠色＋葉子」來代表永續。</strong></blockquote><p class="" dir="auto" id="3f6a3e84-2819-8009-8717-fcad4ab201e1">而是讓：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80bc-b7c2-f5b246d3261f"><strong>材料、視覺、互動、空間、服務</strong></blockquote><p class="" dir="auto" id="3f6a3e84-2819-804a-92cf-c3c270f808ff">全部一起說同一件事情。</p><p class="" dir="auto" id="3f6a3e84-2819-8042-a268-ea59d31b61b4">這就是完整的品牌體驗。</p><hr dir="auto" id="3f6a3e84-2819-8009-8361-c805618176c0"/><h1 class="" dir="auto" id="3f6a3e84-2819-8050-b8e9-c8af4183f6ce">八、A2｜城市脈搏・跳動未來</h1><h2 class="" dir="auto" id="3f6a3e84-2819-80ba-98de-d1a928223276">⭐⭐⭐ 建議停留：40–45 分鐘</h2><p class="" dir="auto" id="3f6a3e84-2819-80f4-84df-cb4736988565">A2 的重點與 A9 不太一樣。</p><h3 class="" dir="auto" id="3f6a3e84-2819-80d3-999c-c5eaf34f9478">A9：</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-8011-a553-ee715582c86a"><strong>怎麼把概念轉換成設計？</strong></blockquote><h3 class="" dir="auto" id="3f6a3e84-2819-804e-a66d-ee337213dc81">A2：</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-80e8-8e93-ef4bb9c77bc1"><strong>怎麼讓設計變成一個完整的體驗？</strong></blockquote><hr dir="auto" id="3f6a3e84-2819-8028-9040-f97ed149e873"/><h1 class="" dir="auto" id="3f6a3e84-2819-8026-8150-cdc68a25fdeb">A2 核心概念</h1><p class="" dir="auto" id="3f6a3e84-2819-8033-885e-d959a56e3c4b">A2 以 <strong>2040 桃園</strong>為想像。</p><p class="" dir="auto" id="3f6a3e84-2819-80f8-a32a-df9bdc0f30d2">透過：</p><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8009-a58e-c0b52c9757b1"><li style="list-style-type:disc">沉浸式劇場</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8099-969b-c077f90694ac"><li style="list-style-type:disc">互動探索</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80bd-b39f-f1c767980878"><li style="list-style-type:disc">城市模型</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-80c8-a1d8-d726f29ee193"><li style="list-style-type:disc">光影</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-800a-8188-c606e3b05235"><li style="list-style-type:disc">聲音</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8028-942d-dd1aa576a53a"><li style="list-style-type:disc">空間</li></ul><p class="" dir="auto" id="3f6a3e84-2819-809f-b520-ec4c38d80775">讓觀眾成為：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8096-ae82-c08a03b8fdbf"><strong>2040 未來城市設計師</strong></blockquote><hr dir="auto" id="3f6a3e84-2819-80af-b6f3-fe077509f26c"/><h1 class="" dir="auto" id="3f6a3e84-2819-8087-9014-e3ed1373052f">A2 觀看重點</h1><h2 class="" dir="auto" id="3f6a3e84-2819-8033-9f5b-d6cd774fe232">① 1:1600 桃園城市模型</h2><h3 class="" dir="auto" id="3f6a3e84-2819-80ec-bb93-e4e1a193f1f4">看什麼？</h3><p class="" dir="auto" id="3f6a3e84-2819-8009-bd4f-d1fb139017f3">注意：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8038-9e43-d67251905f84"><strong>一個非常複雜的城市，怎麼被濃縮成一個人可以理解的模型？</strong></blockquote><p class="" dir="auto" id="3f6a3e84-2819-80d9-907c-f0a7c2449b85">這其實和 Logo 有點像。</p><p class="" dir="auto" id="3f6a3e84-2819-805c-bd8a-f7f4ed274d3e">Logo：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80de-8e84-f480aa69f8a4">複雜品牌<p class="" dir="auto" id="3f6a3e84-2819-8076-8188-c4f44e9fe2bb">↓</p><p class="" dir="auto" id="3f6a3e84-2819-8015-b22b-ea2a4501c53c">簡化</p><p class="" dir="auto" id="3f6a3e84-2819-80b5-b5fd-fea22cdc474e">↓</p><p class="" dir="auto" id="3f6a3e84-2819-80d4-9cdb-f390feedc028">一個符號</p></blockquote><p class="" dir="auto" id="3f6a3e84-2819-80d0-9a0b-d2fb2a010014">城市模型：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80bb-8066-ce20b44eb8ef">複雜城市<p class="" dir="auto" id="3f6a3e84-2819-803e-8a71-c49c5838f274">↓</p><p class="" dir="auto" id="3f6a3e84-2819-8075-b824-c2566742efce">資訊整理</p><p class="" dir="auto" id="3f6a3e84-2819-806f-ae52-fdb2ae7adffd">↓</p><p class="" dir="auto" id="3f6a3e84-2819-806a-84f0-e99cec000086">一個視覺系統</p></blockquote><hr dir="auto" id="3f6a3e84-2819-800d-894c-fcf22d72e8e4"/><h1 class="" dir="auto" id="3f6a3e84-2819-80ae-bde7-cf057a5885ba">② 沉浸式劇場</h1><p class="" dir="auto" id="3f6a3e84-2819-807f-935b-e7f25d94679a">不要只問：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-8085-88d4-e96e82d0a508">「好不好看？」</blockquote><p class="" dir="auto" id="3f6a3e84-2819-803e-b606-f221413d4fe9">要拆解：</p><table class="simple-table" dir="ltr" id="3f6a3e84-2819-8097-9c65-d56ac0563b71"><thead class="simple-table-header"><tr dir="ltr" id="3f6a3e84-2819-80ab-8a83-d8c3dcd68361"><th class="simple-table-header-color simple-table-header" id="IR}C">元素</th><th class="simple-table-header-color simple-table-header" id="\|{l">觀察</th></tr></thead><tbody><tr dir="ltr" id="3f6a3e84-2819-80af-9dc4-f114a1ee860a"><td class="" id="IR}C">💡 光</td><td class="" id="\|{l">如何引導注意力？</td></tr><tr dir="ltr" id="3f6a3e84-2819-80fd-b44c-c5d881380819"><td class="" id="IR}C">🔊 聲音</td><td class="" id="\|{l">如何改變情緒？</td></tr><tr dir="ltr" id="3f6a3e84-2819-801f-9f22-eef19702ac42"><td class="" id="IR}C">🏙️ 空間</td><td class="" id="\|{l">為什麼這樣安排？</td></tr><tr dir="ltr" id="3f6a3e84-2819-802b-bf1c-fa7eb23cb7bf"><td class="" id="IR}C">👀 視覺</td><td class="" id="\|{l">哪個畫面最容易記住？</td></tr><tr dir="ltr" id="3f6a3e84-2819-8070-81f1-d38794360cad"><td class="" id="IR}C">🚶 動線</td><td class="" id="\|{l">怎麼告訴觀眾下一步去哪？</td></tr><tr dir="ltr" id="3f6a3e84-2819-80e8-ba67-fc07398688cf"><td class="" id="IR}C">🙋 互動</td><td class="" id="\|{l">什麼時候從觀眾變成參與者？</td></tr></tbody></table><hr dir="auto" id="3f6a3e84-2819-8034-8182-d8c93e7c8e38"/><h1 class="" dir="auto" id="3f6a3e84-2819-80ef-b26b-e298394ee4c4">💬 A2 最值得討論的問題</h1><h3 class="" dir="auto" id="3f6a3e84-2819-8081-a204-f9e3559c02a3">問題 1</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-802a-91c8-cb8699f31d96">如果把所有文字都拿掉，只留下空間、聲音、燈光和互動，我還知道這是在講「未來桃園」嗎？</blockquote><h3 class="" dir="auto" id="3f6a3e84-2819-8011-ab9d-de7962211e1a">問題 2</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-8002-88c7-e3811c641b7d">如果把 Logo 拿掉，這個展覽還有品牌辨識度嗎？</blockquote><h3 class="" dir="auto" id="3f6a3e84-2819-804c-b1b4-daf915858d4a">問題 3</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-8007-af50-d79c6375418e">空間、燈光、聲音是不是也可以做品牌？</blockquote><h3 class="" dir="auto" id="3f6a3e84-2819-8012-b5f4-e522e8691bdb">問題 4</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-80d1-ae22-eba1d4b0b337">怎麼讓觀眾「參與」而不是只是「看」？</blockquote><hr dir="auto" id="3f6a3e84-2819-800c-9350-fca3a6a28613"/><h1 class="" dir="auto" id="3f6a3e84-2819-809d-a65e-f059c2c75496">九、A11 × A9 × A2 三展比較</h1><p class="" dir="auto" id="3f6a3e84-2819-80ae-9bde-eb6a8f1dd00b">這是整場最重要的學習整理。</p><table class="simple-table" dir="ltr" id="3f6a3e84-2819-80ca-bbb9-ec5ef3f5408d"><thead class="simple-table-header"><tr dir="ltr" id="3f6a3e84-2819-801c-960b-eaf005f124ad"><th class="simple-table-header-color simple-table-header" id="c;I\"></th><th class="simple-table-header-color simple-table-header" id="_i&gt;g">A11</th><th class="simple-table-header-color simple-table-header" id="aS[?">A9</th><th class="simple-table-header-color simple-table-header" id="E@kK">A2</th></tr></thead><tbody><tr dir="ltr" id="3f6a3e84-2819-8052-81ad-ee0822d7c577"><td class="" id="c;I\">核心</td><td class="" id="_i&gt;g">人與城市</td><td class="" id="aS[?">永續與城市運算</td><td class="" id="E@kK">未來城市</td></tr><tr dir="ltr" id="3f6a3e84-2819-804c-9464-f998c341af1e"><td class="" id="c;I\">最重要問題</td><td class="" id="_i&gt;g"><strong>為誰設計？</strong></td><td class="" id="aS[?"><strong>如何轉譯概念？</strong></td><td class="" id="E@kK"><strong>如何創造體驗？</strong></td></tr><tr dir="ltr" id="3f6a3e84-2819-8003-a87d-e7d062947b55"><td class="" id="c;I\">主要方法</td><td class="" id="_i&gt;g">田調、文化、人物</td><td class="" id="aS[?">數據、材料、互動</td><td class="" id="E@kK">沉浸式空間</td></tr><tr dir="ltr" id="3f6a3e84-2819-8042-a457-d5b3b5b4b849"><td class="" id="c;I\">設計重點</td><td class="" id="_i&gt;g">User-centered</td><td class="" id="aS[?">Concept Translation</td><td class="" id="E@kK">Experience Design</td></tr><tr dir="ltr" id="3f6a3e84-2819-80f8-a1dc-c1791f4c1feb"><td class="" id="c;I\">可以學到</td><td class="" id="_i&gt;g">設計思考</td><td class="" id="aS[?">視覺轉譯</td><td class="" id="E@kK">品牌體驗</td></tr><tr dir="ltr" id="3f6a3e84-2819-80b4-9226-d2f511fc35bb"><td class="" id="c;I\">Logo 關聯</td><td class="" id="_i&gt;g">品牌定位</td><td class="" id="aS[?">視覺語言</td><td class="" id="E@kK">品牌延伸</td></tr><tr dir="ltr" id="3f6a3e84-2819-804a-886b-f0db71deb668"><td class="" id="c;I\">最值得觀察</td><td class="" id="_i&gt;g">人</td><td class="" id="aS[?">材料與互動</td><td class="" id="E@kK">空間與動線</td></tr></tbody></table><hr dir="auto" id="3f6a3e84-2819-806c-90fa-f8deeb204c85"/><h1 class="" dir="auto" id="3f6a3e84-2819-805b-b94a-ffa7bdacebb4">十、看完後的「三展討論表」</h1><p class="" dir="auto" id="3f6a3e84-2819-808d-af79-e9f54401b7b8">可以直接和同學一起填：</p><table class="simple-table" dir="ltr" id="3f6a3e84-2819-8098-adb5-e695cf69e26f"><thead class="simple-table-header"><tr dir="ltr" id="3f6a3e84-2819-801c-b02e-d6c34bc4a2e0"><th class="simple-table-header-color simple-table-header" id="dsly">問題</th><th class="simple-table-header-color simple-table-header" id="`Erq">A11</th><th class="simple-table-header-color simple-table-header" id="IB`c">A9</th><th class="simple-table-header-color simple-table-header" id="[JlB">A2</th></tr></thead><tbody><tr dir="ltr" id="3f6a3e84-2819-80ef-8630-c959acbaf02b"><td class="" id="dsly">它主要為誰設計？</td><td class="" id="`Erq"></td><td class="" id="IB`c"></td><td class="" id="[JlB"></td></tr><tr dir="ltr" id="3f6a3e84-2819-801b-ac85-ffef6a176d60"><td class="" id="dsly">核心概念是什麼？</td><td class="" id="`Erq"></td><td class="" id="IB`c"></td><td class="" id="[JlB"></td></tr><tr dir="ltr" id="3f6a3e84-2819-803a-a8d3-e7b5ce5b04bb"><td class="" id="dsly">最重要的視覺元素？</td><td class="" id="`Erq"></td><td class="" id="IB`c"></td><td class="" id="[JlB"></td></tr><tr dir="ltr" id="3f6a3e84-2819-806c-800d-f41d16541a48"><td class="" id="dsly">最有記憶點的設計？</td><td class="" id="`Erq"></td><td class="" id="IB`c"></td><td class="" id="[JlB"></td></tr><tr dir="ltr" id="3f6a3e84-2819-807e-9487-c80c8fbf5064"><td class="" id="dsly">有沒有完整識別系統？</td><td class="" id="`Erq"></td><td class="" id="IB`c"></td><td class="" id="[JlB"></td></tr><tr dir="ltr" id="3f6a3e84-2819-807a-a875-e837bc882a52"><td class="" id="dsly">如何把抽象概念具體化？</td><td class="" id="`Erq"></td><td class="" id="IB`c"></td><td class="" id="[JlB"></td></tr><tr dir="ltr" id="3f6a3e84-2819-804a-9871-d474f39147d1"><td class="" id="dsly">有沒有讓觀眾參與？</td><td class="" id="`Erq"></td><td class="" id="IB`c"></td><td class="" id="[JlB"></td></tr><tr dir="ltr" id="3f6a3e84-2819-8039-84cc-dd94a120f707"><td class="" id="dsly">空間有沒有延伸品牌？</td><td class="" id="`Erq"></td><td class="" id="IB`c"></td><td class="" id="[JlB"></td></tr><tr dir="ltr" id="3f6a3e84-2819-8005-a815-fc7c0409326c"><td class="" id="dsly">哪個設計最成功？</td><td class="" id="`Erq"></td><td class="" id="IB`c"></td><td class="" id="[JlB"></td></tr><tr dir="ltr" id="3f6a3e84-2819-80f8-9289-d3f73528292f"><td class="" id="dsly">哪個地方可以改進？</td><td class="" id="`Erq"></td><td class="" id="IB`c"></td><td class="" id="[JlB"></td></tr><tr dir="ltr" id="3f6a3e84-2819-80ec-be81-c4936a9e7348"><td class="" id="dsly">最值得學的地方？</td><td class="" id="`Erq"></td><td class="" id="IB`c"></td><td class="" id="[JlB"></td></tr></tbody></table><hr dir="auto" id="3f6a3e84-2819-8042-8593-c9767207bd64"/><h1 class="" dir="auto" id="3f6a3e84-2819-804b-b4b6-fa6200b107f7">十一、看展時不要只拍照，要記錄這 5 件事</h1><p class="" dir="auto" id="3f6a3e84-2819-805d-a492-d09534e44a54">每個重點展區至少記：</p><h3 class="" dir="auto" id="3f6a3e84-2819-806a-a3dc-ff9ced0a8854">① 一張「整體空間照」</h3><p class="" dir="auto" id="3f6a3e84-2819-80d0-a221-dc61afd8333d">看品牌如何控制整個空間。</p><h3 class="" dir="auto" id="3f6a3e84-2819-80b1-ab2f-d56d6a7ab3ea">② 一張「最有記憶點的設計」</h3><p class="" dir="auto" id="3f6a3e84-2819-8083-88b6-f51f54359607">回家可以分析。</p><h3 class="" dir="auto" id="3f6a3e84-2819-800d-8a28-e90ee79b9d46">③ 一張「細節」</h3><p class="" dir="auto" id="3f6a3e84-2819-8015-9bd7-dfc49ad5e006">例如：</p><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8042-8837-d6d55ecf9ed6"><li style="list-style-type:disc">字體</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-805c-8167-de92de5fcc93"><li style="list-style-type:disc">顏色</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-809c-a1c5-e3acc476c334"><li style="list-style-type:disc">圖像</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8017-9108-ef1f110d5b3a"><li style="list-style-type:disc">材質</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8042-8618-c6f721e7d0c4"><li style="list-style-type:disc">Logo</li></ul><ul class="bulleted-list" dir="auto" id="3f6a3e84-2819-8062-ad5e-e173774c235c"><li style="list-style-type:disc">指示系統</li></ul><h3 class="" dir="auto" id="3f6a3e84-2819-8063-be91-eeb2dc41f153">④ 一句話</h3><p class="" dir="auto" id="3f6a3e84-2819-80dd-b51f-e2f599b0e81a">寫下：</p><blockquote class="" dir="auto" id="3f6a3e84-2819-80e9-84fe-dc0bb93c1e12">「我覺得這個展最想讓觀眾＿＿＿＿。」</blockquote><h3 class="" dir="auto" id="3f6a3e84-2819-8017-a5b1-c03e0aa29302">⑤ 一個問題</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-8047-89d3-f097996ba482">「如果是我，我會＿＿＿＿。」</blockquote><hr dir="auto" id="3f6a3e84-2819-80cd-b6bf-e22ac340c041"/><h1 class="" dir="auto" id="3f6a3e84-2819-80d7-a6bb-e54214874633">十二、最後的 20 分鐘討論</h1><p class="" dir="auto" id="3f6a3e84-2819-80f0-aa79-fccc77dbea80">每個人輪流回答：</p><h3 class="" dir="auto" id="3f6a3e84-2819-80b6-8e7c-e1a2c5686c00">Q1</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-8005-8082-e442ce4bf1e0"><strong>今天哪個展覽最好看？為什麼？</strong></blockquote><h3 class="" dir="auto" id="3f6a3e84-2819-8053-9370-d54e3080a5e3">Q2</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-800d-82de-c27fbe3c2026"><strong>今天哪個展覽最值得學？為什麼？</strong></blockquote><h3 class="" dir="auto" id="3f6a3e84-2819-80a9-b9f7-cda6b67ee543">Q3</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-80fa-b878-caae9968344a"><strong>哪一個設計最成功地把抽象概念轉成具體體驗？</strong></blockquote><h3 class="" dir="auto" id="3f6a3e84-2819-8012-bebd-fa191f094bd3">Q4</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-8058-a54e-d23b0214925a"><strong>哪一個展覽最像「品牌設計」？</strong></blockquote><h3 class="" dir="auto" id="3f6a3e84-2819-80b9-8937-c1957f2fb226">Q5</h3><blockquote class="" dir="auto" id="3f6a3e84-2819-806d-98fa-cdcea0291368"><strong>如果只能帶走一個設計方法，你會帶走什麼？</strong></blockquote><hr dir="auto" id="3f6a3e84-2819-8044-ae36-e61b12e85bfe"/><h1 class="" dir="auto" id="3f6a3e84-2819-805d-a74c-f6bf2e10836d">十三、最後可以得到的設計學習</h1><p class="" dir="auto" id="3f6a3e84-2819-809a-a643-c5011b5afea4">這次看完可以把整個學習整理成：</p><script crossorigin="anonymous" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" referrerpolicy="no-referrer" rel="stylesheet"/><pre class="code code-wrap" id="3f6a3e84-2819-80f6-9732-c0f4a744c3d9"><code style="white-space:pre-wrap;word-break:break-all">                    城市／品牌
+                        ↓
+                  「我是誰？」
+                        ↓
+                    A13
+                  城市識別
+                        ↓
+                  「為誰設計？」
+                        ↓
+                    A11
+              人 × 文化 × 田調
+                        ↓
+              「如何轉換成設計？」
+                        ↓
+                    A9
+          數據 × 視覺 × 材料 × 互動
+                        ↓
+               「如何讓人感受到？」
+                        ↓
+                    A2
+          空間 × 光影 × 聲音 × 體驗
+                        ↓
+                  完整品牌體驗</code></pre><h2 class="" dir="auto" id="3f6a3e84-2819-80e3-b07c-cf4ba173ce12">⭐ 最後最值得記住的一句</h2><blockquote class="" dir="auto" id="3f6a3e84-2819-8099-9257-e11671c8addb"><strong>Logo 不只是「畫一個好看的符號」，而是從品牌定位開始，經過研究與概念轉譯，再延伸到視覺、空間、互動與使用者體驗。</strong></blockquote></div></details><details class="toggle" dir="auto" id="3f6a3e84-2819-80c6-9cdb-f49456a6054a" open=""><summary>圖卡</summary><div class="indented"><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/f0f7954b-ca7a-45a3-8d2d-c74aaeee98a1.png" dir="ltr" id="3f6a3e84-2819-8069-84be-dfb31cccf520"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/f0f7954b-ca7a-45a3-8d2d-c74aaeee98a1.png"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/f0f7954b-ca7a-45a3-8d2d-c74aaeee98a1.png" style="width:1254px"/></a></figure></div></details><details class="toggle" dir="auto" id="3f6a3e84-2819-80f1-9eee-fe0886d88c05" open=""><summary>展覽拍攝</summary><div class="indented"><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5600.jpg" dir="ltr" id="3f6a3e84-2819-80e0-b3aa-f5379db5a100"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5600.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5600.jpg" style="width:5712px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5599.jpg" dir="ltr" id="3f6a3e84-2819-806f-8b85-dbdd7b92e075"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5599.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5599.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5598.jpg" dir="ltr" id="3f6a3e84-2819-803a-96c7-da1c96cb9dc4"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5598.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5598.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5597.jpg" dir="ltr" id="3f6a3e84-2819-80c1-ad09-dc0008363139"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5597.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5597.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5596.jpg" dir="ltr" id="3f6a3e84-2819-80df-b6b1-df22544b2e34"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5596.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5596.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5595.jpg" dir="ltr" id="3f6a3e84-2819-80ce-bbe8-ee17ff439720"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5595.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5595.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5594.jpg" dir="ltr" id="3f6a3e84-2819-80f8-ab00-fb6f2a188c98"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5594.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5594.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5593.jpg" dir="ltr" id="3f6a3e84-2819-803b-b5c0-ed922d73f6de"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5593.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5593.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5592.jpg" dir="ltr" id="3f6a3e84-2819-805b-927a-f281c66a5483"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5592.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5592.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5590.jpg" dir="ltr" id="3f6a3e84-2819-806c-a5ff-f38c51569a70"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5590.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5590.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5589.jpg" dir="ltr" id="3f6a3e84-2819-809b-9702-f7ff9ef3e456"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5589.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5589.jpg" style="width:2754px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5586.jpg" dir="ltr" id="3f6a3e84-2819-804b-baa6-ddf029a1e577"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5586.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5586.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5585_2.jpg" dir="ltr" id="3f6a3e84-2819-8001-bdcb-fe4b7986b18d"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5585_2.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5585_2.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5584.jpg" dir="ltr" id="3f6a3e84-2819-8099-834a-dc321cb950ca"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5584.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5584.jpg" style="width:3213px"/></a></figure><figure class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5583.jpg" dir="ltr" id="3f6a3e84-2819-80e3-b2bc-d9a491f5b92d"><a href="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5583.jpg"><img src="%E6%A1%83%E5%9C%92%E6%B5%81/IMG_5583.jpg" style="width:3213px"/></a></figure></div></details><details class="toggle" dir="auto" id="3f6a3e84-2819-80d7-a9c4-f8badc607e53" open=""><summary>心得分享</summary><div class="indented"><p class="" dir="auto" id="3f8a3e84-2819-80ac-b384-fc93bfe6f31e">這次的展覽參觀經驗讓我感到非常驚訝。原本在參觀前和 AI 討論時，我以為這只是一場簡單介紹桃園城市特色的展覽，沒想到實際走進展場後，卻發現許多超乎預期的設計，也讓我開始用不同的角度認識桃園。</p><p class="" dir="auto" id="3f8a3e84-2819-8067-8932-fb9db2cc6d07">其中，讓我印象最深刻的是「匯流之橋」。真正走上橋後，我才發現展覽不只是透過視覺呈現城市的樣貌，還結合了嗅覺體驗。橋上的香氣並不是隨意安排的，而是融合了桃子與冷杉的氣味。當我站在橋上，聞到清新、帶有森林感的香氣時，彷彿真的置身於另一個空間，暫時脫離了原本熟悉的環境。這讓我感受到，設計不一定只能透過圖像或文字傳遞訊息，也可以運用氣味等感官元素，讓觀眾更直接地感受一個地方的特色。比起單純閱讀文字介紹，這種親身參與的體驗更容易留下深刻的印象，也讓我對展覽想傳達的城市意象產生更強烈的連結。</p><p class="" dir="auto" id="3f8a3e84-2819-8073-9d52-d611d57f527e">另一個讓我很有感觸的部分，是關於數位碳排的介紹。過去我對碳排放的印象，大多停留在交通工具、工廠排放或日常生活中的能源消耗，卻很少想到，長期累積的電子郵件、文件，以及沒有整理的數位相簿，也可能因為資料儲存與使用所需的能源而產生環境影響。這些看似再普通不過的習慣，其實也和我們使用科技的方式有關。這個展區讓我意識到，科技雖然帶來便利，卻不代表它完全沒有環境成本。永續不一定只存在於大型的環保政策或具體的行動中，也可以從重新檢視自己的數位使用習慣開始。這樣的觀點是我在參觀前沒有想到的，也讓我重新思考自己與科技、環境之間的關係。</p><p class="" dir="auto" id="3f8a3e84-2819-8056-a3e4-c1620ff2b9a7">參觀結束後，我也繼續和 AI 討論展覽中的內容，包括我在互動裝置中創造的專屬桃園料理。我很好奇食材中的馬告究竟是什麼，因此進一步查詢，才了解到馬告是一種常見於部分原住民族飲食文化中的香料，具有獨特的辛香氣味。這也讓我開始思考，為什麼展覽會把不同的食材與料理元素組合在一起？進一步了解後，我才知道，展覽以客家、原住民族、閩南、眷村、滇緬及新住民等六大族群的生活文化為策展線索，呈現不同文化如何在桃園相遇與交流。</p><p class="" dir="auto" id="3f8a3e84-2819-809c-909d-fc4e88246f6c">我認為，這樣的呈現方式很有意思，因為一道料理看似只是食材與烹調方式的組合，背後卻可能承載著族群的生活習慣、遷徙歷史與文化記憶。當不同文化的食材和料理方式相互交會時，形成的就不只是新的味道，也可能是城市獨特的文化樣貌。桃園的特色並非來自單一族群，而是在不同群體長期生活、交流與適應的過程中逐漸形成。透過料理來認識城市，讓我發現文化不一定要透過歷史課本或大量文字才能理解，也可以從每天接觸的食物與味道中被看見。</p><p class="" dir="auto" id="3f8a3e84-2819-8035-9bdd-dbd17183562c">整體而言，這次展覽最讓我驚喜的地方，是它讓我發現設計不只是把資訊整理得更漂亮，而是能透過空間、氣味、互動與日常生活經驗，讓原本抽象的概念變得具體，也讓觀眾產生自己的感受與思考。從匯流之橋的感官體驗，到數位碳排帶來的環境反思，再到料理背後的族群文化，我逐漸理解到，設計可以成為連結人與城市的媒介。這次參觀也讓我體會到，真正有意義的展覽不只是告訴我們一個地方有什麼，更重要的是讓我們重新思考自己如何理解這個地方，以及它與我們的生活有什麼關係。</p></div></details><details class="toggle" dir="auto" id="3f6a3e84-2819-8005-a495-c1c644642bf8" open=""><summary>與AI討論的原始連結</summary><div class="indented"><p class="" dir="auto" id="3f8a3e84-2819-806a-8efe-c19090067ef0"><a href="https://chatgpt.com/share/6acdcc75-f6ac-83ee-a0d9-9c9d49230c9c">https://chatgpt.com/share/6acdcc75-f6ac-83ee-a0d9-9c9d49230c9c</a></p></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

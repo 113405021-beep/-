@@ -1,0 +1,816 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>canva設計演練</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><style>html{background:#faf7f3}body{background:#faf7f3;color:#39342f}a[href="../../projects.html"],a[href="../../index.html"]{color:#39342f!important;background:#e9ded7!important;border-radius:24px!important;padding:8px 16px!important;text-decoration:none!important}</style><style>body{background:linear-gradient(135deg,#f9e0ed,#e7daf7 55%,#d9ebfa) fixed !important;min-height:100vh} .backlink{background:linear-gradient(120deg,#f5d0e4,#d4e9f9)!important;border-radius:24px}</style><style>html{min-height:100%;background:radial-gradient(ellipse at 0% 0%,#f5cfe3,transparent 55%),radial-gradient(ellipse at 100% 10%,#c5ddf8,transparent 55%),linear-gradient(145deg,#f5e9f5,#e2d8f5);background-attachment:fixed}body{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:clamp(16px,4vw,48px)!important;box-shadow:0 12px 38px #51457512;color:#34334c!important;box-sizing:border-box} </style></head><body><a href="../../projects.html" style="display:block;margin:16px 0;color:#75699e">← 返回個人作品集</a><article class="page sans" id="40ca3e84-2819-8087-be04-d6f6916a40f8"><header><h1 class="page-title" dir="auto"><strong>canva設計演練</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p class="" dir="auto" id="40ca3e84-2819-8096-ab5f-cc9fed71557a">海報圖片</p><figure class="image" data-notion-image="canva%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B4/%E6%95%B8%E4%BD%8D%E9%81%8E%E8%BC%89%EF%BC%9A%E9%80%9A%E7%9F%A5%E8%AD%A6%E5%A0%B1%E4%BA%BA%E9%AB%94%E8%97%9D%E8%A1%93%E6%B5%B7%E5%A0%B1.png" dir="ltr" id="40ca3e84-2819-803e-80ab-d43dfb56c9cb"><a href="canva%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B4/%E6%95%B8%E4%BD%8D%E9%81%8E%E8%BC%89%EF%BC%9A%E9%80%9A%E7%9F%A5%E8%AD%A6%E5%A0%B1%E4%BA%BA%E9%AB%94%E8%97%9D%E8%A1%93%E6%B5%B7%E5%A0%B1.png"><img src="canva%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B4/%E6%95%B8%E4%BD%8D%E9%81%8E%E8%BC%89%EF%BC%9A%E9%80%9A%E7%9F%A5%E8%AD%A6%E5%A0%B1%E4%BA%BA%E9%AB%94%E8%97%9D%E8%A1%93%E6%B5%B7%E5%A0%B1.png" style="width:704px"/></a></figure><p class="" dir="auto" id="40ca3e84-2819-8047-a3e6-ee697cf623cf"><a href="https://canva.link/f26ahrkvhbc1sl1">https://canva.link/f26ahrkvhbc1sl1</a><br/>chatgpt討論連結：<a href="https://chatgpt.com/share/6ae8b8d4-04d4-83ec-9b75-3db9138577a0">https://chatgpt.com/share/6ae8b8d4-04d4-83ec-9b75-3db9138577a0</a><br/></p><p class="" dir="auto" id="40ca3e84-2819-806c-a2cb-cd76235dee75">海報圖片</p><figure class="image" data-notion-image="canva%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B4/%E6%97%A5%E6%9C%AC%E6%97%85%E9%81%8A%E6%96%87%E9%9D%92%E6%B5%B7%E5%A0%B1.png" dir="ltr" id="40ca3e84-2819-8088-8243-f3535525841c"><a href="canva%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B4/%E6%97%A5%E6%9C%AC%E6%97%85%E9%81%8A%E6%96%87%E9%9D%92%E6%B5%B7%E5%A0%B1.png"><img src="canva%E8%A8%AD%E8%A8%88%E6%BC%94%E7%B7%B4/%E6%97%A5%E6%9C%AC%E6%97%85%E9%81%8A%E6%96%87%E9%9D%92%E6%B5%B7%E5%A0%B1.png" style="width:704px"/></a></figure><p class="" dir="auto" id="40ca3e84-2819-80e0-89df-c7f42cac6170"><a href="https://canva.link/0uiwxj1k65jifcy">https://canva.link/0uiwxj1k65jifcy</a><br/>chatgpt討論連結：<a href="https://chatgpt.com/share/6ae8c182-0c30-83e8-b7f8-3da69715793e">https://chatgpt.com/share/6ae8c182-0c30-83e8-b7f8-3da69715793e</a><br/><br/></p><h1 class="" dir="auto" id="40ca3e84-2819-8096-acd2-fb97af8b109f">Canva 海報製作知識整理</h1><h2 class="" dir="auto" id="40ca3e84-2819-8014-ad64-c9af8f69399a">主題：TOO MUCH. TOO LOUD. — Digital Overload</h2><h3 class="" dir="auto" id="40ca3e84-2819-8079-8565-d77050c0afac">一、設計主題與概念</h3><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80d9-a83a-dc750e2582ba"><li style="list-style-type:disc"><strong>主題：</strong> 數位資訊過載（Digital Overload）</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8085-bb54-eddd723e9983"><li style="list-style-type:disc"><strong>核心概念：</strong> 現代人不斷接收訊息、通知與網路資訊，導致注意力分散、精神疲憊，甚至難以聽見自己內心的聲音。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80a4-a79e-fbb26e651ffe"><li style="list-style-type:disc"><strong>主標題：</strong> TOO MUCH. TOO LOUD.</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80ce-a643-dfc1e553a566"><li style="list-style-type:disc"><strong>副標題：</strong> YOU CAN'T HEAR YOURSELF THINK.</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8055-8fcf-dd5e2f47937b"><li style="list-style-type:disc"><strong>補充文案：</strong> A WORLD THAT NEVER STOPS NOTIFYING.</li></ul><h3 class="" dir="auto" id="40ca3e84-2819-80e2-bd40-e8a8c2c6ed4b">二、視覺風格</h3><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8044-bf31-c3edfded2d1e"><li style="list-style-type:disc"><strong>風格：</strong> Digital Glitch、Cyberpunk、復古電腦介面、數位拼貼</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8015-a82b-dd28b32567a3"><li style="list-style-type:disc"><strong>視覺特色：</strong><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80f0-a6cd-d66a32be114c"><li style="list-style-type:circle">高飽和電光藍背景</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8061-892a-de19949ec0d8"><li style="list-style-type:circle">螢光黃綠色塗鴉與錯位效果</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-806f-9493-eb64ebe6bc43"><li style="list-style-type:circle">黑白人物照片</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80f0-9f0c-dbaa6d8cc1c3"><li style="list-style-type:circle">像素圖示與復古電腦視窗</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80d6-92d2-ed92aefaf59a"><li style="list-style-type:circle">水平 glitch 線條、網點與條碼</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8083-9833-e059ab600657"><li style="list-style-type:circle">多層通知視窗，呈現資訊不斷湧入的感覺</li></ul></li></ul><h3 class="" dir="auto" id="40ca3e84-2819-8038-be41-de6518eadd04">三、色彩規劃</h3><table class="simple-table" dir="ltr" id="40ca3e84-2819-806d-9552-c318fdcafcda"><thead class="simple-table-header"><tr dir="ltr" id="40ca3e84-2819-806f-838e-c29fa7408b76"><th class="simple-table-header-color simple-table-header" id="mbBm">色彩</th><th class="simple-table-header-color simple-table-header" id="UJsl">色碼</th><th class="simple-table-header-color simple-table-header" id="^fSW">使用方式</th></tr></thead><tbody><tr dir="ltr" id="40ca3e84-2819-8058-9d9f-ee05bfec9d6e"><td class="" id="mbBm">電光藍</td><td class="" id="UJsl"><code>#2146F3</code></td><td class="" id="^fSW">海報背景</td></tr><tr dir="ltr" id="40ca3e84-2819-8059-afc8-db3c937bf1aa"><td class="" id="mbBm">螢光黃綠</td><td class="" id="UJsl"><code>#D8FF3E</code></td><td class="" id="^fSW">主標題、塗鴉、警示元素</td></tr><tr dir="ltr" id="40ca3e84-2819-80b3-a34f-c8a5e2f4bfd1"><td class="" id="mbBm">白色</td><td class="" id="UJsl"><code>#FFFFFF</code></td><td class="" id="^fSW">主要文字、通知卡片</td></tr><tr dir="ltr" id="40ca3e84-2819-80fc-a0f0-c75c61c0e768"><td class="" id="mbBm">近黑色</td><td class="" id="UJsl"><code>#111111</code></td><td class="" id="^fSW">警告視窗、文字與像素元素</td></tr></tbody></table><p class="" dir="auto" id="40ca3e84-2819-8040-bbae-f380289f5110"><strong>配色原則：</strong></p><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8098-b78f-ca6b1c8fcc6e"><li style="list-style-type:disc">以藍色作為主要背景，建立強烈的視覺辨識度。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80af-94ec-c73fd60274dc"><li style="list-style-type:disc">使用螢光黃綠作為強調色，增加刺激感與緊迫感。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8067-9001-e33aaf881fb4"><li style="list-style-type:disc">白色與黑色用於文字和介面，提升閱讀性。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80da-9b4e-ced25a4d4948"><li style="list-style-type:disc">控制強調色的使用範圍，避免所有元素同時搶眼。</li></ul><h3 class="" dir="auto" id="40ca3e84-2819-8075-803c-cdfabcfcd35d">四、版面與視覺層級</h3><ol class="numbered-list" dir="auto" id="40ca3e84-2819-804b-a34c-c82abb353e45" start="1" type="1"><li><strong>上方：</strong> 通知視窗與數位警告，呈現資訊不斷湧入的狀態。</li></ol><ol class="numbered-list" dir="auto" id="40ca3e84-2819-8077-aac1-c2b69e5063ae" start="2" type="1"><li><strong>中央：</strong> 黑白人物作為主要視覺焦點，周圍搭配塗鴉與 glitch 線條。</li></ol><ol class="numbered-list" dir="auto" id="40ca3e84-2819-80cf-83de-eb9bbd12383e" start="3" type="1"><li><strong>中下方：</strong> 主標題 <code>TOO MUCH. TOO LOUD.</code>，以粗體、破碎或錯位效果呈現。</li></ol><ol class="numbered-list" dir="auto" id="40ca3e84-2819-8033-8875-e259a8de62e5" start="4" type="1"><li><strong>下方：</strong> 副標題與補充文案，說明海報的核心概念。</li></ol><ol class="numbered-list" dir="auto" id="40ca3e84-2819-808f-bda5-e2610c9154d3" start="5" type="1"><li><strong>周圍裝飾：</strong> 像素警告圖示、資料夾、游標、條碼等，補充數位介面氛圍。</li></ol><h3 class="" dir="auto" id="40ca3e84-2819-8048-a758-c830390eb526">五、Canva 製作流程</h3><h4 class="" dir="auto" id="40ca3e84-2819-8036-8181-eb1acab2f11c">1. 建立畫布</h4><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80d4-bf3e-d30bac655970"><li style="list-style-type:disc">選擇 A3 直式尺寸：297 × 420 mm。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8056-96ef-d7234cb2be58"><li style="list-style-type:disc">設定背景色為電光藍 <code>#2146F3</code>。</li></ul><h4 class="" dir="auto" id="40ca3e84-2819-80fa-bfe1-f64fc9a3dbda">2. 製作主標題</h4><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8064-8787-cc6fb6c9beca"><li style="list-style-type:disc">使用粗體、窄體或具有衝擊力的字體，例如 Anton、League Spartan。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80c1-a8c8-d17d686e3d7e"><li style="list-style-type:disc">將標題分成兩行：<ul class="bulleted-list" dir="auto" id="40ca3e84-2819-803c-a4e7-e1ee87ee7113"><li style="list-style-type:circle">TOO MUCH.</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8036-a461-dae516b13e49"><li style="list-style-type:circle">TOO LOUD.</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80e4-bb6d-e5849f2e1003"><li style="list-style-type:disc">可複製文字圖層，將底層改成螢光黃綠並稍微移位，製作 glitch 錯位效果。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80f6-8155-c0cd9b63a15c"><li style="list-style-type:disc">使用筆刷、破碎或數位扭曲效果時，需保留文字辨識度。</li></ul><h4 class="" dir="auto" id="40ca3e84-2819-803b-9355-ceadd8e6aaa6">3. 加入人物照片</h4><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80ca-9e7d-f18ff5e3d6ab"><li style="list-style-type:disc">選擇表情具有情緒張力的人物照片。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80e7-8181-e46b06616f5c"><li style="list-style-type:disc">將照片轉成黑白，與高飽和背景形成對比。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8007-a176-ecff5bcaf5b8"><li style="list-style-type:disc">可使用背景移除或人物去背功能，讓人物融入海報。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80c6-ba1a-e84ee270192b"><li style="list-style-type:disc">將人物放在中央，作為主要視覺焦點。</li></ul><h4 class="" dir="auto" id="40ca3e84-2819-8061-913f-d5c33c0e827c">4. 製作通知卡片</h4><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8069-a735-f09bd7be21bc"><li style="list-style-type:disc">使用圓角矩形作為卡片底色。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8094-9c27-eef1c437b7a6"><li style="list-style-type:disc">加入標題、通知內容、時間與小圖示。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8064-86a0-cc8e38af99f1"><li style="list-style-type:disc">白色卡片可搭配深色文字；黑色警告卡片可搭配白色與螢光綠文字。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-804f-a108-f96d4837d473"><li style="list-style-type:disc">將卡片中的元素群組，方便移動、縮放與複製。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80be-90f4-c82c4f4826be"><li style="list-style-type:disc">透過不同大小、角度與重疊方式，呈現通知不斷累積的感覺。</li></ul><h4 class="" dir="auto" id="40ca3e84-2819-80eb-a625-dc6d00bfcd30">5. 加入數位裝飾</h4><p class="" dir="auto" id="40ca3e84-2819-80a2-a02f-ea66368e133e">可在 Canva「元素」搜尋以下關鍵字：</p><table class="simple-table" dir="ltr" id="40ca3e84-2819-80fe-8c6e-e3b67063fe07"><thead class="simple-table-header"><tr dir="ltr" id="40ca3e84-2819-807c-a2b9-f2edf3b519cb"><th class="simple-table-header-color simple-table-header" id="vd?b">元素</th><th class="simple-table-header-color simple-table-header" id="piCv">搜尋關鍵字</th></tr></thead><tbody><tr dir="ltr" id="40ca3e84-2819-8024-8bd6-f5910a288621"><td class="" id="vd?b">通知視窗</td><td class="" id="piCv"><code>notification popup</code>、<code>message window</code></td></tr><tr dir="ltr" id="40ca3e84-2819-804d-a2fc-db6027de474d"><td class="" id="vd?b">對話圖示</td><td class="" id="piCv"><code>message icon</code>、<code>chat bubble</code></td></tr><tr dir="ltr" id="40ca3e84-2819-80ad-8221-f9d00899750f"><td class="" id="vd?b">數位故障效果</td><td class="" id="piCv"><code>glitch lines</code>、<code>pixel glitch</code></td></tr><tr dir="ltr" id="40ca3e84-2819-803d-9e61-e5aa01e77d0c"><td class="" id="vd?b">游標圖示</td><td class="" id="piCv"><code>cursor icon</code>、<code>pixel arrow</code></td></tr><tr dir="ltr" id="40ca3e84-2819-8040-904f-d2e996c00015"><td class="" id="vd?b">條碼</td><td class="" id="piCv"><code>barcode</code></td></tr><tr dir="ltr" id="40ca3e84-2819-80cc-939e-df3473ebac57"><td class="" id="vd?b">像素圖示</td><td class="" id="piCv"><code>pixel warning</code>、<code>pixel folder</code></td></tr><tr dir="ltr" id="40ca3e84-2819-80a6-a2c6-d2ebdfeea9b9"><td class="" id="vd?b">網點效果</td><td class="" id="piCv"><code>halftone texture</code></td></tr><tr dir="ltr" id="40ca3e84-2819-806b-9a05-e84879d4df7c"><td class="" id="vd?b">手繪</td><td class="" id="piCv"></td></tr></tbody></table><h1 class="" dir="auto" id="40ca3e84-2819-8053-9c22-dd0e6cb411cc">Canva 簡報製作過程整理</h1><h2 class="" dir="auto" id="40ca3e84-2819-80ff-8107-f0f21de75dd0">1. 主題發想</h2><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80a9-a7da-cdaf212a5882"><li style="list-style-type:disc">與 ChatGPT 討論簡報主題及視覺呈現方向。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80a5-9eb6-e39ace49fcb3"><li style="list-style-type:disc">選擇主題：數位雜訊。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80cd-8e3a-f4b13d59730c"><li style="list-style-type:disc">主題方向：數位生活、資訊過量、網路干擾等現代議題。</li></ul><h2 class="" dir="auto" id="40ca3e84-2819-809f-90d4-c204278ff5ab">2. 視覺風格與配色</h2><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80c3-8a6b-dbf1d160bb6b"><li style="list-style-type:disc">參考 ChatGPT 提供的設計範例。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8003-bd32-eacf994d76a8"><li style="list-style-type:disc">選擇自己喜歡的配色與數位化風格。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80cc-8ad1-d8034b63b8ae"><li style="list-style-type:disc">先確定整體色彩，再進行版面與元素設計。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8006-957e-c1b9ef2466f9"><li style="list-style-type:disc">以數位介面、科技圖形作為主要視覺元素。</li></ul><h2 class="" dir="auto" id="40ca3e84-2819-80fd-bba5-f0d156474594">3. Canva 實際製作</h2><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-807a-89b5-c1e6573fe524"><li style="list-style-type:disc">使用 Canva 進行簡報版面設計。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80b4-a2de-f566ae7a9bc4"><li style="list-style-type:disc">依照 AI 範例調整配色與視覺風格。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8020-8f84-d823118d10d4"><li style="list-style-type:disc">選擇符合「數位雜訊」主題的圖形元素。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8040-acad-cd72dae008e0"><li style="list-style-type:disc">嘗試透過不同元素呈現數位環境與資訊干擾感。</li></ul><h2 class="" dir="auto" id="40ca3e84-2819-80ef-bc08-c6349d511411">4. 製作過程遇到的困難</h2><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80be-9487-f632aa36da93"><li style="list-style-type:disc">AI 範例中的訊息彈窗、介面視窗等 UI 元素較難在 Canva 中完整重現。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80e6-95a8-c715e7a4a6f6"><li style="list-style-type:disc">改以其他數位化圖形替代，例如：<ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8013-abb0-d03a973394c6"><li style="list-style-type:circle">滑鼠游標</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80bc-82e2-ff8d464e3c3d"><li style="list-style-type:circle">警示符號</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-800c-b0f4-cae3bcf78afb"><li style="list-style-type:circle">數位圖形與介面元素</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8036-aa8f-cf20aa625284"><li style="list-style-type:disc">初步完成後，發現整體版面與元素配置仍不夠協調。</li></ul><h2 class="" dir="auto" id="40ca3e84-2819-8085-a45a-d44f4e6ff701">5. AI 協助後續調整</h2><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-8072-9629-c25aa8b4ff93"><li style="list-style-type:disc">將初步完成的作品提供給 ChatGPT 檢視。</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80f2-abda-e435455a7d29"><li style="list-style-type:disc">根據建議調整：<ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80ec-8390-c40012f8ef1a"><li style="list-style-type:circle">元素位置與排列</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-806d-9451-e053ca67321c"><li style="list-style-type:circle">版面配置</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80e8-9b8e-da0337244496"><li style="list-style-type:circle">視覺層次</li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-805f-8046-e225d6e2f698"><li style="list-style-type:circle">整體配色與協調性</li></ul></li></ul><ul class="bulleted-list" dir="auto" id="40ca3e84-2819-80fa-89a2-d78fb5acd8fb"><li style="list-style-type:disc">完成最後的設計微調。</li></ul><p class="" dir="auto" id="40ca3e84-2819-8081-aba0-f6a7c93d0434">
+</p><h2 class="" dir="auto" id="40ca3e84-2819-8005-b8e4-d6e94c7ea501">Canva 與 AI 協作的設計心得</h2><p class="" dir="auto" id="40ca3e84-2819-8011-a698-f8e5547e584b">過去使用 Canva 時，我通常會直接搜尋現成的範本，再依照自己的需求修改文字與圖片，較少真正思考整體的視覺設計。然而，這次透過 ChatGPT 先討論設計方向、主題與配色，再開始進行製作，讓我對設計流程有了不一樣的體會。其中，我認為配色是最影響整體視覺效果的元素之一，因為它不僅能決定作品的氛圍，也會影響觀者對主題的第一印象。透過事先討論色彩與風格，我在製作時更有明確的方向，也能加入符合自己喜好與想法的元素，而不是單純套用他人的範本。這次經驗讓我發現，Canva 不只是修改模板的工具，也能成為真正實踐個人設計想法的平台。</p><p class="" dir="auto" id="40ca3e84-2819-80f8-9ba6-e3e852c8eed8">在製作第一份以「數位雜訊」為主題的簡報時，我先與 AI 討論適合的主題與視覺呈現方式。最後選擇數位相關的題材，是因為我認為它與現代人的生活密切相關，也反映了當前社會面臨的資訊過量、網路干擾等問題。此外，AI 提供的設計範例在配色與整體風格上很吸引我，因此我先以相近的色彩搭配作為設計基礎，希望透過數位化的視覺元素呈現主題。</p><p class="" dir="auto" id="40ca3e84-2819-800b-91c5-fe55ab49cdde">不過，在實際使用 Canva 製作的過程中，我也遇到了一些困難。AI 範例中包含許多訊息彈窗、介面視窗等 UI 元素，雖然這些設計能有效營造數位環境的感覺，但在 Canva 中要完整重現並不容易。因此，我嘗試改用滑鼠游標、警示符號及其他數位圖形來補足視覺效果。這個過程讓我意識到，AI 提供的設計範例雖然能帶來靈感，卻不一定能直接轉化為實際作品，仍需要依照工具的功能與自己的操作能力進行調整。</p><p class="" dir="auto" id="40ca3e84-2819-8079-9f9e-df8aef62a317">最後，當我完成初步設計後，發現單純使用 Canva 排列元素，整體視覺仍然不夠理想，部分元素之間的關係也不夠協調。因此，我再次透過 ChatGPT 協助檢視海報，並針對版面配置、元素位置與視覺層次進行微調。這讓我體會到，AI 在設計過程中不只是提供範本或素材，也能作為反覆檢視與修正作品的輔助工具。</p><p class="" dir="auto" id="40ca3e84-2819-8081-bcbc-caf4d9236059">整體而言，這次經驗讓我學會將 AI 融入設計流程的不同階段，從前期的主題發想、配色規劃，到中期的元素選擇，以及後期的版面調整。我認為最重要的改變，是從過去「先找範本再修改」，轉變成「先思考設計理念，再利用工具實現」。雖然 AI 能提供許多創意與建議，但最後仍需要自己判斷哪些元素適合主題、哪些效果能實際完成。透過這樣的合作方式，我不僅更有方向地完成作品，也開始理解設計並不是單純把好看的元素放在一起，而是透過有目的的選擇與安排，讓視覺呈現真正傳達出自己的想法。</p><p class="" dir="auto" id="40ca3e84-2819-80f3-9d6e-c347c969a7e8">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

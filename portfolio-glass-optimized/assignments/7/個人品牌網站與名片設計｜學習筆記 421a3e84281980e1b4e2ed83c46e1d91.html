@@ -1,0 +1,814 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>個人品牌網站與名片設計｜學習筆記</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><style>html{background:#faf7f3}body{background:#faf7f3;color:#39342f}a[href="../../projects.html"],a[href="../../index.html"]{color:#39342f!important;background:#e9ded7!important;border-radius:24px!important;padding:8px 16px!important;text-decoration:none!important}</style><style>body{background:linear-gradient(135deg,#f9e0ed,#e7daf7 55%,#d9ebfa) fixed !important;min-height:100vh} .backlink{background:linear-gradient(120deg,#f5d0e4,#d4e9f9)!important;border-radius:24px}</style><style>html{min-height:100%;background:radial-gradient(ellipse at 0% 0%,#f5cfe3,transparent 55%),radial-gradient(ellipse at 100% 10%,#c5ddf8,transparent 55%),linear-gradient(145deg,#f5e9f5,#e2d8f5);background-attachment:fixed}body{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:clamp(16px,4vw,48px)!important;box-shadow:0 12px 38px #51457512;color:#34334c!important;box-sizing:border-box} </style></head><body><a href="../../projects.html" style="display:block;margin:16px 0;color:#75699e">← 返回個人作品集</a><article class="page sans" id="421a3e84-2819-80e1-b4e2-ed83c46e1d91"><header><h1 class="page-title" dir="auto">個人品牌網站與名片設計｜學習筆記</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 class="" dir="auto" id="421a3e84-2819-804d-8522-dc3b85fd28cf">一、個人介紹網站的規劃</h2><h3 class="" dir="auto" id="421a3e84-2819-8061-a400-c45f3af325c1">1. 網站設計目的</h3><p class="" dir="auto" id="421a3e84-2819-80f0-9001-c8b7fefdc63e">建立一個完整的個人介紹網站，除了介紹個人背景，也能展示學習歷程、設計作品與專業技能，讓瀏覽者快速認識自己。</p><p class="" dir="auto" id="421a3e84-2819-8040-83de-dd6ffd8ce521">網站可以作為：</p><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80dd-8a35-d4f7e356f9ee"><li style="list-style-type:disc">個人履歷與自我介紹。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-807b-b196-ebb6ad6cc491"><li style="list-style-type:disc">設計作品集（Portfolio）。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-800b-b56f-e3cdf8a41e6b"><li style="list-style-type:disc">學習成果展示。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80da-bd9d-dc070e32dc6d"><li style="list-style-type:disc">個人品牌形象建立。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80be-9f0f-cb2ae9fbdcf8"><li style="list-style-type:disc">名片 QR Code 的連結目的地。</li></ul><h3 class="" dir="auto" id="421a3e84-2819-8089-95ec-ef4cb1180378">2. 個人網站應該包含的內容</h3><table class="simple-table" dir="ltr" id="421a3e84-2819-80cc-8760-da810109f96d"><thead class="simple-table-header"><tr dir="ltr" id="421a3e84-2819-80b6-86a7-d95d419e50b8"><th class="simple-table-header-color simple-table-header" id="QJP|">區塊</th><th class="simple-table-header-color simple-table-header" id="]Oz[">主要內容</th><th class="simple-table-header-color simple-table-header" id="f`;=">設計目的</th></tr></thead><tbody><tr dir="ltr" id="421a3e84-2819-804b-8e23-d821cd66a3e8"><td class="" id="QJP|">Home / Hero</td><td class="" id="]Oz[">中英文姓名、個人定位、簡短介紹</td><td class="" id="f`;=">建立第一印象</td></tr><tr dir="ltr" id="421a3e84-2819-8043-a2bb-c68c4c351bba"><td class="" id="QJP|">About Me</td><td class="" id="]Oz[">個人背景、興趣、個人特質</td><td class="" id="f`;=">讓瀏覽者認識自己</td></tr><tr dir="ltr" id="421a3e84-2819-8021-be1a-c7b26ba503ce"><td class="" id="QJP|">Learning Journey</td><td class="" id="]Oz[">學習經歷、課程與成長歷程</td><td class="" id="f`;=">呈現學習過程</td></tr><tr dir="ltr" id="421a3e84-2819-80d1-a79f-f853ba86f64b"><td class="" id="QJP|">Selected Projects</td><td class="" id="]Oz[">UI/UX、品牌識別、海報等作品</td><td class="" id="f`;=">展示實際成果</td></tr><tr dir="ltr" id="421a3e84-2819-8044-a670-c4a2881632fe"><td class="" id="QJP|">Skills &amp; Tools</td><td class="" id="]Oz[">Figma、Canva、HTML、CSS、Bootstrap</td><td class="" id="f`;=">呈現技能</td></tr><tr dir="ltr" id="421a3e84-2819-8071-b4b0-d83b735261d5"><td class="" id="QJP|">Interests</td><td class="" id="]Oz[">旅行、音樂、視覺觀察等</td><td class="" id="f`;=">增加個人特色</td></tr><tr dir="ltr" id="421a3e84-2819-803d-97f1-de7d59a88d41"><td class="" id="QJP|">Contact</td><td class="" id="]Oz[">Email、社群連結、作品集入口</td><td class="" id="f`;=">提供聯絡方式</td></tr></tbody></table><h3 class="" dir="auto" id="421a3e84-2819-8090-97e1-ffc6d4eb7a3f">3. 個人網站的內容方向</h3><p class="" dir="auto" id="421a3e84-2819-8081-8bd0-d37598ca8752">目前規劃的作品展示包括：</p><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8092-96ed-ceefbd34941d"><li style="list-style-type:disc"><strong>UI/UX 設計：</strong> 二手交易平台「旋轉」介面設計。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-804a-868e-e368528195b9"><li style="list-style-type:disc"><strong>品牌識別：</strong> 品牌 Logo、色彩與視覺識別練習。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-800c-8c0a-c28b30c30a30"><li style="list-style-type:disc"><strong>平面設計：</strong> 主題海報與版面編排。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8059-a3e3-c4b811961ec2"><li style="list-style-type:disc"><strong>網頁設計：</strong> 個人介紹網站與前端設計練習。</li></ul><p class="" dir="auto" id="421a3e84-2819-8075-9308-faa6712e6cf2">技能工具：</p><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80da-b02b-df51a5a30429"><li style="list-style-type:disc">Figma：介面設計與原型製作。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8045-b287-e2fa71b16045"><li style="list-style-type:disc">Canva：海報、簡報與視覺排版。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-803b-8d23-ee44eba59270"><li style="list-style-type:disc">HTML：網頁結構。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80a6-b114-d50ee763ed68"><li style="list-style-type:disc">CSS：網頁樣式與視覺呈現。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80da-b0db-d56e945d6171"><li style="list-style-type:disc">Bootstrap：協助建立響應式網頁的前端框架。</li></ul><hr dir="auto" id="421a3e84-2819-805a-8233-c9f741bb8aca"/><h2 class="" dir="auto" id="421a3e84-2819-8094-b996-cd35c46c6e86">二、個人網站的視覺設計</h2><h3 class="" dir="auto" id="421a3e84-2819-80cd-9728-eccb88c3e628">1. 整體風格</h3><p class="" dir="auto" id="421a3e84-2819-805d-b812-da76f2e16163"><strong>Macaron Pastel × Minimal × Playful</strong></p><p class="" dir="auto" id="421a3e84-2819-804f-b497-eac2190b0fb2">以柔和的馬卡龍色系搭配簡潔的版面，呈現活潑、親切且具有設計感的個人形象。</p><h3 class="" dir="auto" id="421a3e84-2819-809f-9874-cd169d40a1fa">2. 配色規劃</h3><table class="simple-table" dir="ltr" id="421a3e84-2819-8066-b3ef-dc8f4815aa9a"><thead class="simple-table-header"><tr dir="ltr" id="421a3e84-2819-8061-ad6f-cc80d12da8e8"><th class="simple-table-header-color simple-table-header" id="fTI^">顏色</th><th class="simple-table-header-color simple-table-header" id="hdag">使用方向</th></tr></thead><tbody><tr dir="ltr" id="421a3e84-2819-8045-b5b8-fad3fb9ceb3e"><td class="" id="fTI^">淡紫色</td><td class="" id="hdag">主要識別色、標題</td></tr><tr dir="ltr" id="421a3e84-2819-808f-9d4c-ec91f79582c4"><td class="" id="fTI^">粉紅色</td><td class="" id="hdag">裝飾、重點區域</td></tr><tr dir="ltr" id="421a3e84-2819-80dd-958c-f00370515b48"><td class="" id="fTI^">奶油黃色</td><td class="" id="hdag">小面積點綴</td></tr><tr dir="ltr" id="421a3e84-2819-80eb-9a6c-e23b2ea236a1"><td class="" id="fTI^">薄荷綠</td><td class="" id="hdag">輔助區塊</td></tr><tr dir="ltr" id="421a3e84-2819-80be-afe5-e58df94cb18c"><td class="" id="fTI^">天空藍</td><td class="" id="hdag">輔助色與裝飾</td></tr><tr dir="ltr" id="421a3e84-2819-8053-adfc-da90b7b86f6e"><td class="" id="fTI^">米白色</td><td class="" id="hdag">背景、留白</td></tr></tbody></table><h3 class="" dir="auto" id="421a3e84-2819-80cf-8a47-c23e695a429d">3. 視覺元素</h3><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80c6-87c9-ca8e5a4bc09a"><li style="list-style-type:disc">圓角卡片（Rounded Cards）。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8071-a972-d600893c5d15"><li style="list-style-type:disc">柔和色塊與圓形裝飾。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8064-9a73-f88bba9ad059"><li style="list-style-type:disc">手繪線條與小星星。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-809a-85fc-c1a229e7cc72"><li style="list-style-type:disc">適當留白，避免資訊過度擁擠。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80d0-98a5-d5ae864d7a34"><li style="list-style-type:disc">統一字體、顏色、圓角與間距。</li></ul><h3 class="" dir="auto" id="421a3e84-2819-8049-a786-f6760bed3238">4. 網站設計原則</h3><ol class="numbered-list" dir="auto" id="421a3e84-2819-80e9-aa91-c740c89c068a" start="1" type="1"><li><strong>一致性（Consistency）：</strong> 網站各區塊維持相同的配色與視覺語言。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8000-9b76-e040943d90d5" start="2" type="1"><li><strong>層級（Visual Hierarchy）：</strong> 姓名、標題、內文要有清楚的視覺層次。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80e1-9207-d1df82047d71" start="3" type="1"><li><strong>易讀性（Readability）：</strong> 避免過多裝飾影響文字閱讀。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80af-8f2b-c4ac23517500" start="4" type="1"><li><strong>留白（White Space）：</strong> 讓資訊有足夠空間，提升整體質感。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-805f-a341-c96a37bb6f29" start="5" type="1"><li><strong>響應式設計（Responsive Design）：</strong> 確保手機、平板與電腦都能正常瀏覽。</li></ol><hr dir="auto" id="421a3e84-2819-8078-8fea-e94507c0087b"/><h2 class="" dir="auto" id="421a3e84-2819-801c-9f04-e43346c3913e">三、HTML、CSS 與網頁架構</h2><h3 class="" dir="auto" id="421a3e84-2819-80d0-af14-d658cd8d293a">1. HTML 是什麼？</h3><p class="" dir="auto" id="421a3e84-2819-80db-977a-e6290728394a">HTML（HyperText Markup Language）是網頁的標記語言，主要負責建立網頁的內容與結構。</p><p class="" dir="auto" id="421a3e84-2819-80fa-981c-e8f18d64cfb2">常見元素：</p><table class="simple-table" dir="ltr" id="421a3e84-2819-801e-a50a-feeac11cc214"><thead class="simple-table-header"><tr dir="ltr" id="421a3e84-2819-8082-b71d-c5ded37506b5"><th class="simple-table-header-color simple-table-header" id="XRxH">HTML 元素</th><th class="simple-table-header-color simple-table-header" id=":QB:">功能</th></tr></thead><tbody><tr dir="ltr" id="421a3e84-2819-80e2-a4d0-e381c7d27eed"><td class="" id="XRxH"><code>&lt;header&gt;</code></td><td class="" id=":QB:">網頁頁首</td></tr><tr dir="ltr" id="421a3e84-2819-80d2-ab06-c88878e37a18"><td class="" id="XRxH"><code>&lt;nav&gt;</code></td><td class="" id=":QB:">導覽列</td></tr><tr dir="ltr" id="421a3e84-2819-8027-8d5c-f5b762828c1e"><td class="" id="XRxH"><code>&lt;main&gt;</code></td><td class="" id=":QB:">主要內容</td></tr><tr dir="ltr" id="421a3e84-2819-8037-85de-d891fdce8f64"><td class="" id="XRxH"><code>&lt;section&gt;</code></td><td class="" id=":QB:">內容區塊</td></tr><tr dir="ltr" id="421a3e84-2819-802a-944b-cf37647063c6"><td class="" id="XRxH"><code>&lt;h1&gt;</code>、<code>&lt;h2&gt;</code></td><td class="" id=":QB:">標題</td></tr><tr dir="ltr" id="421a3e84-2819-80a3-bfb9-dfafe0a26ad4"><td class="" id="XRxH"><code>&lt;p&gt;</code></td><td class="" id=":QB:">段落</td></tr><tr dir="ltr" id="421a3e84-2819-80d4-a99e-d34bbe735159"><td class="" id="XRxH"><code>&lt;img&gt;</code></td><td class="" id=":QB:">圖片</td></tr><tr dir="ltr" id="421a3e84-2819-806b-a9d8-fdbd1a393efc"><td class="" id="XRxH"><code>&lt;a&gt;</code></td><td class="" id=":QB:">超連結</td></tr><tr dir="ltr" id="421a3e84-2819-80a1-8cea-eda7b06d16d6"><td class="" id="XRxH"><code>&lt;footer&gt;</code></td><td class="" id=":QB:">頁尾</td></tr></tbody></table><h3 class="" dir="auto" id="421a3e84-2819-80c6-8cfc-eb08689ba969">2. CSS 是什麼？</h3><p class="" dir="auto" id="421a3e84-2819-8070-8b4e-c96981da1c12">CSS（Cascading Style Sheets）負責控制網頁的視覺呈現。</p><p class="" dir="auto" id="421a3e84-2819-804f-a41d-e9b496c4315f">常見應用：</p><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8007-97df-eccd87ecc220"><li style="list-style-type:disc">顏色與背景。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8035-ab6b-d92c76da86ae"><li style="list-style-type:disc">字體大小與字型。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8042-b0bd-faada866ec2f"><li style="list-style-type:disc">元素間距。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8080-b3f2-e1e9ca55be3b"><li style="list-style-type:disc">圓角與陰影。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80f8-a534-ffe612e16d7f"><li style="list-style-type:disc">排版與對齊。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80a4-8942-e81222288e25"><li style="list-style-type:disc">手機版與電腦版的版面調整。</li></ul><h3 class="" dir="auto" id="421a3e84-2819-80a9-9f51-f2da8ab49a73">3. Bootstrap 是什麼？</h3><p class="" dir="auto" id="421a3e84-2819-80a2-b025-cbd311bd815d">Bootstrap 是一套免費、開源的前端框架，可以利用預先設計好的元件快速建立網頁。</p><p class="" dir="auto" id="421a3e84-2819-80ad-bd9a-ff4d64429ca5">常見功能：</p><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8049-b3a3-de55fae1052a"><li style="list-style-type:disc">Grid System：網格排版。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8041-ae00-ea83c9c2dbf4"><li style="list-style-type:disc">Navbar：導覽列。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8033-ae2a-e97dec22ad5e"><li style="list-style-type:disc">Card：卡片。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-807e-8e09-fd4c621ad92a"><li style="list-style-type:disc">Button：按鈕。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80e0-a8f7-d469ace73c2f"><li style="list-style-type:disc">Form：表單。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80fb-bbca-ec60059a5239"><li style="list-style-type:disc">Responsive Design：響應式版面。</li></ul><p class="" dir="auto" id="421a3e84-2819-8088-b7eb-f751b04f035f">Bootstrap 適合用來加快網頁開發，但不代表不需要 HTML 和 CSS。若想建立具有個人特色的網站，仍然需要自行調整樣式。</p><hr dir="auto" id="421a3e84-2819-8043-919e-d3844e008424"/><h2 class="" dir="auto" id="421a3e84-2819-80e0-93e5-c5e8d7ada869">四、GitHub 與 GitHub Pages</h2><h3 class="" dir="auto" id="421a3e84-2819-80e1-99e3-dd09286c8564">1. GitHub 是什麼？</h3><p class="" dir="auto" id="421a3e84-2819-806f-b9ec-e09490a4d3b4">GitHub 是一個程式碼託管與版本管理平台，可以用來保存、管理及分享網站程式碼。</p><p class="" dir="auto" id="421a3e84-2819-80cd-ada6-dcd96e358cdb">本次建立的 Repository：</p><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80d2-89f3-e7c86edb6313"><li style="list-style-type:disc">GitHub Username：<code>113405021-beep</code></li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8098-9fd4-fe10dba2e2be"><li style="list-style-type:disc">Repository Name：<code>tzu-yu-personal-website</code></li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-806d-a425-cd257f7f3c52"><li style="list-style-type:disc">Branch：<code>main</code></li></ul><p class="" dir="auto" id="421a3e84-2819-8004-b063-c7832e0b6dec">Repository 網址：</p><p class="" dir="auto" id="421a3e84-2819-80dd-80cc-c6a1c635d455"><a href="https://github.com/113405021-beep/tzu-yu-personal-website">https://github.com/113405021-beep/tzu-yu-personal-website</a></p><h3 class="" dir="auto" id="421a3e84-2819-8062-9ba0-ed46742f3552">2. GitHub Pages 是什麼？</h3><p class="" dir="auto" id="421a3e84-2819-80e0-a452-e58ec9c2c76c">GitHub Pages 是 GitHub 提供的靜態網站發布服務，可以將 Repository 裡的 HTML、CSS、JavaScript 等檔案發布成公開網站。</p><p class="" dir="auto" id="421a3e84-2819-8027-92b8-f8fbc202c8b6">預計網站網址：</p><p class="" dir="auto" id="421a3e84-2819-809e-bd5e-d06cffdb78b1"><a href="https://113405021-beep.github.io/tzu-yu-personal-website/">https://113405021-beep.github.io/tzu-yu-personal-website/</a></p><p class="" dir="auto" id="421a3e84-2819-8060-a2fe-de5a5b58ce9a">注意：網址是依照帳號與 Repository 名稱推算，仍須確認發布成功才能正式使用。</p><h3 class="" dir="auto" id="421a3e84-2819-8026-a082-d49725ae22e7">3. 將 HTML 上傳到 GitHub 的步驟</h3><ol class="numbered-list" dir="auto" id="421a3e84-2819-808a-9045-f074b5b6b22b" start="1" type="1"><li>先下載製作完成的 <code>index.html</code>。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8029-8261-f6c0bdc15c5b" start="2" type="1"><li>開啟自己的 GitHub Repository。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8062-8b5a-e733b0756944" start="3" type="1"><li>點選 <code>Add file</code>。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8055-a593-e3583bd26c97" start="4" type="1"><li>選擇 <code>Upload files</code>。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8025-85fc-de0754ee738c" start="5" type="1"><li>將 <code>index.html</code> 拖曳至上傳區域。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8065-bd11-f783de57f673" start="6" type="1"><li>若出現同名檔案，確認是否要覆蓋舊版本。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80e1-befe-fc1e7deca4d6" start="7" type="1"><li>點選 <code>Commit changes</code>。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8052-a331-cb1b5e0b6153" start="8" type="1"><li>等待檔案上傳完成。</li></ol><h3 class="" dir="auto" id="421a3e84-2819-8000-b82f-f1dd4db2368c">4. 開啟 GitHub Pages</h3><ol class="numbered-list" dir="auto" id="421a3e84-2819-8028-9cf8-ffdb0fc82568" start="1" type="1"><li>進入 Repository。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80fc-94fc-fac7470f6779" start="2" type="1"><li>點選上方的 <code>Settings</code>。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8058-9398-ec48057d75e6" start="3" type="1"><li>找到左側的 <code>Code and automation</code>。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8059-98e0-ea717de37e1e" start="4" type="1"><li>點選 <code>Pages</code>。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80e0-af49-c94c58967e81" start="5" type="1"><li>在 Build and deployment 設定：<ul class="bulleted-list" dir="auto" id="421a3e84-2819-8082-aee2-caadcaff12f6"><li style="list-style-type:disc">Source：<code>Deploy from a branch</code></li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-804c-ad51-c78d0a8d9f4e"><li style="list-style-type:disc">Branch：<code>main</code></li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80c1-8d65-f027a2142669"><li style="list-style-type:disc">Folder：<code>/(root)</code></li></ul></li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80d9-b9e1-ce502a60e143" start="6" type="1"><li>點選 <code>Save</code>。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8054-bc57-c496be630735" start="7" type="1"><li>等待 GitHub 完成網站部署。</li></ol><h3 class="" dir="auto" id="421a3e84-2819-8004-aff7-f8791561f073">5. 如何確認網站發布成功？</h3><p class="" dir="auto" id="421a3e84-2819-800e-85c3-d960791960e2">進入：</p><p class="" dir="auto" id="421a3e84-2819-80e5-97da-d17fa29287b5"><code>Settings → Pages</code></p><p class="" dir="auto" id="421a3e84-2819-80ef-9e8a-e38210652a93">如果看到：</p><p class="" dir="auto" id="421a3e84-2819-8042-86ce-f8df5b6933ab"><code>Your site is live at</code></p><p class="" dir="auto" id="421a3e84-2819-80cc-9ea7-e14cbbcce2e4">代表 GitHub Pages 已經成功發布，可以點擊網址開啟網站。</p><h3 class="" dir="auto" id="421a3e84-2819-8060-8ecc-daa3eb1e99b0">6. 更新網站的方法</h3><p class="" dir="auto" id="421a3e84-2819-80b2-8954-edbf8d39253b">當網站需要修改時：</p><ol class="numbered-list" dir="auto" id="421a3e84-2819-80d4-b10a-f09f37542db0" start="1" type="1"><li>修改本機的 HTML 或 CSS。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8043-8d58-d556a6a5f951" start="2" type="1"><li>進入原本的 Repository。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8034-81f0-d66b01dec5f6" start="3" type="1"><li>上傳更新後的檔案。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-800a-8442-e4567c00281a" start="4" type="1"><li>覆蓋舊版本。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80c5-bc96-eebf4e9997fb" start="5" type="1"><li>點選 <code>Commit changes</code>。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8095-9f5b-f20b900ddb72" start="6" type="1"><li>等待 GitHub Pages 重新部署。</li></ol><p class="" dir="auto" id="421a3e84-2819-8074-8291-cef69871fbf8"><strong>重要：</strong> <code>index.html</code> 通常是網站的首頁檔案，因此需要放在 GitHub Pages 指定的發布目錄中。</p><hr dir="auto" id="421a3e84-2819-80e0-aaed-d210da6a30a9"/><h2 class="" dir="auto" id="421a3e84-2819-8084-8f39-d538bcc51133">五、個人名片設計</h2><h3 class="" dir="auto" id="421a3e84-2819-80f3-8225-d3ad735083db">1. 名片基本規格</h3><table class="simple-table" dir="ltr" id="421a3e84-2819-8075-8ea5-e0c40ed30eac"><thead class="simple-table-header"><tr dir="ltr" id="421a3e84-2819-809e-9055-d65d67b58d85"><th class="simple-table-header-color simple-table-header" id="TBeg">項目</th><th class="simple-table-header-color simple-table-header" id="QW|a">規格</th></tr></thead><tbody><tr dir="ltr" id="421a3e84-2819-8041-b79b-c7ac8e5d826d"><td class="" id="TBeg">名片尺寸</td><td class="" id="QW|a">9 × 5.4 cm</td></tr><tr dir="ltr" id="421a3e84-2819-8013-8ecf-c4a87971a788"><td class="" id="TBeg">QR Code 尺寸</td><td class="" id="QW|a">1.8 × 1.8 cm</td></tr><tr dir="ltr" id="421a3e84-2819-806b-ab75-d85acefd783e"><td class="" id="TBeg">主要風格</td><td class="" id="QW|a">Macaron Pastel</td></tr><tr dir="ltr" id="421a3e84-2819-80a2-8c9f-cb0001fb7ae5"><td class="" id="TBeg">主要配色</td><td class="" id="QW|a">淡紫、粉紅、奶油黃、薄荷綠、天空藍</td></tr><tr dir="ltr" id="421a3e84-2819-8028-8cf4-e2acb627892c"><td class="" id="TBeg">背景</td><td class="" id="QW|a">米白色</td></tr></tbody></table><h3 class="" dir="auto" id="421a3e84-2819-8032-98a3-ec6a922ad1d6">2. 名片內容規劃</h3><p class="" dir="auto" id="421a3e84-2819-8000-b31a-f4bde238b4c3">正面主要資訊：</p><ul class="bulleted-list" dir="auto" id="421a3e84-2819-802f-99cf-ec2815ca8885"><li style="list-style-type:disc">中文姓名：顏子育</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80bb-a130-ea6086bfddb1"><li style="list-style-type:disc">英文姓名：Tzu-Yu Yen</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8099-810c-cf4d7dde0566"><li style="list-style-type:disc">個人定位或簡短標語。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-802c-859c-c40bc37d4f53"><li style="list-style-type:disc">Email。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80c1-83bb-d39d516e4946"><li style="list-style-type:disc">電話（若希望公開）。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80c7-9b9d-f3470fd11c8e"><li style="list-style-type:disc">個人網站或作品集網址。</li></ul><p class="" dir="auto" id="421a3e84-2819-8075-85ae-c78587061630">QR Code 區域：</p><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80b2-93fc-f61b112fe811"><li style="list-style-type:disc">預留 1.8 × 1.8 cm。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8068-bc44-f94f425c3b7c"><li style="list-style-type:disc">使用黑白高對比圖案。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8073-832a-fef85bba1497"><li style="list-style-type:disc">保留四周空白區域。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80fd-8fdb-f9eb190fc177"><li style="list-style-type:disc">避免其他裝飾干擾掃描。</li></ul><h3 class="" dir="auto" id="421a3e84-2819-8098-9b26-e17f9aa3654f">3. 名片視覺設計方向</h3><p class="" dir="auto" id="421a3e84-2819-801d-b4ab-f7ed0a6d5d7b">延續個人網站的視覺語言：</p><ul class="bulleted-list" dir="auto" id="421a3e84-2819-806c-9d7d-d94cca2ee8fc"><li style="list-style-type:disc">使用相同的馬卡龍色系。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8018-b76d-e7621d0c99ea"><li style="list-style-type:disc">使用圓角、柔和色塊與手繪裝飾。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8023-8b74-d278fa1a46d2"><li style="list-style-type:disc">以姓名作為主要視覺焦點。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8066-b692-e7da2c08d520"><li style="list-style-type:disc">將聯絡資訊整理成清楚的區塊。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8063-aead-df1ea72d491c"><li style="list-style-type:disc">QR Code 保持清晰，不要過度裝飾。</li></ul><h3 class="" dir="auto" id="421a3e84-2819-8078-8170-dfdae571a386">4. 印刷注意事項</h3><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8088-98e8-fdc396edfe19"><li style="list-style-type:disc">名片尺寸為 9 × 5.4 cm。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8079-88f8-f150073afff2"><li style="list-style-type:disc">出血通常預留四邊各 0.3 cm，但需確認印刷廠規格。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-801f-8571-e822deb67936"><li style="list-style-type:disc">重要文字不要太靠近裁切邊緣。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8094-94b6-d5dd752f9efe"><li style="list-style-type:disc">QR Code 必須保留足夠的白色留白。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8087-ac09-c0ba186a704c"><li style="list-style-type:disc">建議使用高解析度 PNG 或 SVG。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80c7-8ebd-c3238e6a84d1"><li style="list-style-type:disc">正式印刷前先實際掃描測試。</li></ul><hr dir="auto" id="421a3e84-2819-807a-8902-df6d84c93c05"/><h2 class="" dir="auto" id="421a3e84-2819-80e4-a74c-d0f551846fb5">六、QR Code 製作與應用</h2><h3 class="" dir="auto" id="421a3e84-2819-805c-b5ef-c9d4ca0c2504">1. QR Code 的用途</h3><p class="" dir="auto" id="421a3e84-2819-80d2-b36f-c5a71d5c5fdd">QR Code 可以讓別人透過手機掃描，直接進入個人介紹網站或作品集。</p><p class="" dir="auto" id="421a3e84-2819-80a6-9b32-d14c090cdbe8">本次預計連結：</p><p class="" dir="auto" id="421a3e84-2819-8090-98f0-d1656a7055e9"><code>https://113405021-beep.github.io/tzu-yu-personal-website/</code></p><h3 class="" dir="auto" id="421a3e84-2819-8097-a41b-d76987fbf238">2. 製作流程</h3><ol class="numbered-list" dir="auto" id="421a3e84-2819-804a-b324-e6cdc158bf3b" start="1" type="1"><li>確認 GitHub Pages 已成功發布。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-804a-98f5-f2058c0a24c4" start="2" type="1"><li>開啟個人網站。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8072-b4cb-d284c8dc79b0" start="3" type="1"><li>確認網站可以正常瀏覽。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8030-82e4-e966b8fb7ef9" start="4" type="1"><li>複製瀏覽器網址列中的完整網址。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8000-925e-eb42478ec80c" start="5" type="1"><li>開啟 QR Code 產生器，例如 QR Code Monkey。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80e3-92f3-f420a18159fb" start="6" type="1"><li>選擇 URL。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80c2-870a-c40ce8259df8" start="7" type="1"><li>貼上個人網站網址。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80e1-9431-d315e9738af8" start="8" type="1"><li>產生 QR Code。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80a9-a158-e1a740b2ff8c" start="9" type="1"><li>下載 PNG 或 SVG。</li></ol><ol class="numbered-list numbered-list-digits-2" dir="auto" id="421a3e84-2819-80a2-b822-f781d9b55b5b" start="10" type="1"><li>將 QR Code 放進名片預留位置。</li></ol><p class="" dir="auto" id="421a3e84-2819-80a3-8b1c-e674e7831423">QR Code 產生器：</p><p class="" dir="auto" id="421a3e84-2819-8067-adf7-f1c8b9a3e3e3"><a href="https://www.qrcode-monkey.com/">https://www.qrcode-monkey.com/</a></p><h3 class="" dir="auto" id="421a3e84-2819-807a-b334-f65e58608ed9">3. 如何複製 GitHub Pages 網址？</h3><p class="" dir="auto" id="421a3e84-2819-80c2-8111-f2a99901caf1">方法一：從 Pages 設定頁面複製。</p><ol class="numbered-list" dir="auto" id="421a3e84-2819-809f-a509-ffe1f3d81bf7" start="1" type="1"><li>進入 Repository。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8059-905f-f383be6ad4a4" start="2" type="1"><li>點選 <code>Settings → Pages</code>。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80dd-97ff-f04d1448c2b3" start="3" type="1"><li>找到 <code>Your site is live at</code>。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-808f-af6e-dff257176f75" start="4" type="1"><li>點擊網址。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8005-9578-fb8eb5e383c6" start="5" type="1"><li>在瀏覽器網址列選取網址。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80cc-99d2-ecfb6dab699d" start="6" type="1"><li>Mac 按 <code>Command + C</code>，Windows 按 <code>Ctrl + C</code>。</li></ol><p class="" dir="auto" id="421a3e84-2819-806c-90bc-f1f05d3f9611">方法二：直接複製瀏覽器網址列的網址。</p><p class="" dir="auto" id="421a3e84-2819-8068-b5a8-c6a0679f3e51">注意區分：</p><ul class="bulleted-list" dir="auto" id="421a3e84-2819-8072-ab1a-fbee231cfe53"><li style="list-style-type:disc"><code>github.com</code>：Repository 程式碼管理頁面。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-804a-affc-e4ab7400fe78"><li style="list-style-type:disc"><code>github.io</code>：實際發布的個人網站。</li></ul><p class="" dir="auto" id="421a3e84-2819-80d3-8249-c841c48faaba">製作名片 QR Code 時，應使用 <code>github.io</code> 的網站網址。</p><h3 class="" dir="auto" id="421a3e84-2819-80df-bd37-e928b44a346f">4. QR Code 注意事項</h3><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80ff-9c21-d26893d3846d"><li style="list-style-type:disc">必須使用真正產生的 QR Code，不能只放示意圖。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80b6-9630-e9fada4040ab"><li style="list-style-type:disc">確認連結正確。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80bb-a15c-c02b4b8ef393"><li style="list-style-type:disc">保留白色靜區（Quiet Zone）。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-80d7-b43c-e6b3cddbf912"><li style="list-style-type:disc">不要使用過低解析度的圖片。</li></ul><ul class="bulleted-list" dir="auto" id="421a3e84-2819-805a-8aa5-e0230b4e9429"><li style="list-style-type:disc">放進名片後，應使用不同手機實際掃描測試。</li></ul><hr dir="auto" id="421a3e84-2819-8082-9c14-f0ddbffdd082"/><h2 class="" dir="auto" id="421a3e84-2819-800d-a907-c254b18b375d">七、目前專案進度與待完成事項</h2><h3 class="" dir="auto" id="421a3e84-2819-8095-89cb-e4cb902d55b1">已完成或已準備的項目</h3><ul class="to-do-list" dir="auto" id="421a3e84-2819-8027-95cd-ea130a8f1e1e"><li><input checked="" class="checkbox checkbox-on" disabled="" type="checkbox"/> <span class="to-do-children-checked"></span><div class="indented"><p class="" dir="auto" id="421a3e84-2819-80eb-94b4-c4eb394d4c24">規劃個人介紹網站的主要區塊。</p></div></li></ul><ul class="to-do-list" dir="auto" id="421a3e84-2819-808f-b06e-fdf0667e3675"><li><input checked="" class="checkbox checkbox-on" disabled="" type="checkbox"/> <span class="to-do-children-checked"></span><div class="indented"><p class="" dir="auto" id="421a3e84-2819-8005-8bf1-ce1ca80d8a76">確立馬卡龍色系的網站視覺風格。</p></div></li></ul><ul class="to-do-list" dir="auto" id="421a3e84-2819-8093-b779-d03856fb06e3"><li><input checked="" class="checkbox checkbox-on" disabled="" type="checkbox"/> <span class="to-do-children-checked"></span><div class="indented"><p class="" dir="auto" id="421a3e84-2819-80b9-903f-d6ae551a90a3">規劃學習經歷、作品展示與技能區塊。</p></div></li></ul><ul class="to-do-list" dir="auto" id="421a3e84-2819-800e-89f0-fc55136f0a2a"><li><input checked="" class="checkbox checkbox-on" disabled="" type="checkbox"/> <span class="to-do-children-checked"></span><div class="indented"><p class="" dir="auto" id="421a3e84-2819-8039-ad25-d7a2b74d1dc2">製作個人介紹網站 HTML。</p></div></li></ul><ul class="to-do-list" dir="auto" id="421a3e84-2819-8016-a246-d816d369aaf2"><li><input checked="" class="checkbox checkbox-on" disabled="" type="checkbox"/> <span class="to-do-children-checked"></span><div class="indented"><p class="" dir="auto" id="421a3e84-2819-8096-8486-d2bd4ea79f41">建立 GitHub Repository。</p></div></li></ul><ul class="to-do-list" dir="auto" id="421a3e84-2819-8055-9c70-e68922290c53"><li><input checked="" class="checkbox checkbox-on" disabled="" type="checkbox"/> <span class="to-do-children-checked"></span><div class="indented"><p class="" dir="auto" id="421a3e84-2819-8043-a090-f09423933002">完成 HTML 上傳步驟的操作指引。</p></div></li></ul><ul class="to-do-list" dir="auto" id="421a3e84-2819-80eb-88fa-d61137f63c7f"><li><input checked="" class="checkbox checkbox-on" disabled="" type="checkbox"/> <span class="to-do-children-checked"></span><div class="indented"><p class="" dir="auto" id="421a3e84-2819-809b-add5-cbf5d1c44db2">設計個人名片的初步視覺方向。</p></div></li></ul><ul class="to-do-list" dir="auto" id="421a3e84-2819-80a9-8b47-c3aa38d703ab"><li><input checked="" class="checkbox checkbox-on" disabled="" type="checkbox"/> <span class="to-do-children-checked"></span><div class="indented"><p class="" dir="auto" id="421a3e84-2819-8078-986d-eccc6bf7efac">預留 QR Code 的名片位置。</p></div></li></ul><hr dir="auto" id="421a3e84-2819-80e8-bbb2-cbc8cefaa9c0"/><h2 class="" dir="auto" id="421a3e84-2819-80b0-a4c3-cf44da2a12ba">八、這次學習的重點整理</h2><p class="" dir="auto" id="421a3e84-2819-805d-aef4-ed0905e62067">這次的製作過程不只是完成一個個人介紹網站，也學習到如何將視覺設計與前端網頁技術結合。</p><p class="" dir="auto" id="421a3e84-2819-8086-8cea-fe62d6a3e2e9">主要學習成果：</p><ol class="numbered-list" dir="auto" id="421a3e84-2819-80d3-8d57-d1230f51ee63" start="1" type="1"><li><strong>個人品牌規劃：</strong> 透過個人背景、作品與技能建立一致的個人形象。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-803b-8b51-dc30b6bce4c3" start="2" type="1"><li><strong>視覺設計：</strong> 學習如何透過色彩、字體、留白及版面配置維持整體一致性。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-809f-afe8-fef9aaca63d1" start="3" type="1"><li><strong>網頁技術：</strong> 理解 HTML、CSS 與 Bootstrap 在網頁製作中的用途。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-80db-a0c8-ea492091aa1c" start="4" type="1"><li><strong>網站發布：</strong> 學習使用 GitHub Repository 管理檔案，並透過 GitHub Pages 發布網站。</li></ol><ol class="numbered-list" dir="auto" id="421a3e84-2819-8024-be3f-e170a76ab1ec" start="5" type="1"><li><strong>跨媒介整合：</strong> 將網站視覺延伸至名片，並透過 QR Code 建立線上與實體媒介之間的連結。</li></ol><p class="" dir="auto" id="421a3e84-2819-80f8-ae80-f3e004ac0b1e"><strong>最重要的設計概念：</strong></p><p class="" dir="auto" id="421a3e84-2819-8094-9933-e14e71c2f244">個人網站與名片不應該是兩個獨立的設計，而應該透過一致的配色、字體、圖形與資訊層級，建立完整的個人視覺識別（Visual Identity）。</p><h1 class="" dir="auto" id="421a3e84-2819-80d2-9847-c23e55d1c773">圖卡</h1><figure class="image" data-notion-image="%E5%80%8B%E4%BA%BA%E5%93%81%E7%89%8C%E7%B6%B2%E7%AB%99%E8%88%87%E5%90%8D%E7%89%87%E8%A8%AD%E8%A8%88%EF%BD%9C%E5%AD%B8%E7%BF%92%E7%AD%86%E8%A8%98/Unknown-3.png" dir="ltr" id="421a3e84-2819-80cf-a779-d1ed181599c1"><a href="%E5%80%8B%E4%BA%BA%E5%93%81%E7%89%8C%E7%B6%B2%E7%AB%99%E8%88%87%E5%90%8D%E7%89%87%E8%A8%AD%E8%A8%88%EF%BD%9C%E5%AD%B8%E7%BF%92%E7%AD%86%E8%A8%98/Unknown-3.png"><img src="%E5%80%8B%E4%BA%BA%E5%93%81%E7%89%8C%E7%B6%B2%E7%AB%99%E8%88%87%E5%90%8D%E7%89%87%E8%A8%AD%E8%A8%88%EF%BD%9C%E5%AD%B8%E7%BF%92%E7%AD%86%E8%A8%98/Unknown-3.png" style="width:703.984375px"/></a></figure><h1 class="" dir="auto" id="421a3e84-2819-8024-b7b6-dfc953b2a26b">心得</h1><p class="" dir="auto" id="421a3e84-2819-8023-bd61-cc86e5acc3f5">這次是我第一次實際使用 GitHub，雖然之前就聽過這個平台，但對於如何建立 Repository、上傳 HTML 檔案，以及透過 GitHub Pages 將網站發布到網路上，仍然相當陌生。在操作過程中，我發現 AI 雖然能夠提供步驟與指引，卻不一定能精準對應到實際的操作介面。例如，有時候 ChatGPT 給出的操作指示不夠具體，導致我無法順利找到相應的功能，需要透過截圖和反覆詢問才能逐步完成。這也讓我意識到，AI 提供的資訊並不代表實際操作一定能夠順利進行，使用者仍然需要具備判斷問題及解決問題的能力。</p><p class="" dir="auto" id="421a3e84-2819-8032-a947-fc90ba9a664d">在個人名片的設計上，我也發現 AI 的創意具有一定的侷限性。雖然它能夠快速生成漂亮的圖片，尤其在色彩搭配與整體視覺呈現上有不錯的表現，但當我一開始選擇馬卡龍色系作為網站的主要風格後，後續生成的設計也經常圍繞相同的配色與視覺元素，缺乏更多不同方向的嘗試。這讓我發現，AI 雖然能夠提高設計效率，卻也可能受到前面對話內容的影響，使創作逐漸形成固定的風格。因此，我認為在使用 AI 輔助設計時，不能只依賴它提供的第一個結果，而是應該主動提出不同的設計方向，透過比較與修改，才能讓最後的作品更符合自己的想法。</p><p class="" dir="auto" id="421a3e84-2819-80bb-bc3f-ec544cd6ebd6">除此之外，這次製作個人網站也讓我對 UI/UX 設計產生更多興趣。過去我比較容易將介面設計理解為視覺上的美化，但在實際討論網站架構與版面配置後，我發現一個好的介面不只是外觀好看，還必須考量使用者的操作體驗。例如，資訊應該如何分類、導覽列是否容易理解、文字大小是否適合閱讀，以及不同區塊之間的間距與排列是否能引導使用者順利瀏覽，這些細節都會影響整體的使用感受。我也因此理解到，UI 著重於介面的視覺呈現，而 UX 更進一步關注使用者在操作過程中的感受與需求，兩者需要相互配合，才能形成完整且有效的設計。</p><p class="" dir="auto" id="421a3e84-2819-804f-83f6-caad1b75fdb5">整體而言，這次的學習讓我不只接觸到 GitHub、HTML 與網站發布的實際操作，也開始思考如何將個人網站與名片結合，建立一致的個人視覺形象。我認為 AI 最有價值的地方，是能夠協助我快速整理想法、提供設計方向，並降低初學者接觸新工具時的門檻；但真正決定作品品質的，仍然是使用者對設計的判斷、選擇與調整。未來我希望能進一步學習 UI/UX 設計，尤其是介面配置、視覺層級與使用者體驗等方面，讓自己不只是能製作出美觀的畫面，也能設計出真正符合使用者需求的介面。</p><h1 class="" dir="auto" id="421a3e84-2819-8008-9477-e468acda5630">對話連結</h1><p class="" dir="auto" id="421a3e84-2819-8060-9466-dd7e75d83542"><a href="https://chatgpt.com/share/6b044a1f-795c-83ec-968e-83e1bae8a515">https://chatgpt.com/share/6b044a1f-795c-83ec-968e-83e1bae8a515</a></p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
