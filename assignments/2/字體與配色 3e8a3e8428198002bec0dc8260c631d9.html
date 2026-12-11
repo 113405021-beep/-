@@ -1,0 +1,875 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>字體與配色</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><style>html{background:#faf7f3}body{background:#faf7f3;color:#39342f}a[href="../../projects.html"],a[href="../../index.html"]{color:#39342f!important;background:#e9ded7!important;border-radius:24px!important;padding:8px 16px!important;text-decoration:none!important}</style><style>body{background:linear-gradient(135deg,#f9e0ed,#e7daf7 55%,#d9ebfa) fixed !important;min-height:100vh} .backlink{background:linear-gradient(120deg,#f5d0e4,#d4e9f9)!important;border-radius:24px}</style><style>html{min-height:100%;background:radial-gradient(ellipse at 0% 0%,#f5cfe3,transparent 55%),radial-gradient(ellipse at 100% 10%,#c5ddf8,transparent 55%),linear-gradient(145deg,#f5e9f5,#e2d8f5);background-attachment:fixed}body{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:clamp(16px,4vw,48px)!important;box-shadow:0 12px 38px #51457512;color:#34334c!important;box-sizing:border-box} </style></head><body><a href="../../projects.html" style="display:block;margin:16px 0;color:#75699e">← 返回個人作品集</a><article class="page sans" id="3e8a3e84-2819-8002-bec0-dc8260c631d9"><header><h1 class="page-title" dir="auto">字體與配色</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><details class="" dir="auto" open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="3e8a3e84-2819-8049-9830-dbb84c70ef17" style="display:inline-block">Pastel Color Palette介紹</h1></summary><div class="indented"><h2 class="" dir="auto" id="3e8a3e84-2819-809b-a8d7-d6dabb28cbad">1. 色彩設計最基本的三個維度</h2><p class="" dir="auto" id="3e8a3e84-2819-80ab-bd69-cd170a729cb8">理解配色時，可以先掌握：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8064-a29a-eb6120fba260"><strong>色相 Hue → 明度 Lightness/Value → 彩度 Saturation/Chroma</strong></blockquote><h3 class="" dir="auto" id="3e8a3e84-2819-808b-b5fc-d4b4f1343385">① 色相 Hue</h3><p class="" dir="auto" id="3e8a3e84-2819-80f0-847a-ead7e73a627a">決定「是什麼顏色」。</p><p class="" dir="auto" id="3e8a3e84-2819-8033-b007-e896bfea686a">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80fe-ae18-dd0bea9c2a26"><li style="list-style-type:disc">紅色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-800f-b108-dcf4a1b025fb"><li style="list-style-type:disc">橙色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8071-a2ae-e909a02f42f1"><li style="list-style-type:disc">黃色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-800a-9ba6-c68e4eda6a04"><li style="list-style-type:disc">綠色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80b4-a1c6-eca3ba93e250"><li style="list-style-type:disc">藍色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8099-8705-f17b6c36cdc5"><li style="list-style-type:disc">紫色</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80dd-898a-ed7bf297085d">色相主要用來判斷<strong>不同顏色彼此之間的關係</strong>。</p><h3 class="" dir="auto" id="3e8a3e84-2819-80c9-9120-eaa98392ba2c">② 明度 Lightness / Value</h3><p class="" dir="auto" id="3e8a3e84-2819-80be-9175-f002185493b9">決定顏色「亮不亮」。</p><table class="simple-table" dir="ltr" id="3e8a3e84-2819-80a1-93b0-d917f3c688f4"><thead class="simple-table-header"><tr dir="ltr" id="3e8a3e84-2819-80e0-951d-c7f14656239f"><th class="simple-table-header-color simple-table-header" id="OWTq">明度</th><th class="simple-table-header-color simple-table-header" id="}Vwe">視覺感受</th></tr></thead><tbody><tr dir="ltr" id="3e8a3e84-2819-8095-ad29-fe5fefb5e541"><td class="" id="OWTq">高明度</td><td class="" id="}Vwe">輕盈、柔和、乾淨、明亮</td></tr><tr dir="ltr" id="3e8a3e84-2819-8047-8a7f-f747b5420595"><td class="" id="OWTq">中明度</td><td class="" id="}Vwe">穩定、自然</td></tr><tr dir="ltr" id="3e8a3e84-2819-80fc-ba7a-d742b7e0fb5e"><td class="" id="OWTq">低明度</td><td class="" id="}Vwe">沉穩、神秘、厚重</td></tr></tbody></table><p class="" dir="auto" id="3e8a3e84-2819-800c-8014-cfdaa95e6bea">例如同樣是藍色：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8033-82b7-e3ecdbd3949c"><li style="list-style-type:disc">淡藍 → 高明度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ea-8616-e834698a69c2"><li style="list-style-type:disc">一般藍 → 中明度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-801e-989f-cf1d1622d80a"><li style="list-style-type:disc">深藍 → 低明度</li></ul><hr dir="auto" id="3e8a3e84-2819-80a2-9c68-cb387b5b4c25"/><h3 class="" dir="auto" id="3e8a3e84-2819-8055-afaa-f7f6050de650">③ 彩度 Saturation / Chroma</h3><p class="" dir="auto" id="3e8a3e84-2819-80de-b019-dbd467e73c7e">決定顏色「鮮不鮮」。</p><table class="simple-table" dir="ltr" id="3e8a3e84-2819-80fd-8325-c6b561401715"><thead class="simple-table-header"><tr dir="ltr" id="3e8a3e84-2819-8053-9a10-e25c91040c59"><th class="simple-table-header-color simple-table-header" id="&gt;_ox">彩度</th><th class="simple-table-header-color simple-table-header" id="q]KH">視覺感受</th></tr></thead><tbody><tr dir="ltr" id="3e8a3e84-2819-8062-82a8-c28d292357ab"><td class="" id="&gt;_ox">高彩度</td><td class="" id="q]KH">鮮豔、活潑、強烈</td></tr><tr dir="ltr" id="3e8a3e84-2819-80ea-8c4a-ff01e144e11c"><td class="" id="&gt;_ox">中彩度</td><td class="" id="q]KH">自然、平衡</td></tr><tr dir="ltr" id="3e8a3e84-2819-8076-aaca-f068e1583d07"><td class="" id="&gt;_ox">低彩度</td><td class="" id="q]KH">柔和、安靜、成熟、復古</td></tr></tbody></table><p class="" dir="auto" id="3e8a3e84-2819-8099-9c2e-df261e303ffe">⚠️ <strong>低彩度不等於越灰越好。</strong></p><p class="" dir="auto" id="3e8a3e84-2819-801b-a29b-cab3590de80a">如果把彩度降得太低，顏色可能失去原本的色彩特徵，變得髒、灰、沒有精神。</p><hr dir="auto" id="3e8a3e84-2819-808f-aefd-fc9a60f319c1"/><h1 class="" dir="auto" id="3e8a3e84-2819-80e1-b33c-f0d34536bdd1">2. Pastel Color Palette 是什麼？</h1><h2 class="" dir="auto" id="3e8a3e84-2819-8095-bfe5-dddc6f56b2a5">Pastel Color Palette</h2><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80e1-a2fd-e0691f0ccbb9"><li style="list-style-type:disc">*Pastel Color Palette（粉彩色配色）**是一種色彩風格，而不是一種特定的配色關係。</li></ul><p class="" dir="auto" id="3e8a3e84-2819-801e-a48c-c8bbd0f7b786">它通常具有：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8001-9591-ce4c6afd2273"><strong>高明度＋低～中低彩度＋柔和的色彩感</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-809c-84ce-dbbc717448bc">常見顏色：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8010-b7bb-f79d5a550698"><li style="list-style-type:disc">粉紅</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80c3-a226-e7ce01cccbf7"><li style="list-style-type:disc">奶油黃</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-803c-975c-e7acf3d06161"><li style="list-style-type:disc">淡藍</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-804b-880b-efee62cec736"><li style="list-style-type:disc">薄荷綠</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8074-a18d-f2870fbb4591"><li style="list-style-type:disc">淡紫</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ed-9e38-c06c1cc5f5f1"><li style="list-style-type:disc">蜜桃色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8014-80de-c00ef2821d88"><li style="list-style-type:disc">奶茶色</li></ul><h3 class="" dir="auto" id="3e8a3e84-2819-8016-8d5c-ec57cf68b4cf">視覺感受</h3><p class="" dir="auto" id="3e8a3e84-2819-8028-bc1e-f7f100eae953">Pastel 通常會讓人聯想到：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8047-9b54-c5793a7731ab"><li style="list-style-type:disc">可愛</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8045-ad86-f1caeb6fd3a3"><li style="list-style-type:disc">柔和</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-806f-b253-e89f887145ac"><li style="list-style-type:disc">溫柔</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-804e-86e3-e1b6479205cc"><li style="list-style-type:disc">清新</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-801e-8b55-e9ddb0cad810"><li style="list-style-type:disc">輕盈</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80f6-a367-d40462c299e2"><li style="list-style-type:disc">甜美</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8052-86f3-cedcfb77a20e"><li style="list-style-type:disc">年輕</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ec-9e20-cf6bbabd7708"><li style="list-style-type:disc">日系</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-806e-811f-ea4076b12b9a"><li style="list-style-type:disc">生活感</li></ul><p class="" dir="auto" id="3e8a3e84-2819-8066-a3a8-fb3a56187655">所以非常適合：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80b9-b114-fddd07864d21"><li style="list-style-type:disc">文創商品</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80fd-9da4-edf14b7b2a31"><li style="list-style-type:disc">社群媒體</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8050-8cda-f184d14e02cc"><li style="list-style-type:disc">包裝</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ef-8e01-c3d5e8ced20d"><li style="list-style-type:disc">插畫</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8008-9d56-dad5272214ca"><li style="list-style-type:disc">文具</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80a1-9e42-f6119db9a039"><li style="list-style-type:disc">飲品</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80bd-9359-d87244980fdc"><li style="list-style-type:disc">咖啡廳</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80aa-bc8c-e4be6051d61d"><li style="list-style-type:disc">生活品牌</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8077-a5c4-ff3dec1bbab5"><li style="list-style-type:disc">美妝</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80a4-a9da-ca7a59df14e7"><li style="list-style-type:disc">可愛風格商品</li></ul><hr dir="auto" id="3e8a3e84-2819-804c-86e9-cd800e787a45"/><h1 class="" dir="auto" id="3e8a3e84-2819-80af-9ada-e16c3dc72cd0">3. Pastel 這個詞從哪裡來？</h1><p class="" dir="auto" id="3e8a3e84-2819-8087-831d-fa3f0a46f212">Pastel 最早並不是單純指「淡淡的顏色」。</p><p class="" dir="auto" id="3e8a3e84-2819-808e-b36a-c6ee9d2c80f1">它原本與<strong>粉彩畫材</strong>有關。</p><p class="" dir="auto" id="3e8a3e84-2819-80e4-8b65-c3940778e806">粉彩畫使用類似粉筆、粉末狀顏料的媒材，因此容易產生柔和、霧面、粉霧感的視覺效果。</p><p class="" dir="auto" id="3e8a3e84-2819-804e-b35b-e089cb98d295">後來 <strong>pastel</strong> 逐漸被用來描述這類：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-800a-b0b9-f3028b8a4ef1">柔和、淡雅、高明度、低彩度的顏色。</blockquote><p class="" dir="auto" id="3e8a3e84-2819-8032-953d-f73dca2f5bb3">因此現在我們說：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8052-8d36-f5003e9aae57"><strong>Pastel Color Palette</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-805b-8cb4-f7272c7d3771">就是指以這類柔和淡色為核心的配色。</p><h3 class="" dir="auto" id="3e8a3e84-2819-8003-9d36-c6f91ebfe04d">注意</h3><p class="" dir="auto" id="3e8a3e84-2819-80c8-852e-f9acc05c541e"><strong>Pastel ≠ Cream</strong></p><p class="" dir="auto" id="3e8a3e84-2819-8037-8d7b-cc7c7783a86a">Cream／奶油色只是其中一種可能出現在 Pastel Palette 裡的顏色。</p><p class="" dir="auto" id="3e8a3e84-2819-80de-bc84-e03015b17bb6">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-805c-9acc-d398b7d9ffb9"><li style="list-style-type:disc">Cream</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80e6-a8fa-fa0f130d7685"><li style="list-style-type:disc">Butter Yellow</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8062-a065-dbe7f58258ce"><li style="list-style-type:disc">Baby Pink</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80f9-a5d5-ee830157ef71"><li style="list-style-type:disc">Powder Blue</li></ul><p class="" dir="auto" id="3e8a3e84-2819-8055-b5a8-dadec3472bc5">都可以成為 Pastel Palette 的一部分。</p><hr dir="auto" id="3e8a3e84-2819-8088-a83c-e7940953fee9"/><h1 class="" dir="auto" id="3e8a3e84-2819-809a-9066-e9d22c58f4fc">4. 「色彩風格」和「色彩關係」是不一樣的</h1><p class="" dir="auto" id="3e8a3e84-2819-8056-ab71-d335c0c0906a">這是這次學習非常重要的概念。</p><h2 class="" dir="auto" id="3e8a3e84-2819-80c0-a15c-f1400e5e6248">色彩風格 Color Style</h2><p class="" dir="auto" id="3e8a3e84-2819-80dc-bb28-e56351f4f0b0">回答的是：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8060-b96f-fd18c63faff4"><strong>「這些顏色看起來是什麼感覺？」</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8039-b79c-da6fc2813728">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8075-8506-c8bc2daae926"><li style="list-style-type:disc">Pastel</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-806e-9ac4-d57f286b2b50"><li style="list-style-type:disc">Vivid</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-809a-8c13-d52e970acf63"><li style="list-style-type:disc">Muted</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8046-9b41-fcaa54a61645"><li style="list-style-type:disc">Dark</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-808f-ab66-d1215700358e"><li style="list-style-type:disc">Earth Tone</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80a2-af36-d669d879209d"><li style="list-style-type:disc">Neon</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-806f-9048-e789fcdb2f26"><li style="list-style-type:disc">Achromatic</li></ul><hr dir="auto" id="3e8a3e84-2819-80d9-9c8c-d8ef4e4b2f21"/><h2 class="" dir="auto" id="3e8a3e84-2819-8082-a40c-d773f2bf3339">色彩關係 Color Relationship</h2><p class="" dir="auto" id="3e8a3e84-2819-80fe-9ae6-f0ef8019a85d">回答的是：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80ec-aa9b-f710a4b29a0d"><strong>「不同顏色彼此之間怎麼組合？」</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8009-82b4-cf582e2adc54">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8086-bc7e-cc1086d4ceea"><li style="list-style-type:disc">Monochromatic 單色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8048-93ce-e2a2a3f5ad0c"><li style="list-style-type:disc">Analogous 類似色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8090-8a2a-ca4b54508305"><li style="list-style-type:disc">Complementary 互補色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-806c-92e5-e5db27552aad"><li style="list-style-type:disc">Split-Complementary 分裂互補</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-807a-a94e-f3a395cb6c67"><li style="list-style-type:disc">Triadic 三角色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8051-928f-e154803b9cf5"><li style="list-style-type:disc">Tetradic 四角色</li></ul><hr dir="auto" id="3e8a3e84-2819-808f-b6e9-cd53f7809675"/><h2 class="" dir="auto" id="3e8a3e84-2819-80d5-a2bf-e287909e1946">最重要的觀念</h2><p class="" dir="auto" id="3e8a3e84-2819-803d-91ac-f2b539932c7e">兩者可以<strong>一起使用</strong>。</p><p class="" dir="auto" id="3e8a3e84-2819-8039-a82c-f739980598c7">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80f5-bc7b-f24a2675607d"><strong>Pastel + Analogous</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8058-bdae-c5840c0d9b95">代表：</p><p class="" dir="auto" id="3e8a3e84-2819-80ac-bca3-c16d9e32cd07">「使用柔和粉彩風格的類似色配色」</p><p class="" dir="auto" id="3e8a3e84-2819-805c-a5bd-c19151b56dca">或者：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80c3-8cd9-e11777a5eb22"><strong>Pastel + Triadic</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8021-8d20-ee6dd30b13cd">代表：</p><p class="" dir="auto" id="3e8a3e84-2819-8080-b935-cd9ebbaa1263">「使用柔和粉彩風格的三角色配色」</p><p class="" dir="auto" id="3e8a3e84-2819-80d1-b414-cc01d1c18963">所以：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8051-a272-e75e5812a755"><strong>Pastel 是「長相／風格」；Triadic、Analogous 是「顏色之間的關係」。</strong></blockquote><hr dir="auto" id="3e8a3e84-2819-800a-9ba4-f6ed7da3e228"/><h1 class="" dir="auto" id="3e8a3e84-2819-807f-9b05-dbe2a198a8be">5. 常見的色彩風格</h1><h2 class="" dir="auto" id="3e8a3e84-2819-8043-98d8-dc651a70f709">Pastel 粉彩色</h2><p class="" dir="auto" id="3e8a3e84-2819-8079-908c-fab427f49961"><strong>特徵：</strong></p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8047-8da5-f79d7f55652c"><li style="list-style-type:disc">高明度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-800e-9fe8-c92cb0db8825"><li style="list-style-type:disc">低～中低彩度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8099-a3bb-c93e7b15b138"><li style="list-style-type:disc">柔和</li></ul><p class="" dir="auto" id="3e8a3e84-2819-8066-b0b3-de78af73b0c2"><strong>感覺：</strong></p><blockquote class="" dir="auto" id="3e8a3e84-2819-80b8-8a64-d983a6840d34">可愛、溫柔、清新、輕盈</blockquote><hr dir="auto" id="3e8a3e84-2819-80f3-8846-c31d109d4573"/><h2 class="" dir="auto" id="3e8a3e84-2819-8048-8955-c219f48a711c">Vivid 鮮豔色</h2><p class="" dir="auto" id="3e8a3e84-2819-801d-bda9-c8faaee20b14"><strong>特徵：</strong></p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80e6-aafe-fd3f58c57863"><li style="list-style-type:disc">高彩度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-804d-8d93-d7f0da1dc519"><li style="list-style-type:disc">顏色強烈</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80f5-8e06-ec0fa6c53f69"><strong>感覺：</strong></p><blockquote class="" dir="auto" id="3e8a3e84-2819-8029-966b-e362153ec249">活潑、刺激、充滿能量</blockquote><hr dir="auto" id="3e8a3e84-2819-80b7-87a2-d6475ff9b415"/><h2 class="" dir="auto" id="3e8a3e84-2819-805a-a71c-f501d722b496">Muted 濁色</h2><p class="" dir="auto" id="3e8a3e84-2819-80e2-a17d-d4fdf218b268"><strong>特徵：</strong></p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80a3-bd17-ebd8d0409a4a"><li style="list-style-type:disc">低彩度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8032-9bea-d2919e7c5d45"><li style="list-style-type:disc">顏色比較灰、柔</li></ul><p class="" dir="auto" id="3e8a3e84-2819-801a-b788-e57592f5d40f"><strong>感覺：</strong></p><blockquote class="" dir="auto" id="3e8a3e84-2819-801b-a109-d636c20e1601">成熟、復古、安靜、有質感</blockquote><hr dir="auto" id="3e8a3e84-2819-808b-8392-c47c591ae942"/><h2 class="" dir="auto" id="3e8a3e84-2819-805e-bcc2-c2c6be2f808a">Dark / Deep 深色</h2><p class="" dir="auto" id="3e8a3e84-2819-8084-a335-ee8b0708b972"><strong>特徵：</strong></p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-803f-8de0-e83fd15321a2"><li style="list-style-type:disc">低明度</li></ul><p class="" dir="auto" id="3e8a3e84-2819-805d-8363-c9d00d8dea4c"><strong>感覺：</strong></p><blockquote class="" dir="auto" id="3e8a3e84-2819-803c-8ca3-dc4853b86b24">神秘、成熟、穩重、厚重</blockquote><hr dir="auto" id="3e8a3e84-2819-80a1-a9e5-f50d883d8933"/><h2 class="" dir="auto" id="3e8a3e84-2819-808e-8827-d347361aaf25">Earth Tone 大地色</h2><p class="" dir="auto" id="3e8a3e84-2819-80ce-9b77-cc82307e40b9">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80b1-a980-fb0472ca119d"><li style="list-style-type:disc">棕色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80c2-8900-e4675ebea9ec"><li style="list-style-type:disc">米色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8005-abde-f6dc239b357d"><li style="list-style-type:disc">卡其</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8015-9916-d4cf17364309"><li style="list-style-type:disc">橄欖綠</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80ea-8cec-ff27e0828129"><strong>感覺：</strong></p><blockquote class="" dir="auto" id="3e8a3e84-2819-8023-8ca7-eb25e6080cec">自然、溫暖、復古、生活感</blockquote><hr dir="auto" id="3e8a3e84-2819-800f-92ef-ec1ffd2cd9cf"/><h2 class="" dir="auto" id="3e8a3e84-2819-8008-95d2-ed69e9ef6784">Neon 霓虹色</h2><p class="" dir="auto" id="3e8a3e84-2819-80aa-ae3e-eeb7db53ebfb"><strong>特徵：</strong></p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80e5-a2c1-eeb190531d5c"><li style="list-style-type:disc">極高彩度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80f8-b2b3-f5c41b2531fb"><li style="list-style-type:disc">視覺刺激</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80da-949c-ee1023893f67"><strong>感覺：</strong></p><blockquote class="" dir="auto" id="3e8a3e84-2819-80b0-9e36-c3d8349c38ec">前衛、活潑、強烈、科技感</blockquote><hr dir="auto" id="3e8a3e84-2819-80f1-af40-f57f601b3188"/><h1 class="" dir="auto" id="3e8a3e84-2819-80f4-b239-c17c6bc6ae21">6. 色彩關係</h1><h2 class="" dir="auto" id="3e8a3e84-2819-8080-b1d8-ecc7deafc647">① Monochromatic 單色配色</h2><p class="" dir="auto" id="3e8a3e84-2819-8083-bfaf-e5bd12be7099">只使用<strong>同一個色相</strong>，但是改變：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80e8-b126-ef29b4b02ea3"><li style="list-style-type:disc">明度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8067-8b9f-cabcaab3ca90"><li style="list-style-type:disc">彩度</li></ul><p class="" dir="auto" id="3e8a3e84-2819-8009-9fd7-e5eda61518bf">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8097-aab7-c6ba4b7dc204">淺粉 → 粉紅 → 深粉</blockquote><h3 class="" dir="auto" id="3e8a3e84-2819-8001-b01e-df88634a7fd2">特點</h3><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80c8-97b6-ccbc3c5c6861"><li style="list-style-type:disc">和諧</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8013-a00d-c464439e9b9d"><li style="list-style-type:disc">統一</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80fa-a07a-efa3e7c2fd5c"><li style="list-style-type:disc">容易控制</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80f4-958d-df544bdecbdf"><li style="list-style-type:disc">視覺比較簡潔</li></ul><hr dir="auto" id="3e8a3e84-2819-8032-9159-ec60e6088393"/><h1 class="" dir="auto" id="3e8a3e84-2819-8084-8636-fcb8b3005c48">7. Analogous 類似色配色</h1><h3 class="" dir="auto" id="3e8a3e84-2819-8069-a8f7-cdb5c98899f1">定義</h3><p class="" dir="auto" id="3e8a3e84-2819-8007-b19d-f9df6c408fc4">使用色相環上<strong>彼此相鄰的顏色</strong>。</p><p class="" dir="auto" id="3e8a3e84-2819-80fe-8d77-e9d9e47f99c1">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8069-9a45-ff141a139168">黃 → 黃橙 → 橙</blockquote><p class="" dir="auto" id="3e8a3e84-2819-8039-9958-e086d4b0132e">或者：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8071-9316-e7e8d1e76115">藍 → 藍綠 → 綠</blockquote><h3 class="" dir="auto" id="3e8a3e84-2819-805b-93a4-d5b5153672a7">視覺感受</h3><p class="" dir="auto" id="3e8a3e84-2819-80b6-b241-fe5b346c2eb6">因為顏色彼此距離近，所以通常：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-801e-b23c-ecc81f5700dd"><li style="list-style-type:disc">和諧</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80c1-aa63-d881e4d5aeb3"><li style="list-style-type:disc">柔和</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-801b-892a-e24a313f764a"><li style="list-style-type:disc">統一</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8092-b16d-c54931333161"><li style="list-style-type:disc">不容易產生強烈衝突</li></ul><h3 class="" dir="auto" id="3e8a3e84-2819-80d8-8437-fe0308c58be1">Pastel Analogous</h3><p class="" dir="auto" id="3e8a3e84-2819-8059-a380-e2b4f3c072b0">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8089-9291-fd8f5f8a24e4">蜜桃粉＋珊瑚粉＋奶油橘</blockquote><p class="" dir="auto" id="3e8a3e84-2819-8028-89de-fd71b9325172">會有：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80bf-a5b5-ece684e5f526">溫暖、甜美、柔和</blockquote><p class="" dir="auto" id="3e8a3e84-2819-804f-b557-d2fec3d1973c">的感覺。</p><hr dir="auto" id="3e8a3e84-2819-80d8-af3f-fb638bcd97ca"/><h1 class="" dir="auto" id="3e8a3e84-2819-8042-9ce2-c7ccc9fb5e1f">8. Complementary 互補色</h1><p class="" dir="auto" id="3e8a3e84-2819-8063-83dc-fc75de028900">使用色相環上<strong>彼此相對的兩種顏色</strong>。</p><p class="" dir="auto" id="3e8a3e84-2819-8052-b00c-ca7489039b5c">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80ec-8859-c035d10f83dc">藍 ↔ 橙</blockquote><blockquote class="" dir="auto" id="3e8a3e84-2819-80ed-b3d2-ebeab6b0a434">紅 ↔ 綠</blockquote><blockquote class="" dir="auto" id="3e8a3e84-2819-8036-ad84-d6c2ff1a1126">黃 ↔ 紫</blockquote><h3 class="" dir="auto" id="3e8a3e84-2819-80a9-88ab-e70c402ce007">特點</h3><p class="" dir="auto" id="3e8a3e84-2819-80a1-a2c9-e9d4d4ebf4bd">兩種顏色差異很大，因此：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-801a-8f33-eb06902d6f29"><li style="list-style-type:disc">對比強</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80a9-8f31-ef8ccd0dcb39"><li style="list-style-type:disc">容易吸引注意</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80c4-8be3-ec21191997b1"><li style="list-style-type:disc">視覺比較有張力</li></ul><p class="" dir="auto" id="3e8a3e84-2819-8016-9d26-d54be7a8e6f4">如果把互補色降低彩度、提高明度，也可以做成柔和的 Pastel 配色。</p><p class="" dir="auto" id="3e8a3e84-2819-8014-8f4f-ef5189853c12">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8054-b38a-d418a43ec9da">淡藍＋蜜桃橘</blockquote><hr dir="auto" id="3e8a3e84-2819-802c-8973-e6a820863804"/><h1 class="" dir="auto" id="3e8a3e84-2819-8007-b3ce-f37407d4b6e1">9. Split-Complementary 分裂互補</h1><p class="" dir="auto" id="3e8a3e84-2819-803e-8a00-e896f6ce08a0">不是直接使用互補色，而是：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-801d-a30a-d3e18a5402a8">主色＋互補色旁邊的兩個顏色</blockquote><p class="" dir="auto" id="3e8a3e84-2819-80cb-b10a-cac09934e750">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80aa-bf2e-d6c00efc8d54">藍＋黃橙＋紅橙</blockquote><p class="" dir="auto" id="3e8a3e84-2819-804a-8c0c-f3a39245a233">比直接使用互補色稍微柔和，但仍然有明顯的色彩變化。</p><hr dir="auto" id="3e8a3e84-2819-8041-b26e-c6b2c2eb51ec"/><h1 class="" dir="auto" id="3e8a3e84-2819-8017-b530-edaae8a8d02c">10. Triadic 三角色配色</h1><p class="" dir="auto" id="3e8a3e84-2819-80f9-bca9-c6d8ca526963">這也是這次最重要的概念。</p><h2 class="" dir="auto" id="3e8a3e84-2819-8032-9350-c52fdd482daf">定義</h2><p class="" dir="auto" id="3e8a3e84-2819-8049-9fd7-c2cc480f37ba">在色相環上選擇：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-806a-a423-de3a4fef374a"><strong>大約相隔 120° 的三個色相</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-80b8-bb2c-d8f1624fc3b9">三個顏色會形成一個接近正三角形的關係。</p><p class="" dir="auto" id="3e8a3e84-2819-8022-b942-cc54725edd3c">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80a2-9567-f06428cba373">🔴 紅<p class="" dir="auto" id="3e8a3e84-2819-80ac-89dc-c066efacae08">🟡 黃</p><p class="" dir="auto" id="3e8a3e84-2819-80de-8374-ee7615d09057">🔵 藍</p></blockquote><hr dir="auto" id="3e8a3e84-2819-802c-9ba0-fcea055f3890"/><h2 class="" dir="auto" id="3e8a3e84-2819-80a4-b17d-eb615f51b529">三角色的特色</h2><p class="" dir="auto" id="3e8a3e84-2819-803f-889b-c9234c619425">相較於類似色：</p><h3 class="" dir="auto" id="3e8a3e84-2819-80e5-97a0-c7c826ae6bfa">類似色</h3><blockquote class="" dir="auto" id="3e8a3e84-2819-8024-a5aa-c3de8e5a6dd1">顏色靠得近</blockquote><p class="" dir="auto" id="3e8a3e84-2819-80f9-8bce-ce34d8c78dae">所以：</p><p class="" dir="auto" id="3e8a3e84-2819-80c3-838c-df75bf5b91dd"><strong>統一感比較強</strong></p><h3 class="" dir="auto" id="3e8a3e84-2819-8087-868e-f34438246c43">三角色</h3><blockquote class="" dir="auto" id="3e8a3e84-2819-8002-bea6-e561b1af97ac">三個顏色彼此距離較遠</blockquote><p class="" dir="auto" id="3e8a3e84-2819-80e0-8591-fecb88909fcd">所以：</p><p class="" dir="auto" id="3e8a3e84-2819-80e8-a6b4-d0d6e3b8236f"><strong>變化性、活潑感比較強</strong></p><p class="" dir="auto" id="3e8a3e84-2819-8002-8086-dd76b8b6a130">可以簡單記：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80e0-9ac0-ef7228969a0a"><strong>類似色＝住在隔壁的鄰居</strong></blockquote><blockquote class="" dir="auto" id="3e8a3e84-2819-8022-8ad0-d6ae07349b4e"><strong>三角色＝站在三個角落的三個朋友</strong></blockquote><hr dir="auto" id="3e8a3e84-2819-80c9-8e2c-dd7d5eb8ec66"/><h1 class="" dir="auto" id="3e8a3e84-2819-8022-bd8f-e2ce25109c1e">11. 三角色 ≠ 三個顏色平均使用</h1><p class="" dir="auto" id="3e8a3e84-2819-80df-ad31-c1bad5801e1a">這是非常重要的實務觀念。</p><p class="" dir="auto" id="3e8a3e84-2819-808c-8bdf-c1001666849f">雖然三角色是三個顏色：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80b7-b134-cbf706de51d7">❌ 不代表 33%＋33%＋33%</blockquote><p class="" dir="auto" id="3e8a3e84-2819-8083-8f3d-e9abfb6fb29c">如果三個顏色完全平均：</p><p class="" dir="auto" id="3e8a3e84-2819-809c-b7e6-c512c8ec62a7">可能會造成：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80c3-a9ad-d8748aa1ef5f"><li style="list-style-type:disc">視覺沒有主角</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8041-b98a-ef378b9e406f"><li style="list-style-type:disc">三種顏色互相搶注意力</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8054-b83d-e735c7852767"><li style="list-style-type:disc">畫面比較混亂</li></ul><hr dir="auto" id="3e8a3e84-2819-8052-82b3-f40d94256378"/><h2 class="" dir="auto" id="3e8a3e84-2819-8078-a6af-d5787609a6a0">建議建立色彩階級</h2><p class="" dir="auto" id="3e8a3e84-2819-802e-8d31-eaff2edc33c1">可以使用：</p><h3 class="" dir="auto" id="3e8a3e84-2819-8016-836e-f06d65813941">60 / 30 / 10</h3><p class="" dir="auto" id="3e8a3e84-2819-8043-81f4-d31c5b04a85e">例如：</p><p class="" dir="auto" id="3e8a3e84-2819-8036-b650-c2fb830f31d4"><strong>60% 主色</strong></p><p class="" dir="auto" id="3e8a3e84-2819-80ea-b762-daff0cdf0343">→ 粉紅</p><p class="" dir="auto" id="3e8a3e84-2819-8066-8bb0-eecc477010f1"><strong>30% 輔助色</strong></p><p class="" dir="auto" id="3e8a3e84-2819-8087-ae5f-ff132f35ded7">→ 奶油黃</p><p class="" dir="auto" id="3e8a3e84-2819-8023-bd07-da6da1669862"><strong>10% 強調色</strong></p><p class="" dir="auto" id="3e8a3e84-2819-805c-a9e0-f2767bf7adf8">→ 淡藍</p><p class="" dir="auto" id="3e8a3e84-2819-80ae-9a6c-e7185546f5d8">這樣即使三個顏色差異比較大，也可以保持視覺平衡。</p><hr dir="auto" id="3e8a3e84-2819-80cd-95be-c89124d60b1a"/><h1 class="" dir="auto" id="3e8a3e84-2819-80dd-b3db-e8228838b806">12. Pastel Triadic</h1><p class="" dir="auto" id="3e8a3e84-2819-80ce-a1ac-e797621eccb7">把：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-804e-89b9-c0407f0e5fc0"><strong>Pastel 色彩風格</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-80a1-abe9-f90bd31bc260">和</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80fd-9edf-f026c17a9ed0"><strong>Triadic 三角色關係</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8071-b1e2-c4b32da43de7">結合。</p><p class="" dir="auto" id="3e8a3e84-2819-802f-af59-e5cd5c8e40ea">例如：</p><h3 class="" dir="auto" id="3e8a3e84-2819-8096-abbf-eee90e291116">粉紅＋淡黃＋淡藍</h3><p class="" dir="auto" id="3e8a3e84-2819-80cc-9056-c756c6387085">這就是很典型的：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80d8-9b72-db163221f93c"><strong>Pastel Triadic Palette</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8007-8077-e5fbc2bbad79">因為：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8058-bae6-cc4ad27968cf"><li style="list-style-type:disc">三個色相具有三角色關係</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8020-83e3-f75a43d9876f"><li style="list-style-type:disc">同時降低彩度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80a1-9c0b-e286abf0eac1"><li style="list-style-type:disc">提高明度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-806c-9068-d8fead834c45"><li style="list-style-type:disc">讓整體變得柔和</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80cd-98b4-c694d5def287">所以原本可能很強烈的：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80b5-868a-df94a89acd62">紅＋黃＋藍</blockquote><p class="" dir="auto" id="3e8a3e84-2819-8045-b44e-fac9f2f23538">可以變成：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8011-ad13-d331378427da">粉紅＋奶油黃＋淡藍</blockquote><p class="" dir="auto" id="3e8a3e84-2819-80dd-9421-f46e208de86a">視覺就會從：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-800f-a4ee-ffffe6e15c7c">強烈、鮮豔</blockquote><p class="" dir="auto" id="3e8a3e84-2819-8016-9318-eb4e2ee97c25">變成：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8009-8be2-fb2117e6bd41">可愛、柔和、活潑</blockquote><hr dir="auto" id="3e8a3e84-2819-8038-8400-d6aac0ad2e84"/><h1 class="" dir="auto" id="3e8a3e84-2819-800c-a73c-da74734a2d75">13. 如果我要自己調出 Pastel 顏色，要怎麼做？</h1><p class="" dir="auto" id="3e8a3e84-2819-80f3-a8d3-dd819e7598e2">可以按照這個順序：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-809a-8e4d-ff38735e81ea"><strong>① 選色相 → ② 提高明度 → ③ 降低彩度 → ④ 調整比例</strong></blockquote><hr dir="auto" id="3e8a3e84-2819-80fa-9d82-f61bded5fc74"/><h2 class="" dir="auto" id="3e8a3e84-2819-808e-99c0-c2b0b384ebf1">Step 1｜先決定色相</h2><p class="" dir="auto" id="3e8a3e84-2819-80d0-b831-ff474656d953">例如想做可愛的文創商品：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8047-a035-f500211e54f9">粉紅、黃色、藍色</blockquote><hr dir="auto" id="3e8a3e84-2819-8053-aafa-f2ccf01e00a6"/><h2 class="" dir="auto" id="3e8a3e84-2819-805d-835c-f9e4dc6d2181">Step 2｜提高明度</h2><p class="" dir="auto" id="3e8a3e84-2819-80cc-8d55-d4d9a26d6c80">讓顏色變亮。</p><p class="" dir="auto" id="3e8a3e84-2819-80d4-b238-c6440b804e48">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-800d-8d48-c371129ce45c">深藍 → 淡藍</blockquote><hr dir="auto" id="3e8a3e84-2819-804b-8e0c-e95a8613dfe8"/><h2 class="" dir="auto" id="3e8a3e84-2819-80e6-9d2e-da4c2f69bb70">Step 3｜降低彩度</h2><p class="" dir="auto" id="3e8a3e84-2819-8043-b871-d0691d093003">讓顏色不要那麼鮮豔。</p><p class="" dir="auto" id="3e8a3e84-2819-80e4-a9fa-c676aeeb3261">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8045-91b5-d89fb4fee65f">亮紅 → 柔和粉紅</blockquote><p class="" dir="auto" id="3e8a3e84-2819-80c9-87ec-d6c499b48507">但不要降到完全灰掉。</p><hr dir="auto" id="3e8a3e84-2819-8048-8709-dd54ad5ed169"/><h2 class="" dir="auto" id="3e8a3e84-2819-80dc-9044-f49a8da1b6d4">Step 4｜調整三個顏色之間的關係</h2><p class="" dir="auto" id="3e8a3e84-2819-8068-8d21-da043e20cb61">這一步很重要。</p><p class="" dir="auto" id="3e8a3e84-2819-805b-9518-d7803c7d28f3">不要只看單一顏色：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-807e-bb88-f056192791cf">「這個粉紅好不好看？」</blockquote><p class="" dir="auto" id="3e8a3e84-2819-80ba-b4c7-da1d9ebc2527">而是要看：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80bf-8858-efd79f74d8d0">「粉紅、黃色、藍色放在一起好不好看？」</blockquote><hr dir="auto" id="3e8a3e84-2819-80bb-be99-c05c76b4357a"/><h1 class="" dir="auto" id="3e8a3e84-2819-805f-8050-fd97545d3257">14. 配色不是只看「顏色」</h1><p class="" dir="auto" id="3e8a3e84-2819-80e3-878d-eabb46cd7e54">真正設計時要同時考慮：</p><h3 class="" dir="auto" id="3e8a3e84-2819-80be-a838-c9cccbba6a36">① 色相 Hue</h3><p class="" dir="auto" id="3e8a3e84-2819-8090-8156-f9b3816d2f05">三個顏色是什麼？</p><h3 class="" dir="auto" id="3e8a3e84-2819-8071-815b-f56c09b42ace">② 明度 Lightness</h3><p class="" dir="auto" id="3e8a3e84-2819-80d7-9db7-f36c2756f8b5">三個顏色亮度是否有層次？</p><h3 class="" dir="auto" id="3e8a3e84-2819-8017-ad7e-e9086d6e8d63">③ 彩度 Saturation</h3><p class="" dir="auto" id="3e8a3e84-2819-801a-ada4-ffe01869e5f5">是不是全部都一樣鮮？</p><h3 class="" dir="auto" id="3e8a3e84-2819-8002-acdc-f5b046585096">④ 面積 Area</h3><p class="" dir="auto" id="3e8a3e84-2819-80c5-a125-c9b49fdf1cfc">每個顏色佔多少？</p><h3 class="" dir="auto" id="3e8a3e84-2819-8004-9431-c4eb15d0d262">⑤ 對比 Contrast</h3><p class="" dir="auto" id="3e8a3e84-2819-806f-a9fa-f353882f5fdf">有沒有視覺重點？</p><hr dir="auto" id="3e8a3e84-2819-8078-a5f3-cd6249633049"/><h1 class="" dir="auto" id="3e8a3e84-2819-8031-81e7-cc19b95f0b6e">15. 配色中的「對比」</h1><p class="" dir="auto" id="3e8a3e84-2819-80c8-bbdc-f1c1a9c9372c">即使是 Pastel，也需要對比。</p><h2 class="" dir="auto" id="3e8a3e84-2819-8000-a1e7-de4f2b883cb6">明度對比</h2><p class="" dir="auto" id="3e8a3e84-2819-80ae-867e-cb1f5fbff168">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80d4-9f1a-dc7deab0a5b5">淡粉＋奶油白＋稍微深一點的藍</blockquote><p class="" dir="auto" id="3e8a3e84-2819-8026-88ef-ca7dfda1574d">讓畫面有層次。</p><hr dir="auto" id="3e8a3e84-2819-805c-a5ea-db2169df925d"/><h2 class="" dir="auto" id="3e8a3e84-2819-8089-bf8b-e7c68cdecbdc">彩度對比</h2><p class="" dir="auto" id="3e8a3e84-2819-8092-a982-e8d6374b5983">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-803f-a61d-c2ce0bb2dd6a">大面積低彩度粉色＋小面積稍微高彩度的藍</blockquote><p class="" dir="auto" id="3e8a3e84-2819-8038-b89d-f28de9413db9">可以讓藍色成為視覺焦點。</p><hr dir="auto" id="3e8a3e84-2819-8007-9d08-ee0397751b26"/><h2 class="" dir="auto" id="3e8a3e84-2819-80c5-8bb3-e7bd3b0a84f6">色相對比</h2><p class="" dir="auto" id="3e8a3e84-2819-802a-a571-dde936e8f814">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-805b-84ce-ca179c5885c7">粉紅＋淡黃＋淡藍</blockquote><p class="" dir="auto" id="3e8a3e84-2819-8098-974a-f0456bc94149">三種色相本身就有變化。</p><hr dir="auto" id="3e8a3e84-2819-80bc-a3c2-f79d2a3bb5bc"/><h2 class="" dir="auto" id="3e8a3e84-2819-809b-b47f-ccc701faeccb">面積對比</h2><p class="" dir="auto" id="3e8a3e84-2819-808f-aa5e-f9585a08c9cf">這也是非常實用的方法：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-806f-b3c7-f039da04ab90">大面積主色＋中面積輔色＋小面積強調色</blockquote><p class="" dir="auto" id="3e8a3e84-2819-80b6-ac28-d6bfe9a0393e">也就是：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80f4-a4ac-ed60730bb85b"><strong>60 / 30 / 10</strong></blockquote><hr dir="auto" id="3e8a3e84-2819-80a0-a3fd-d2087a211d8a"/><h1 class="" dir="auto" id="3e8a3e84-2819-8090-85f3-e2dc0dfdb2fe">16. 暖色與冷色</h1><p class="" dir="auto" id="3e8a3e84-2819-8092-8796-eeec73ca6469">另一個可以加入配色的概念是：</p><h2 class="" dir="auto" id="3e8a3e84-2819-8013-837a-e89b0c761b6a">暖色</h2><p class="" dir="auto" id="3e8a3e84-2819-8060-bcd5-c5a12c4fa4cd">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ff-990e-e8977660805c"><li style="list-style-type:disc">粉紅</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-803e-8d67-c5ed6402b722"><li style="list-style-type:disc">桃色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8077-851f-cd45db54b17c"><li style="list-style-type:disc">黃色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-807d-a8db-cc1188285996"><li style="list-style-type:disc">橘色</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80f9-8e18-dfb37243dfea">通常給人：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8001-aa85-ff174ef644e0">溫暖、親近、活潑、甜美</blockquote><hr dir="auto" id="3e8a3e84-2819-8008-9c2c-de0cd5385a1f"/><h2 class="" dir="auto" id="3e8a3e84-2819-803d-9dd1-e9a240e9c9f9">冷色</h2><p class="" dir="auto" id="3e8a3e84-2819-8059-9c36-d30ac2f1daa4">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8046-aff2-dcbf6ca28b97"><li style="list-style-type:disc">藍</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8063-ae7b-d2a54b3f7665"><li style="list-style-type:disc">藍綠</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ba-af53-fc5c2b5d13fc"><li style="list-style-type:disc">紫</li></ul><p class="" dir="auto" id="3e8a3e84-2819-8008-8626-f2335478d7ba">通常給人：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8023-9bf8-c7b79f3a0e4b">清新、安靜、平靜、夢幻</blockquote><hr dir="auto" id="3e8a3e84-2819-80d2-8530-ee3d4c0c6913"/><h3 class="" dir="auto" id="3e8a3e84-2819-80e7-ab21-cf440dce77dc">暖＋冷</h3><p class="" dir="auto" id="3e8a3e84-2819-80b8-bf5f-cd2d4aa7324b">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80e9-9fe3-db5883fc9d6b">蜜桃粉＋奶油黃＋淡藍</blockquote><p class="" dir="auto" id="3e8a3e84-2819-80a5-a85d-e1424ab8a5f3">可以讓畫面同時具有：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80b4-9ff9-fd0ad0181a13">溫暖感＋清新感</blockquote><p class="" dir="auto" id="3e8a3e84-2819-801c-9d84-d9ac03431142">這也是很適合文創商品的方式。</p><hr dir="auto" id="3e8a3e84-2819-8039-817a-caafd9b883c9"/><h1 class="" dir="auto" id="3e8a3e84-2819-807b-aacf-ec4a424ea8aa">17. Cream / 奶油色為什麼常出現在 Pastel 配色？</h1><p class="" dir="auto" id="3e8a3e84-2819-8070-a4d2-f45df33417ba">Cream 本身通常具有：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80da-b446-fe658fb7282b"><li style="list-style-type:disc">高明度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-802d-9969-da4b2f165af1"><li style="list-style-type:disc">低彩度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-801f-af1b-ff6c6cbeb8c1"><li style="list-style-type:disc">偏暖</li></ul><p class="" dir="auto" id="3e8a3e84-2819-804c-b4ca-efbe2ae195ca">所以很容易和 Pastel 顏色搭配。</p><p class="" dir="auto" id="3e8a3e84-2819-806b-ab3f-d0bbf0bb514b">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8031-81d7-ef82865e92a1">Cream＋Pastel Pink＋Pastel Blue</blockquote><p class="" dir="auto" id="3e8a3e84-2819-802a-8030-ea1059c687e9">Cream 可以當作：</p><h3 class="" dir="auto" id="3e8a3e84-2819-804e-8998-fd9c837e5525">背景色</h3><p class="" dir="auto" id="3e8a3e84-2819-80fc-a8af-e28361989eaa">讓其他顏色更突出。</p><p class="" dir="auto" id="3e8a3e84-2819-80c6-b959-e5903725dbaf">也可以當作：</p><h3 class="" dir="auto" id="3e8a3e84-2819-80c8-a2b9-c36d49051ced">留白色</h3><p class="" dir="auto" id="3e8a3e84-2819-800a-9d8a-dbaa1a0b2039">降低畫面的視覺壓力。</p><hr dir="auto" id="3e8a3e84-2819-808f-8b05-ec3559b6ea7a"/><h1 class="" dir="auto" id="3e8a3e84-2819-8070-959b-ed50743b6923">18. 文創商品可以使用的配色公式</h1><p class="" dir="auto" id="3e8a3e84-2819-8072-9d52-d5cb0c3b8c93">如果你的目標是：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80aa-953e-c43080563c86"><strong>可愛＋文創＋低彩度＋Pastel</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-80ae-b748-d5397fb0f6bd">可以使用：</p><h2 class="" dir="auto" id="3e8a3e84-2819-80bc-ba3c-ca0c74994293">公式 A｜Cream + Pastel + Accent</h2><blockquote class="" dir="auto" id="3e8a3e84-2819-805d-9789-f019d18543d1"><strong>50–70% Cream</strong><p class="" dir="auto" id="3e8a3e84-2819-802d-b1f3-e5537a867e50"><strong>20–30% Pastel</strong></p><p class="" dir="auto" id="3e8a3e84-2819-80a7-b4ec-e5928b737dc4"><strong>5–15% Accent</strong></p></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8027-a050-ea65c007e086">適合：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80f1-afcb-e617e0925a21"><li style="list-style-type:disc">馬克杯</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8063-a7d4-f5830befba70"><li style="list-style-type:disc">明信片</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8053-95cb-ed7a2fa6a109"><li style="list-style-type:disc">包裝</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80df-a5cc-fa17de46b5ec"><li style="list-style-type:disc">文具</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80d3-a20b-d8a7e115574c"><li style="list-style-type:disc">小物</li></ul><hr dir="auto" id="3e8a3e84-2819-8085-8309-c9c75903d953"/><h2 class="" dir="auto" id="3e8a3e84-2819-8035-809d-ec551b8ab739">公式 B｜Pastel Triadic</h2><p class="" dir="auto" id="3e8a3e84-2819-80a2-b10a-f6041865e1cc">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8037-9989-cebe6ad1f125">粉紅 60%<p class="" dir="auto" id="3e8a3e84-2819-8088-8612-cd4ded8b412d">奶油黃 30%</p><p class="" dir="auto" id="3e8a3e84-2819-8028-b007-dcdca154d05c">淡藍 10%</p></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8091-ab1f-dec492a02af2">視覺：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8077-b682-c3902934dcf0">可愛＋活潑＋柔和</blockquote><hr dir="auto" id="3e8a3e84-2819-8082-af87-dfcbd51d24e9"/><h2 class="" dir="auto" id="3e8a3e84-2819-8026-85f5-d6bdbbe70ab0">公式 C｜Pastel Analogous</h2><p class="" dir="auto" id="3e8a3e84-2819-8089-a555-e1558a9788a1">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8045-a574-ddcbcf93423c">蜜桃粉＋珊瑚粉＋奶油橘</blockquote><p class="" dir="auto" id="3e8a3e84-2819-8034-8406-e08ce836d6f4">視覺：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-808e-b3d0-e7782bd5e47a">溫暖＋甜美＋統一</blockquote><hr dir="auto" id="3e8a3e84-2819-8050-a488-f9b0b792eeb7"/><h1 class="" dir="auto" id="3e8a3e84-2819-80f8-83e6-c5f4da9de73b">19. 這次馬克杯的案例</h1><p class="" dir="auto" id="3e8a3e84-2819-8059-99df-e65a282456db">我們剛剛生成的馬克杯就是：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-802e-b5ae-e0fe8fc9ddb9"><strong>Pastel Triadic</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8057-82cc-e9628d5bc19f">核心三色：</p><table class="simple-table" dir="ltr" id="3e8a3e84-2819-804c-8ba9-d261c28bc994"><thead class="simple-table-header"><tr dir="ltr" id="3e8a3e84-2819-8098-83a3-f15eb604b182"><th class="simple-table-header-color simple-table-header" id="ooH}">顏色</th><th class="simple-table-header-color simple-table-header" id="DF:w">HEX</th><th class="simple-table-header-color simple-table-header" id="SWD^">角色</th></tr></thead><tbody><tr dir="ltr" id="3e8a3e84-2819-80df-b662-ee73794f77f1"><td class="" id="ooH}">粉紅</td><td class="" id="DF:w"><code>#F6C5C0</code></td><td class="" id="SWD^">主色</td></tr><tr dir="ltr" id="3e8a3e84-2819-80ed-ad52-f9f891f9defe"><td class="" id="ooH}">淡黃</td><td class="" id="DF:w"><code>#FEE3A7</code></td><td class="" id="SWD^">輔助色</td></tr><tr dir="ltr" id="3e8a3e84-2819-80e7-a49a-d73df49cafdf"><td class="" id="ooH}">淡藍</td><td class="" id="DF:w"><code>#B7D8F0</code></td><td class="" id="SWD^">強調色</td></tr></tbody></table><p class="" dir="auto" id="3e8a3e84-2819-801d-8474-c40ddc8347f0">可以理解成：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80b7-84b2-c3e77006051d"><strong>粉紅 60% → 淡黃 30% → 淡藍 10%</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8049-9094-c5c883a939e7">再搭配：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-800b-9c2a-d1c0d9eac4d9"><strong>Cream / 米白</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-803f-bb43-d95455543cfa">作為背景與杯體底色。</p><p class="" dir="auto" id="3e8a3e84-2819-804c-a6f8-f48719a25883">這樣可以避免三個 Pastel 顏色全部平均出現，讓畫面更有主次。</p><hr dir="auto" id="3e8a3e84-2819-8036-a90b-e9b73e07d869"/><h1 class="" dir="auto" id="3e8a3e84-2819-805e-9357-d46798523b15">20. 為什麼這個馬克杯看起來「可愛」？</h1><p class="" dir="auto" id="3e8a3e84-2819-8078-ad86-fee2434472b7">不只是因為用了粉紅色。</p><p class="" dir="auto" id="3e8a3e84-2819-80dd-abb7-da4da44324c5">而是同時使用了：</p><h3 class="" dir="auto" id="3e8a3e84-2819-8013-adb1-cb31f84cbeca">色彩風格</h3><blockquote class="" dir="auto" id="3e8a3e84-2819-8064-b085-f47a5dcc6226">Pastel</blockquote><h3 class="" dir="auto" id="3e8a3e84-2819-80cc-9476-d2709c45ec64">色彩關係</h3><blockquote class="" dir="auto" id="3e8a3e84-2819-8060-be12-efb1eec18386">Triadic</blockquote><h3 class="" dir="auto" id="3e8a3e84-2819-80a1-8671-f47177119c18">明度</h3><blockquote class="" dir="auto" id="3e8a3e84-2819-80cf-a45b-d7d1d3edd26b">偏高</blockquote><h3 class="" dir="auto" id="3e8a3e84-2819-801d-9bc2-e36269b77137">彩度</h3><blockquote class="" dir="auto" id="3e8a3e84-2819-807b-9057-e15cf0b8874b">偏低</blockquote><h3 class="" dir="auto" id="3e8a3e84-2819-80e7-93f9-e30d71ff034e">色彩比例</h3><blockquote class="" dir="auto" id="3e8a3e84-2819-807e-ba8c-e276f208b1dc">主色＋輔色＋強調色</blockquote><h3 class="" dir="auto" id="3e8a3e84-2819-804c-8eb7-c06da60fb192">背景</h3><blockquote class="" dir="auto" id="3e8a3e84-2819-8044-a005-defe2859f8cc">Cream / Off-white</blockquote><h3 class="" dir="auto" id="3e8a3e84-2819-80d9-9caa-ce1a8b34985b">圖像語言</h3><blockquote class="" dir="auto" id="3e8a3e84-2819-808d-bebf-e2bc69672ab3">花朵、兔子、雲朵、波浪等柔和造型</blockquote><p class="" dir="auto" id="3e8a3e84-2819-80a6-9fe9-c3f854e1720c">所以最後形成的是一個完整的：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-800e-a8c9-cc574c030614"><strong>Soft + Cute + Pastel + Triadic Visual Style</strong></blockquote><hr dir="auto" id="3e8a3e84-2819-80a7-93ce-e59b6739dcf7"/><h1 class="" dir="auto" id="3e8a3e84-2819-8038-a198-dc43d6290c87">21. 設計時最重要的思考流程</h1><p class="" dir="auto" id="3e8a3e84-2819-80f7-97bf-f9ff033048b4">以後拿到任何文創商品，都可以按照這個流程：</p><script crossorigin="anonymous" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script><link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" referrerpolicy="no-referrer" rel="stylesheet"/><pre class="code code-wrap" id="3e8a3e84-2819-80eb-a0b7-dc8d830d4f0c"><code style="white-space:pre-wrap;word-break:break-all">① 先決定「想要什麼風格」
+        ↓
+② 選擇色彩風格
+   Pastel / Vivid / Muted / Earth Tone...
+        ↓
+③ 選擇色彩關係
+   Analogous / Complementary / Triadic...
+        ↓
+④ 選擇主色
+        ↓
+⑤ 調整明度
+        ↓
+⑥ 調整彩度
+        ↓
+⑦ 決定色彩比例
+   60 / 30 / 10
+        ↓
+⑧ 加入背景色
+   Cream / White / Neutral
+        ↓
+⑨ 檢查對比
+   明度 / 彩度 / 色相 / 面積
+        ↓
+⑩ 放到實際商品上測試</code></pre><hr dir="auto" id="3e8a3e84-2819-80d4-aefe-f9dfc74e6703"/><h1 class="" dir="auto" id="3e8a3e84-2819-80d5-8a3f-fa257552dae9">22. 最後整理成一句話</h1><blockquote class="" dir="auto" id="3e8a3e84-2819-80bf-811a-e91bf1a8f929"><strong>色彩風格決定「顏色的個性」，色彩關係決定「顏色彼此怎麼相處」。</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-80d5-81e2-e071e019e694">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-809e-a53b-c8fef3849569"><strong>Pastel Triadic = 用柔和的 Pastel 色彩風格，搭配三角色的色彩關係。</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-80bb-ad32-cfb125ebfed3">而如果要做可愛的文創商品，可以從：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8002-a7a8-ddcb3b1cb875"><strong>高明度＋低彩度＋三角色＋60/30/10＋Cream 背景</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-802b-93de-d55c7e061eee">開始，再依照商品本身調整。</p><h3 class="" dir="auto" id="3e8a3e84-2819-8051-8b59-e84999f8b50f">最值得記住的四個關鍵字</h3><p class="" dir="auto" id="3e8a3e84-2819-8062-8f23-ef3cf83370c5"><strong>Hue 色相</strong> → 選什麼顏色</p><p class="" dir="auto" id="3e8a3e84-2819-8016-9911-ea06e5a5916d"><strong>Lightness 明度</strong> → 顏色多亮</p><p class="" dir="auto" id="3e8a3e84-2819-80a5-bee1-c541909bfe8b"><strong>Saturation 彩度</strong> → 顏色多鮮</p><p class="" dir="auto" id="3e8a3e84-2819-806e-8648-e0afce5a1998"><strong>Color Relationship 色彩關係</strong> → 顏色彼此怎麼搭配</p></div></details><details class="" dir="auto" open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="3e8a3e84-2819-8054-b6db-d0e9dfd0bac8" style="display:inline-block">Pastel Color Palette圖卡</h1></summary><div class="indented"><figure class="image" data-notion-image="%E5%AD%97%E9%AB%94%E8%88%87%E9%85%8D%E8%89%B2/9baf8d76-157e-4a69-8f24-43093339bbc8.png" dir="ltr" id="3e8a3e84-2819-80cf-b159-c5e110f88d5a"><a href="%E5%AD%97%E9%AB%94%E8%88%87%E9%85%8D%E8%89%B2/9baf8d76-157e-4a69-8f24-43093339bbc8.png"><img src="%E5%AD%97%E9%AB%94%E8%88%87%E9%85%8D%E8%89%B2/9baf8d76-157e-4a69-8f24-43093339bbc8.png" style="width:720px"/></a></figure></div></details><details class="" dir="auto" open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="3e8a3e84-2819-80f0-a46c-e67d734fc890" style="display:inline-block">胖西手寫體介紹</h1></summary><div class="indented"><h2 class="" dir="auto" id="3e8a3e84-2819-80d0-9bb8-feb1989f08f0">1. 字體基本資料</h2><h3 class="" dir="auto" id="3e8a3e84-2819-801a-8660-d650f3f83d12">胖西手寫體是什麼？</h3><p class="" dir="auto" id="3e8a3e84-2819-80b4-a46f-e031946558c0"><strong>胖西手寫體</strong>是由插畫家、角色創作者「<strong>胖西是隻河狸</strong>」所創作的手寫風格中文字體。</p><p class="" dir="auto" id="3e8a3e84-2819-80f7-92e6-c5a03e7b28f9">它不只是單純把「手寫字」數位化，而是將：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80d8-957d-f4d4633a1e37"><strong>創作者的手寫習慣 × 角色個性 × 插畫風格</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-805c-b520-f1b0fc1b18a4">轉化成一套完整的字體系統。</p><p class="" dir="auto" id="3e8a3e84-2819-80d6-9933-cfdde6374767">官方介紹也將它定位在「軟軟可愛、自然空隙、飽滿、Q彈」的視覺感受。</p><hr dir="auto" id="3e8a3e84-2819-8096-a044-ced136849016"/><h1 class="" dir="auto" id="3e8a3e84-2819-805b-8f23-c503c7a04978">2. 胖西手寫體的風格特色</h1><h3 class="" dir="auto" id="3e8a3e84-2819-80d3-970b-e240df618772">關鍵字</h3><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8057-a34a-d5f3b7e79d17"><li style="list-style-type:disc">圓潤</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80b0-b9f9-c83d19a49b04"><li style="list-style-type:disc">可愛</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80e2-8258-f3cdfc084d79"><li style="list-style-type:disc">柔軟</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80af-aa23-faf0526ef736"><li style="list-style-type:disc">手寫感</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-800e-bd39-dec91994d794"><li style="list-style-type:disc">生活感</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80e1-9e35-fa309d97a48f"><li style="list-style-type:disc">親切</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8097-bc22-f8f1f59b355f"><li style="list-style-type:disc">輕鬆</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-806b-965c-f36d17d057f8"><li style="list-style-type:disc">自然</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ea-8bd2-e6012c12a2b6"><li style="list-style-type:disc">Q彈</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8055-8afd-d88415a6f26c"><li style="list-style-type:disc">有角色個性</li></ul><h3 class="" dir="auto" id="3e8a3e84-2819-8074-b536-e5b199208d03">視覺上的特色</h3><table class="simple-table" dir="ltr" id="3e8a3e84-2819-8028-8824-cc1322633194"><thead class="simple-table-header"><tr dir="ltr" id="3e8a3e84-2819-8020-8faa-e87b0d640971"><th class="simple-table-header-color simple-table-header" id="U;Yi">特徵</th><th class="simple-table-header-color simple-table-header" id="TNjR">帶來的感受</th></tr></thead><tbody><tr dir="ltr" id="3e8a3e84-2819-8022-b75a-f85f857a65fb"><td class="" id="U;Yi">圓圓的字形</td><td class="" id="TNjR">可愛、親近</td></tr><tr dir="ltr" id="3e8a3e84-2819-80bb-909a-c80a94613f37"><td class="" id="U;Yi">筆畫較柔軟</td><td class="" id="TNjR">溫暖、不生硬</td></tr><tr dir="ltr" id="3e8a3e84-2819-8080-88fd-c620e529820b"><td class="" id="U;Yi">自然的字距</td><td class="" id="TNjR">有手寫感、不像電腦字</td></tr><tr dir="ltr" id="3e8a3e84-2819-80db-865a-d3f05aed0a29"><td class="" id="U;Yi">飽滿的造型</td><td class="" id="TNjR">活潑、有存在感</td></tr><tr dir="ltr" id="3e8a3e84-2819-807c-966d-f8cdb8979306"><td class="" id="U;Yi">不完全工整</td><td class="" id="TNjR">更像真人書寫</td></tr><tr dir="ltr" id="3e8a3e84-2819-807f-bab9-fb7c7c37343c"><td class="" id="U;Yi">圓潤轉角</td><td class="" id="TNjR">柔和、沒有攻擊性</td></tr></tbody></table><h3 class="" dir="auto" id="3e8a3e84-2819-803b-b025-cae3bfeccfcc">一句話理解</h3><blockquote class="" dir="auto" id="3e8a3e84-2819-80e0-a093-e7b7ec3d5688"><strong>胖西手寫體不是「把字寫得很可愛」，而是把角色的個性、插畫的造型與創作者的手寫感一起轉化成文字。</strong></blockquote><hr dir="auto" id="3e8a3e84-2819-8024-bd27-ff59c5f8864c"/><h1 class="" dir="auto" id="3e8a3e84-2819-8066-8a7f-ff8d8049ddab">3. 胖西手寫體的兩種字體</h1><p class="" dir="auto" id="3e8a3e84-2819-803c-bc4a-d14ab0e3b64e">胖西手寫體主要有兩種不同的字體版本：</p><h3 class="" dir="auto" id="3e8a3e84-2819-8063-90c0-daaa3c935e73">① 蓬蓬</h3><p class="" dir="auto" id="3e8a3e84-2819-80cc-8e0e-df9d8840b123"><strong>特色：</strong></p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8027-87b6-f3d86f2156fd"><li style="list-style-type:disc">字形比較飽滿</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80fd-acb1-c0b97f3be3c8"><li style="list-style-type:disc">筆畫較粗</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ae-9bd6-df46683fbc26"><li style="list-style-type:disc">圓潤感明顯</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ae-9daf-cb9d3ab69e01"><li style="list-style-type:disc">視覺重量比較高</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-802c-ba1c-ea878347867c"><li style="list-style-type:disc">適合大標題</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80e9-af7a-e4e86c3e2c1e"><strong>適合：</strong></p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8016-82ff-c254f5e921bf"><li style="list-style-type:disc">社群貼文標題</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ba-9e79-e72c15b70549"><li style="list-style-type:disc">IG 限時動態</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-809c-9028-e9e260584732"><li style="list-style-type:disc">海報</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-808a-9269-caf647a18187"><li style="list-style-type:disc">YouTube 字卡</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ed-b604-d41aafe4d77b"><li style="list-style-type:disc">商品標題</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8039-8584-c1036906ac4f"><li style="list-style-type:disc">視覺主標</li></ul><hr dir="auto" id="3e8a3e84-2819-808e-ad24-e8fef53107c0"/><h3 class="" dir="auto" id="3e8a3e84-2819-808e-ac61-e6539dcf3e3b">② 瘦瘦</h3><p class="" dir="auto" id="3e8a3e84-2819-80fb-9075-d96ec5740f07"><strong>特色：</strong></p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80bf-97dd-e023a4be3f51"><li style="list-style-type:disc">筆畫比較輕</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80a5-bb75-e115901fae6d"><li style="list-style-type:disc">字體比較纖細</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80c0-ae5f-f9e8f8e74470"><li style="list-style-type:disc">小尺寸閱讀較清楚</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8086-8ca0-ce5dafd5d8c3"><li style="list-style-type:disc">保留手寫感，但不會太搶視覺</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80d9-857b-db18ad9a5b62"><strong>適合：</strong></p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-803c-a7c9-d1ea6456de6b"><li style="list-style-type:disc">內文</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80f6-b06f-ddcf293fc5d5"><li style="list-style-type:disc">手帳</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ae-ad06-c433216d0a6a"><li style="list-style-type:disc">筆記</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8018-8ac4-db07c40c2f65"><li style="list-style-type:disc">課表</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ac-a11b-e3304f47c6f2"><li style="list-style-type:disc">小標籤</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8089-a60c-fc4d4dfeb4c7"><li style="list-style-type:disc">日常紀錄</li></ul><blockquote class="" dir="auto" id="3e8a3e84-2819-8028-a984-c0e73eaf5b5f">⚠️ 兩種字體並不是單純把同一套字「加粗／變細」，而是分別進行字形設計。</blockquote><hr dir="auto" id="3e8a3e84-2819-8078-ab8b-cca916208609"/><h1 class="" dir="auto" id="3e8a3e84-2819-804f-8660-da99745e38f0">4. 胖西手寫體的角色背景</h1><p class="" dir="auto" id="3e8a3e84-2819-809a-8b33-d5d3f546113d">「胖西」本身也是一個角色 IP。</p><h3 class="" dir="auto" id="3e8a3e84-2819-801b-9eda-f1e8d3225f56">胖西</h3><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8001-8dfc-fcfd56208857"><li style="list-style-type:disc">一隻圓圓的棕色河狸</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80cf-908b-dd058ff66c3d"><li style="list-style-type:disc">身體比例可愛</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-806a-9bca-e5e32e33111e"><li style="list-style-type:disc">有扁平的尾巴</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80c8-bb29-eb74b34b2aa8"><li style="list-style-type:disc">整體造型簡單、圓潤</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80c6-bf22-f8b567c52f42"><li style="list-style-type:disc">帶有療癒、日常的角色個性</li></ul><p class="" dir="auto" id="3e8a3e84-2819-8071-9c37-c2050e51324e">因此，字體與插畫角色之間具有一致的視覺語言。</p><p class="" dir="auto" id="3e8a3e84-2819-8055-9811-c19471c1e7b7">可以理解成：</p><pre class="code code-wrap" id="3e8a3e84-2819-8074-8774-e510e108c63b"><code style="white-space:pre-wrap;word-break:break-all">角色造型
+   ↓
+圓潤、柔軟、可愛
+   ↓
+轉化成字體造型
+   ↓
+圓潤筆畫＋自然字距＋飽滿字形
+   ↓
+形成「胖西手寫體」</code></pre><hr dir="auto" id="3e8a3e84-2819-80d5-b87a-c3a0025fb81f"/><h1 class="" dir="auto" id="3e8a3e84-2819-8090-a44f-c6751a2300f6">5. 胖西手寫體是怎麼設計出來的？</h1><p class="" dir="auto" id="3e8a3e84-2819-8033-b1b8-c69cb9eec203">這是這次學習很重要的一部分。</p><h2 class="" dir="auto" id="3e8a3e84-2819-8022-8fa7-d287b162a5e3">字體設計流程</h2><h3 class="" dir="auto" id="3e8a3e84-2819-8049-87a7-f96ca1a2e183">① 從個人手寫習慣開始</h3><p class="" dir="auto" id="3e8a3e84-2819-80f4-879b-f736a43f278a">胖西最初是因為自己想要一套具有個人特色的手寫字體。</p><p class="" dir="auto" id="3e8a3e84-2819-8078-801a-fb25c06ca249">因此第一步不是先決定「我要做一款可愛字體」，而是：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-802a-aa1c-d224f2a8108f"><strong>先從自己的書寫習慣找到字體特色。</strong></blockquote><hr dir="auto" id="3e8a3e84-2819-8042-b07b-c0195b823619"/><h3 class="" dir="auto" id="3e8a3e84-2819-8049-8e2f-dd272584aa55">② 找出視覺規則</h3><p class="" dir="auto" id="3e8a3e84-2819-80a3-9f06-c42261eb051f">將自己的手寫字拆解，觀察：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8048-bb2e-c50da14baff7"><li style="list-style-type:disc">筆畫粗細</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80a6-b1f4-d276c2676bf5"><li style="list-style-type:disc">字體大小</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8058-9a34-f0d1af4c559c"><li style="list-style-type:disc">圓角程度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80cd-8105-c7d0e645dbe5"><li style="list-style-type:disc">字體比例</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ad-be19-c55aa43f0b4c"><li style="list-style-type:disc">字距</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8030-a294-ff9fc0cb9139"><li style="list-style-type:disc">行距</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-804d-af96-de5bcbbdb76e"><li style="list-style-type:disc">筆畫轉折</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80f4-b499-c06b93678cbe"><li style="list-style-type:disc">字體重心</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80ed-be88-c3d0bb852365">例如：</p><pre class="code code-wrap" id="3e8a3e84-2819-8033-8dda-da9b3f33791a"><code style="white-space:pre-wrap;word-break:break-all">普通電腦字
+↓
+規則、整齊、一致
+
+胖西手寫體
+↓
+一致性
+＋
+自然變化
+↓
+產生手寫感</code></pre><hr dir="auto" id="3e8a3e84-2819-80b2-b16e-e1c5940acba9"/><h3 class="" dir="auto" id="3e8a3e84-2819-8044-99cb-cdb0692b7571">③ 從少量文字測試</h3><p class="" dir="auto" id="3e8a3e84-2819-8041-af8e-d4ff91206095">不可能一開始就把所有中文字全部設計完成。</p><p class="" dir="auto" id="3e8a3e84-2819-8077-9d30-d1ba833fb6df">通常會先選擇一些代表性的字：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8033-9f60-e55b48061d5e">「我、你、的、好、愛、天、日……」</blockquote><p class="" dir="auto" id="3e8a3e84-2819-807a-a8d4-e866207bd54b">觀察這些字是否能代表整體風格。</p><hr dir="auto" id="3e8a3e84-2819-803a-93d2-e6a3c3553d44"/><h3 class="" dir="auto" id="3e8a3e84-2819-8077-9db6-cdfe5375ca9c">④ 大量造字</h3><p class="" dir="auto" id="3e8a3e84-2819-803b-af30-c40da82459c9">中文字體最大的挑戰之一就是<strong>字數非常多</strong>。</p><p class="" dir="auto" id="3e8a3e84-2819-80fc-9f7a-f4beeabf7581">胖西手寫體每種字重都有 <strong>9,000 多個字</strong>，並涵蓋中文、數字、注音，以及部分台語、客語、原住民族語、日本語等文字支援。</p><p class="" dir="auto" id="3e8a3e84-2819-8088-98b9-f6839530c4c9">所以真正的工作並不是「寫幾個可愛的字」，而是：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80cf-b4d4-deaafd3f307b"><strong>把一個人的手寫風格轉化成一套可以大量使用的文字系統。</strong></blockquote><hr dir="auto" id="3e8a3e84-2819-8055-8f40-cf723d55e99a"/><h3 class="" dir="auto" id="3e8a3e84-2819-805a-b0a0-f0db54064882">⑤ 調整一致性</h3><p class="" dir="auto" id="3e8a3e84-2819-8004-9f25-f5516bc4f187">這是手寫字體和真正手寫最大的差別。</p><p class="" dir="auto" id="3e8a3e84-2819-8098-a6ca-e36db129322a">如果每個字都完全自由：</p><pre class="code code-wrap" id="3e8a3e84-2819-80af-962a-ede5105b78fd"><code style="white-space:pre-wrap;word-break:break-all">字 A → 很圓
+字 B → 很瘦
+字 C → 很大
+字 D → 很小</code></pre><p class="" dir="auto" id="3e8a3e84-2819-8049-9d60-f57a00af04d9">整體就會失去統一性。</p><p class="" dir="auto" id="3e8a3e84-2819-80c2-b823-ed0eff726c0c">因此需要在：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8084-81bd-d68514d96250"><strong>「一致」與「自然」之間取得平衡。</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8098-9ad6-d6497ce0f270">這也是手寫字體設計的重要核心。</p><hr dir="auto" id="3e8a3e84-2819-8037-b2db-eec693ef8704"/><h3 class="" dir="auto" id="3e8a3e84-2819-8014-912c-c54267f4be57">⑥ 發展不同字重</h3><p class="" dir="auto" id="3e8a3e84-2819-80c0-b98d-ca7f0e2f0b8b">在原本的手寫風格上，再發展：</p><p class="" dir="auto" id="3e8a3e84-2819-80a0-afc4-d2d2a855d953"><strong>蓬蓬 → 飽滿、可愛、適合大字</strong></p><p class="" dir="auto" id="3e8a3e84-2819-80c5-8ef0-ebbf0081f504"><strong>瘦瘦 → 輕盈、清楚、適合小字</strong></p><p class="" dir="auto" id="3e8a3e84-2819-8014-9610-f7b438219cdf">所以兩種版本其實是在同一個視覺世界裡，解決不同使用情境。</p><hr dir="auto" id="3e8a3e84-2819-8019-939f-f575a760d89c"/><h3 class="" dir="auto" id="3e8a3e84-2819-8038-9e6d-c7421f9d6f0f">⑦ 加入 Emoji</h3><p class="" dir="auto" id="3e8a3e84-2819-8089-8df5-dd31919b334e">胖西手寫體還加入了專屬 Emoji。</p><p class="" dir="auto" id="3e8a3e84-2819-8087-814a-c7dcc0abfdda">內容包含：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8071-9399-c31cc41c041b"><li style="list-style-type:disc">動物</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8063-a1bd-cd329ce5cb9f"><li style="list-style-type:disc">植物</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8080-838f-c2a17f55b47e"><li style="list-style-type:disc">天氣</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8004-9a01-f63ba02e7931"><li style="list-style-type:disc">食物</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8074-a3e2-f93dba0a5304"><li style="list-style-type:disc">交通工具</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8085-8b74-c4607fce1a60"><li style="list-style-type:disc">愛心</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8084-bec7-fe275d2a6400"><li style="list-style-type:disc">表情</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-802e-8066-db476a1d49b2"><li style="list-style-type:disc">胖西角色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-805d-abd5-e515144c1d09"><li style="list-style-type:disc">木頭等角色相關元素</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80de-9785-dd7268c79450">官方資料指出，蓬蓬與瘦瘦的 Emoji 是分別設計的，各約有 100 個。</p><p class="" dir="auto" id="3e8a3e84-2819-806d-9df4-d4ac06646c13">這讓字體不只是「文字」，而變成完整的<strong>視覺素材系統</strong>。</p><hr dir="auto" id="3e8a3e84-2819-8070-9228-f364c63bf27a"/><h1 class="" dir="auto" id="3e8a3e84-2819-802e-bc24-dc9bce21ecb2">6. 胖西手寫體的應用</h1><p class="" dir="auto" id="3e8a3e84-2819-8079-b7f4-cc37c7715f29">胖西手寫體的應用範圍很廣，官方列出的使用情境包含社群、影片、商品、包裝、印刷等。</p><h3 class="" dir="auto" id="3e8a3e84-2819-80af-b2b2-e14fce3b0dc9">① 社群媒體</h3><p class="" dir="auto" id="3e8a3e84-2819-80cf-8809-fc5119ee5c9c">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80be-9ce4-c1421f209138"><li style="list-style-type:disc">Instagram</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8018-b93a-e0e1dab8e452"><li style="list-style-type:disc">IG Story</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8013-92b3-cc2c15606301"><li style="list-style-type:disc">Facebook</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80b0-a0d5-c02b9e33836d"><li style="list-style-type:disc">社群貼文</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80fd-b197-d56f9bb150ab"><li style="list-style-type:disc">日常分享</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80fb-9aae-c84d3cdca115">特別適合：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80b6-b1df-f46813ece616"><strong>生活感、可愛、輕鬆的社群內容</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8088-9c28-c1bf712ff039">justfont 也曾介紹胖西搭配 Instagram 限時動態使用的案例。</p><hr dir="auto" id="3e8a3e84-2819-80c7-a719-cfc025d37085"/><h3 class="" dir="auto" id="3e8a3e84-2819-8007-8462-d776e67eb930">② 手帳與筆記</h3><p class="" dir="auto" id="3e8a3e84-2819-80bc-bdda-f0f1a9fee4dc">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80e1-97a8-eb596fa54504"><li style="list-style-type:disc">手帳</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8054-b618-cf044435b6c2"><li style="list-style-type:disc">課表</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80dd-993f-ef5b4124fed0"><li style="list-style-type:disc">行程表</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8034-9147-ea2cc68fb3b3"><li style="list-style-type:disc">筆記</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-809f-b4a0-e101cf3525d7"><li style="list-style-type:disc">Goodnotes</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8058-872a-ec134cc49add"><li style="list-style-type:disc">日常紀錄</li></ul><p class="" dir="auto" id="3e8a3e84-2819-8082-a78a-d80bae1c18ad">這類情境非常適合胖西的「生活感」。</p><hr dir="auto" id="3e8a3e84-2819-8060-8a97-dc6803e13478"/><h3 class="" dir="auto" id="3e8a3e84-2819-80f2-8580-d77dd85e3b32">③ 小標籤</h3><p class="" dir="auto" id="3e8a3e84-2819-80a3-bc0d-e738a4953cea">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-807c-bf94-e230e16833a9"><li style="list-style-type:disc">收納標籤</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80dc-83e3-f8396befa5de"><li style="list-style-type:disc">商品標籤</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80da-be9a-c8a5333849a5"><li style="list-style-type:disc">手作標籤</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8015-b642-cf6feed9d8b6"><li style="list-style-type:disc">日常分類</li></ul><p class="" dir="auto" id="3e8a3e84-2819-8003-8f99-c6b1122be355">因為它不像正式印刷字體那麼嚴肅，所以可以增加物品的個人感。</p><hr dir="auto" id="3e8a3e84-2819-80fa-ae14-e0c0c51f20ba"/><h3 class="" dir="auto" id="3e8a3e84-2819-801c-a2f4-d6231b58fd4c">④ 影片與影音內容</h3><p class="" dir="auto" id="3e8a3e84-2819-80f8-afd8-c8616265a324">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8093-a86f-cfbbadb23584"><li style="list-style-type:disc">YouTube</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8042-9872-ec163809bde1"><li style="list-style-type:disc">Vlog</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8007-abcf-f94e96b844ca"><li style="list-style-type:disc">Shorts</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8019-8e5e-c5cfbbb530d2"><li style="list-style-type:disc">Reels</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-807b-8702-f470afc3c8e3"><li style="list-style-type:disc">影片字幕</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80b6-b9e4-ed8d2b0988c0"><li style="list-style-type:disc">影片封面</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-801b-851f-ddfc0175ba98"><li style="list-style-type:disc">字卡</li></ul><p class="" dir="auto" id="3e8a3e84-2819-8012-a692-f285ccdf75cb">官方授權範圍也包含 YouTube 影片字卡／標題等用途。</p><hr dir="auto" id="3e8a3e84-2819-80f0-8466-fef44aa8bff3"/><h3 class="" dir="auto" id="3e8a3e84-2819-80c1-bf4a-c99049790325">⑤ 商品與包裝</h3><p class="" dir="auto" id="3e8a3e84-2819-8058-8707-e00ba901c73b">可以應用在：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8035-8a39-fa2f6ab45d30"><li style="list-style-type:disc">文創商品</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8096-9d91-c2d2aa5eeefd"><li style="list-style-type:disc">包裝</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-809d-81cb-ecb0da3e01b9"><li style="list-style-type:disc">插畫商品</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-804a-9dd4-c6212e6b692a"><li style="list-style-type:disc">貼紙</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8016-a10e-fa58cbc69e05"><li style="list-style-type:disc">紙品</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8063-9294-f364999af83e"><li style="list-style-type:disc">周邊商品</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ab-96c5-da81eb3b5cc1"><li style="list-style-type:disc">品牌視覺</li></ul><p class="" dir="auto" id="3e8a3e84-2819-80f6-b9e1-c3370749796f">因為它本身具有很強的角色感，所以特別容易和<strong>插畫、IP、文創商品</strong>結合。</p><hr dir="auto" id="3e8a3e84-2819-8018-8294-ddfb86eea4b5"/><h3 class="" dir="auto" id="3e8a3e84-2819-8067-a13a-da8badda5d91">⑥ LINE 貼圖</h3><p class="" dir="auto" id="3e8a3e84-2819-80d6-8635-d32107247f2f">手寫字體可以與角色、插畫結合，用於：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8077-95fc-fa5629ee80a4"><strong>LINE 貼圖／角色對話文字</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-80d9-a55a-d0917ee92a1e">官方商業授權範圍也包含 LINE 貼圖等用途。</p><hr dir="auto" id="3e8a3e84-2819-8021-b34c-c7bcb14a4528"/><h1 class="" dir="auto" id="3e8a3e84-2819-8009-9cc3-f1b769a6740b">7. 胖西手寫體可以使用在哪些軟體？</h1><p class="" dir="auto" id="3e8a3e84-2819-80d0-9656-cba4ff7b518f">官方資料提到可以應用於：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-805e-b79e-c634082c4a92"><li style="list-style-type:disc">Illustrator</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80ff-94bf-c4ff3def18e2"><li style="list-style-type:disc">InShot</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-801b-9349-d5a6c0c80050"><li style="list-style-type:disc">Procreate</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80bc-9009-e52aaee960c4"><li style="list-style-type:disc">Goodnotes</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-802a-aa8f-f71aed0a1866"><li style="list-style-type:disc">Apple 文件類 App</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-804c-abe3-c8eaaf51211a"><li style="list-style-type:disc">下筆</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80a2-8fdd-f577bb7c2029"><li style="list-style-type:disc">Vivisticker</li></ul><p class="" dir="auto" id="3e8a3e84-2819-8014-bde1-d12be540debb">等工具。</p><p class="" dir="auto" id="3e8a3e84-2819-8062-9f7a-f4b0adf2ad17">因此它不是只給專業設計師使用，而是可以進入：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80f5-b60c-e0549e8b0aa4"><strong>設計 → 社群 → 手帳 → 插畫 → 影片</strong></blockquote><p class="" dir="auto" id="3e8a3e84-2819-8090-8e3b-efe573f9f6d5">不同的日常創作情境。</p><hr dir="auto" id="3e8a3e84-2819-8083-89e6-d4308a98c52b"/><h1 class="" dir="auto" id="3e8a3e84-2819-80c2-88db-da9d7f79efc9">8. 胖西手寫體的設計價值</h1><p class="" dir="auto" id="3e8a3e84-2819-80aa-9418-ccfa9022cf60">我覺得這款字體最值得學習的地方，不只是「它很可愛」。</p><p class="" dir="auto" id="3e8a3e84-2819-8084-91ea-ddbbd43868c0">而是它把：</p><h3 class="" dir="auto" id="3e8a3e84-2819-8024-9878-f6dbec0ebfe9">個人風格</h3><p class="" dir="auto" id="3e8a3e84-2819-806f-afee-e98f9ff28028">↓</p><h3 class="" dir="auto" id="3e8a3e84-2819-80b5-b5ee-d39a054fac9b">字體設計</h3><p class="" dir="auto" id="3e8a3e84-2819-80c8-acb8-f0c59d957aa4">↓</p><h3 class="" dir="auto" id="3e8a3e84-2819-8037-aa7e-e2c08042bfbe">角色 IP</h3><p class="" dir="auto" id="3e8a3e84-2819-8041-a1bd-e4e0c5daaf82">↓</p><h3 class="" dir="auto" id="3e8a3e84-2819-8056-8c90-d9a32bb3e4b8">社群內容</h3><p class="" dir="auto" id="3e8a3e84-2819-8061-b73b-e65a32b45d4e">↓</p><h3 class="" dir="auto" id="3e8a3e84-2819-807d-be41-fa9b2e422e50">商品與商業設計</h3><p class="" dir="auto" id="3e8a3e84-2819-8068-97da-c6568fad94dd">串在一起。</p><p class="" dir="auto" id="3e8a3e84-2819-8005-b9e8-e3211cb330cf">可以整理成：</p><pre class="code code-wrap" id="3e8a3e84-2819-80d2-ac95-fbfa8eb45001"><code style="white-space:pre-wrap;word-break:break-all">個人手寫習慣
+      ↓
+視覺風格整理
+      ↓
+字體系統
+      ↓
+角色 IP
+      ↓
+Emoji
+      ↓
+社群內容
+      ↓
+商品／包裝／影音</code></pre><p class="" dir="auto" id="3e8a3e84-2819-80dc-a9d2-da6a031556df">這也是它具有辨識度的原因。</p><hr dir="auto" id="3e8a3e84-2819-801e-a001-e778c2de7101"/><h1 class="" dir="auto" id="3e8a3e84-2819-806f-b671-c1618bbaa6ab">9. 胖西手寫體的設計關鍵</h1><table class="simple-table" dir="ltr" id="3e8a3e84-2819-8066-8e6a-efe518d64a1e"><thead class="simple-table-header"><tr dir="ltr" id="3e8a3e84-2819-805d-a9c0-c63babfe5c97"><th class="simple-table-header-color simple-table-header" id="}\hj">設計元素</th><th class="simple-table-header-color simple-table-header" id="S?P_">胖西的做法</th><th class="simple-table-header-color simple-table-header" id="cmLA">產生的效果</th></tr></thead><tbody><tr dir="ltr" id="3e8a3e84-2819-8074-9847-c67fa79398a6"><td class="" id="}\hj">字形</td><td class="" id="S?P_">圓潤、飽滿</td><td class="" id="cmLA">可愛</td></tr><tr dir="ltr" id="3e8a3e84-2819-807d-b9c9-e80bc0be0dda"><td class="" id="}\hj">筆畫</td><td class="" id="S?P_">柔軟</td><td class="" id="cmLA">親切</td></tr><tr dir="ltr" id="3e8a3e84-2819-8051-b240-c399bb3c7328"><td class="" id="}\hj">字距</td><td class="" id="S?P_">自然</td><td class="" id="cmLA">手寫感</td></tr><tr dir="ltr" id="3e8a3e84-2819-8044-bb5f-f84544c6f3c0"><td class="" id="}\hj">字體比例</td><td class="" id="S?P_">圓、Q</td><td class="" id="cmLA">活潑</td></tr><tr dir="ltr" id="3e8a3e84-2819-8024-a26d-ff9296df325d"><td class="" id="}\hj">字重</td><td class="" id="S?P_">蓬蓬／瘦瘦</td><td class="" id="cmLA">適應不同用途</td></tr><tr dir="ltr" id="3e8a3e84-2819-8021-a68f-f81d74a57c4e"><td class="" id="}\hj">角色</td><td class="" id="S?P_">河狸 IP</td><td class="" id="cmLA">增加辨識度</td></tr><tr dir="ltr" id="3e8a3e84-2819-8069-be99-d2b08fb7eda1"><td class="" id="}\hj">Emoji</td><td class="" id="S?P_">約 100 個／版本</td><td class="" id="cmLA">延伸視覺語言</td></tr><tr dir="ltr" id="3e8a3e84-2819-8073-9ac8-e39b769c15c1"><td class="" id="}\hj">應用</td><td class="" id="S?P_">社群、手帳、商品等</td><td class="" id="cmLA">生活化</td></tr></tbody></table><hr dir="auto" id="3e8a3e84-2819-80fc-ab3a-eb3d21bed511"/><h1 class="" dir="auto" id="3e8a3e84-2819-8005-8c97-e86c151ae643">10. 最重要的學習概念</h1><h3 class="" dir="auto" id="3e8a3e84-2819-8008-986d-faf61445fd4c">① 手寫字 ≠ 手寫字體</h3><p class="" dir="auto" id="3e8a3e84-2819-80b9-a3b3-c51a99fabfaa">手寫是個人的一次書寫。</p><p class="" dir="auto" id="3e8a3e84-2819-80d3-9fbd-f09bf20e6d99">手寫字體則必須：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80f0-95c0-dbe1affe5b99"><strong>把個人的書寫習慣整理成一套可以反覆使用的系統。</strong></blockquote><hr dir="auto" id="3e8a3e84-2819-808d-ad79-d88205d28b6d"/><h3 class="" dir="auto" id="3e8a3e84-2819-8016-8b74-ede62a780c0f">② 可愛不是只有「圓」</h3><p class="" dir="auto" id="3e8a3e84-2819-804c-beef-c68967413373">胖西的可愛感來自很多因素一起作用：</p><p class="" dir="auto" id="3e8a3e84-2819-80e8-9b14-e5d0de8faf28"><strong>圓潤字形</strong></p><p class="" dir="auto" id="3e8a3e84-2819-8048-beba-e43f526edade">＋</p><p class="" dir="auto" id="3e8a3e84-2819-808e-a685-e850fcdfd0aa"><strong>柔軟筆畫</strong></p><p class="" dir="auto" id="3e8a3e84-2819-8008-9378-d9129d27b52e">＋</p><p class="" dir="auto" id="3e8a3e84-2819-8065-a8fa-de8dfb9f8027"><strong>自然字距</strong></p><p class="" dir="auto" id="3e8a3e84-2819-8064-8419-d5313f1897c9">＋</p><p class="" dir="auto" id="3e8a3e84-2819-809f-b63c-f38405eb32b4"><strong>適當的字體重量</strong></p><p class="" dir="auto" id="3e8a3e84-2819-80fa-947a-e99b84becb75">＋</p><p class="" dir="auto" id="3e8a3e84-2819-8025-9465-d6fedb9dec20"><strong>角色 IP</strong></p><p class="" dir="auto" id="3e8a3e84-2819-8089-80b6-f505af935116">＋</p><p class="" dir="auto" id="3e8a3e84-2819-8071-80f8-c79bfd72c3b6"><strong>整體視覺一致性</strong></p><hr dir="auto" id="3e8a3e84-2819-80c5-965f-d32717a2620c"/><h3 class="" dir="auto" id="3e8a3e84-2819-800a-8d43-fffcdf1ebb20">③ 字體也是一種品牌語言</h3><p class="" dir="auto" id="3e8a3e84-2819-80cd-8a3d-e23a0136b7dd">同一句話：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80ff-b9ab-c922ac9cefb4">「今天也要好好生活」</blockquote><p class="" dir="auto" id="3e8a3e84-2819-802b-a323-e24acf4eab96">換不同字體，會產生完全不同的感覺。</p><pre class="code code-wrap" id="3e8a3e84-2819-80e2-a80b-fee2f2d8a73f"><code style="white-space:pre-wrap;word-break:break-all">正式字體 → 專業、理性
+黑體     → 清楚、現代
+宋體     → 傳統、閱讀感
+手寫體   → 個人、生活感
+胖西     → 可愛、柔軟、親近</code></pre><p class="" dir="auto" id="3e8a3e84-2819-805f-af89-f7fca2b01064">因此：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80d5-8c53-ea41db2653a9"><strong>字體本身就可以傳達品牌個性。</strong></blockquote><hr dir="auto" id="3e8a3e84-2819-80a2-b5b9-fc1e7a6aca11"/><h1 class="" dir="auto" id="3e8a3e84-2819-80ec-aecd-fc93bfc5b732">11. 如果要做設計，可以怎麼學胖西？</h1><p class="" dir="auto" id="3e8a3e84-2819-80cc-9bc3-e0454c51a96c">不要只模仿「圓圓的字」。</p><p class="" dir="auto" id="3e8a3e84-2819-8079-bafc-f1206afd635a">可以拆成：</p><h3 class="" dir="auto" id="3e8a3e84-2819-80a6-be53-c31fbdb12df8">Step 1｜先定義個性</h3><p class="" dir="auto" id="3e8a3e84-2819-801c-8498-ccab9dbb22fe">例如：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-8013-a0f2-c7aefde7e909">可愛＋生活感＋溫暖</blockquote><h3 class="" dir="auto" id="3e8a3e84-2819-80e6-8351-f3761b12b00d">Step 2｜建立字體規則</h3><p class="" dir="auto" id="3e8a3e84-2819-800c-8bca-e8ff8a1a2252">決定：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8098-bc3f-c2cb890c1b82"><li style="list-style-type:disc">圓角程度</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8050-9776-fb48bd772b68"><li style="list-style-type:disc">筆畫粗細</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8054-9c44-d80d37037edc"><li style="list-style-type:disc">字體比例</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8083-85d2-ccd7c130a450"><li style="list-style-type:disc">字距</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80e6-a5f7-f2109cab6eb3"><li style="list-style-type:disc">行距</li></ul><h3 class="" dir="auto" id="3e8a3e84-2819-8000-a50a-fedb10b25a87">Step 3｜建立一致性</h3><p class="" dir="auto" id="3e8a3e84-2819-805f-8178-f1450ea40e12">讓不同文字放在一起時，看起來仍然屬於同一套系統。</p><h3 class="" dir="auto" id="3e8a3e84-2819-8042-98b7-c49add3c98ba">Step 4｜加入自己的特色</h3><p class="" dir="auto" id="3e8a3e84-2819-8055-bb6e-c335e3d1afd0">例如：</p><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80a2-90f8-de5a6c6bb9c4"><li style="list-style-type:disc">特殊符號</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8083-ac77-f8849179b1ab"><li style="list-style-type:disc">插畫</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-80a3-9f91-d6f61a23ce2c"><li style="list-style-type:disc">Emoji</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8094-a0ec-ed5f7ccb3336"><li style="list-style-type:disc">角色</li></ul><ul class="bulleted-list" dir="auto" id="3e8a3e84-2819-8089-b07e-cbc7444bb7f5"><li style="list-style-type:disc">特殊筆畫</li></ul><h3 class="" dir="auto" id="3e8a3e84-2819-80ab-84c4-d24b42bd55a3">Step 5｜思考應用情境</h3><p class="" dir="auto" id="3e8a3e84-2819-80d1-aaf9-c8215cdf46ea">最後才決定它適合：</p><blockquote class="" dir="auto" id="3e8a3e84-2819-80c1-9dc7-e8266bf50f12">社群？包裝？海報？手帳？商品？品牌？</blockquote></div></details><details class="" dir="auto" open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="3e8a3e84-2819-8075-af9f-d18de3433215" style="display:inline-block">胖西手寫體圖卡</h1></summary><div class="indented"><figure class="image" data-notion-image="%E5%AD%97%E9%AB%94%E8%88%87%E9%85%8D%E8%89%B2/4583122d-70ad-4e70-8a81-51825cf54a34.png" dir="ltr" id="3e8a3e84-2819-8085-884c-c1f4f1026a61"><a href="%E5%AD%97%E9%AB%94%E8%88%87%E9%85%8D%E8%89%B2/4583122d-70ad-4e70-8a81-51825cf54a34.png"><img src="%E5%AD%97%E9%AB%94%E8%88%87%E9%85%8D%E8%89%B2/4583122d-70ad-4e70-8a81-51825cf54a34.png" style="width:666px"/></a></figure></div></details><details class="" dir="auto" open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="3e9a3e84-2819-8094-aaed-fd1d7a057d36" style="display:inline-block">ai對話連結</h1></summary><div class="indented"><p class="" dir="auto" id="3e9a3e84-2819-8082-8bd7-f33f41a88fdb"><a href="https://chatgpt.com/share/6ab8b259-7f90-83e8-baf1-678165a69ccd">https://chatgpt.com/share/6ab8b259-7f90-83e8-baf1-678165a69ccd</a></p></div></details><details class="" dir="auto" open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="3e8a3e84-2819-805d-b971-e7bc1ccbf15a" style="display:inline-block">心得</h1></summary><div class="indented"><p class="" dir="auto" id="3e9a3e84-2819-8009-83bb-e6098c7f2bbf">本次練習中，老師分享的戀字網站令我印象深刻。瀏覽各式字體時，我深刻體會到字型設計遠不止於調整大小或筆畫樣式，更是一次風格與性格的創造。設計時必須思考字體對應的載體與情境，而網站透過互動式翻閱雜誌與印刷冊的呈現，讓理論與實際應用產生了非常直觀的連結。</p><p class="" dir="auto" id="3e9a3e84-2819-80a0-ab25-c3da8142f992">此外，這次練習也讓我首次系統性地建立對色彩設計的認知。過去憑經驗畫畫，多半依賴直覺配色，這次才認識到色彩的三大基本維度——色相、明度與彩度，並理解了色彩風格與色彩關係的差別：前者決定視覺感受，後者則決定色彩間的結構組合。這項觀念顛覆了我過去的配色習慣。我意識到以前偏好的配色，其實與明度與彩度的微調密切相關，只要變數微調，整體氛圍就會截然不同。例如在應用 <strong>Pastel Triadic</strong> 時，除了透過高明度與低彩度展現柔和質感，更需運用60/30/10 的面積比例原則建立色彩階級，才能避免三色爭搶焦點。</p><p class="" dir="auto" id="3e9a3e84-2819-8031-ae32-c5d60947139a">在與 AI 討論的過程中，我非常喜歡它提供具體範例並進行不同配色方案的對比。這種實例對照的協作方式，讓我清晰掌握了從設定風格、選擇色彩關係、調控明彩度到分配面積比例的設計思考流程，對未來在視覺傳達上的實務應用有極大的幫助。</p></div></details><p class="" dir="auto" id="3e9a3e84-2819-8046-aa6d-d6c25a576dc6">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

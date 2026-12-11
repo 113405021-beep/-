@@ -1,0 +1,815 @@
+<html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><title>巷日 LANE DAYS｜品牌識別設計筆記</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><style>html{background:#faf7f3}body{background:#faf7f3;color:#39342f}a[href="../../projects.html"],a[href="../../index.html"]{color:#39342f!important;background:#e9ded7!important;border-radius:24px!important;padding:8px 16px!important;text-decoration:none!important}</style><style>body{background:linear-gradient(135deg,#f9e0ed,#e7daf7 55%,#d9ebfa) fixed !important;min-height:100vh} .backlink{background:linear-gradient(120deg,#f5d0e4,#d4e9f9)!important;border-radius:24px}</style><style>html{min-height:100%;background:radial-gradient(ellipse at 0% 0%,#f5cfe3,transparent 55%),radial-gradient(ellipse at 100% 10%,#c5ddf8,transparent 55%),linear-gradient(145deg,#f5e9f5,#e2d8f5);background-attachment:fixed}body{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:clamp(16px,4vw,48px)!important;box-shadow:0 12px 38px #51457512;color:#34334c!important;box-sizing:border-box} </style></head><body><a href="../../projects.html" style="display:block;margin:16px 0;color:#75699e">← 返回個人作品集</a><article class="page serif" id="41aa3e84-2819-8047-9432-e1e78353dd06"><header><h1 class="page-title" dir="auto">巷日 LANE DAYS｜品牌識別設計筆記</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 class="" dir="auto" id="41aa3e84-2819-80b2-ba70-c7569eb7346c">一、參賽標竿選擇｜為什麼選擇金點設計獎？</h2><h3 class="" dir="auto" id="41aa3e84-2819-801f-9bb6-f51f2ee11b78">1. 選擇的競賽</h3><p class="" dir="auto" id="41aa3e84-2819-803d-a7d4-dbfa324e9370"><strong>金點設計獎（Golden Pin Design Award）</strong></p><p class="" dir="auto" id="41aa3e84-2819-80be-9262-f5a6ce4f0d44">選擇金點設計獎作為這次品牌設計的參賽標竿，主要是因為它具有一定的設計專業性與指標性，能夠提供明確的設計評估方向。此外，金點設計獎接受尚未實際上市或執行的概念提案，讓學生可以從完整的設計構想出發，將自己的創意發展成具有實踐可能性的作品。</p><h3 class="" dir="auto" id="41aa3e84-2819-803e-881f-c5b999bec9e5">2. 選擇的參賽類別</h3><p class="" dir="auto" id="41aa3e84-2819-8037-91ea-def3701b0be2"><strong>傳達設計類（Communication Design）</strong></p><p class="" dir="auto" id="41aa3e84-2819-8097-860e-f33a4d7d863b">其中以「品牌識別（Brand Identity）」作為主要設計方向。</p><p class="" dir="auto" id="41aa3e84-2819-8053-806c-d51dd03aa52b">選擇品牌識別，而非單純的視覺系統，是因為「巷日 LANE DAYS」並不只是要製作一張木柵老街的宣傳海報，而是希望建立一個完整的地方文化探索品牌。</p><p class="" dir="auto" id="41aa3e84-2819-8020-aaf9-fae377487c93">因此，設計需要涵蓋品牌定位、Logo、標準色、字體、延伸圖形，以及海報、地圖、明信片等應用，讓不同媒介都能維持一致的品牌形象。</p><h3 class="" dir="auto" id="41aa3e84-2819-8016-93a5-d2cbbd66c401">3. 為什麼適合作為參賽標竿？</h3><p class="" dir="auto" id="41aa3e84-2819-80fb-bf6e-ee47b7a67a62">金點設計獎的評選方向包含：</p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8044-96c0-e5c7661bd0f0"><li style="list-style-type:disc"><strong>創新性：</strong> 是否具有獨特的創意與設計概念。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80af-89fc-ed7cb9dd1729"><li style="list-style-type:disc"><strong>美感及完整性：</strong> 視覺表現是否具有美感，整體設計是否完整且一致。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8010-a239-fe77cce5f313"><li style="list-style-type:disc"><strong>技術可行性及市場性：</strong> 設計是否具有實際執行的可能，以及應用與發展價值。</li></ul><p class="" dir="auto" id="41aa3e84-2819-80cd-afbd-deef080f28f9">這些評選方向可以作為「巷日 LANE DAYS」的設計檢核標準，而不只是追求 Logo 是否好看。</p><h3 class="" dir="auto" id="41aa3e84-2819-80f9-b1c4-dc3a5020d0f8">4. 如何將評選標準應用在自己的作品？</h3><table class="simple-table" dir="ltr" id="41aa3e84-2819-80d4-ad57-e4258a6c55f4"><thead class="simple-table-header"><tr dir="ltr" id="41aa3e84-2819-802a-96fd-ed67218193dd"><th class="simple-table-header-color simple-table-header" id="Q=W}">評選方向</th><th class="simple-table-header-color simple-table-header" id="md;[">巷日的設計目標</th></tr></thead><tbody><tr dir="ltr" id="41aa3e84-2819-8023-a51d-cfeddab64563"><td class="" id="Q=W}">創新性</td><td class="" id="md;[">將木柵傳統產業與建築特色轉化成抽象線條，避免使用常見的老街復古圖像</td></tr><tr dir="ltr" id="41aa3e84-2819-803f-a58a-fce77034cecb"><td class="" id="Q=W}">美感及完整性</td><td class="" id="md;[">建立一致的 Logo、色彩、字體及延伸圖形系統</td></tr><tr dir="ltr" id="41aa3e84-2819-80ba-8edd-cf573f9270c1"><td class="" id="Q=W}">技術可行性</td><td class="" id="md;[">確保 Logo 能應用在不同尺寸、印刷品及數位媒介</td></tr><tr dir="ltr" id="41aa3e84-2819-801f-82dd-eb335a4978f1"><td class="" id="Q=W}">市場性</td><td class="" id="md;[">思考品牌是否能延伸成地方文化導覽、地圖、明信片及其他文化體驗</td></tr></tbody></table><p class="" dir="auto" id="41aa3e84-2819-80e7-9836-ddf618e68d1d"><strong>選擇金點設計獎的核心原因：</strong> 希望透過具有專業評選標準的設計競賽，檢視自己的作品是否不只具有視覺美感，也具備完整的品牌概念、文化意義與實際應用價值。</p><hr dir="auto" id="41aa3e84-2819-80b9-bc8b-ee65aee9eb76"/><h2 class="" dir="auto" id="41aa3e84-2819-80e0-a894-e47a678c6b22">二、品牌基本定位</h2><h3 class="" dir="auto" id="41aa3e84-2819-80c3-827d-cc5c5c189c76">品牌名稱</h3><p class="" dir="auto" id="41aa3e84-2819-8038-8dbb-f9b4c537c605"><strong>巷日 LANE DAYS</strong></p><h3 class="" dir="auto" id="41aa3e84-2819-8017-9725-e5d5c6ad3d92">品牌核心概念</h3><p class="" dir="auto" id="41aa3e84-2819-8093-9f3f-e463d627837f">透過探索日常巷弄，重新看見木柵被忽略的地方記憶，從傳統店鋪、老街建築與生活產業，認識一個地方的文化與歷史。</p><h3 class="" dir="auto" id="41aa3e84-2819-802f-8fc1-c3f73a581631">品牌標語</h3><p class="" dir="auto" id="41aa3e84-2819-8032-abb0-e51b77923964">「從一條巷子，讀懂一座城市的日常。」</p><h3 class="" dir="auto" id="41aa3e84-2819-8017-8bca-ede9d411ff91">品牌設計方向</h3><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80e9-bf55-d876860af8dc"><li style="list-style-type:disc">以台北木柵老街作為地方文化主題。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8024-bbc9-caff1b9ff3b0"><li style="list-style-type:disc">結合傳統產業、老街建築與日常生活。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8083-b7fa-d7a7e9226dcc"><li style="list-style-type:disc">不單純使用復古風格，而是將地方文化轉化為當代視覺語言。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80df-8a58-d432417eac8c"><li style="list-style-type:disc">整體風格以簡約、藝術化、編輯設計感為主。</li></ul><hr dir="auto" id="41aa3e84-2819-808b-a1ff-db591ffd005d"/><h2 class="" dir="auto" id="41aa3e84-2819-8067-a096-f876755e5d05">三、木柵地方文化素材</h2><p class="" dir="auto" id="41aa3e84-2819-8085-9113-dd06656fbc11">以木柵老街的三大傳統產業作為主要視覺發想來源。</p><h3 class="" dir="auto" id="41aa3e84-2819-802d-bfa3-da80f704ad65">1. 漢餅｜金益香餅舖／金福記餅店</h3><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80cd-994a-efa9c49d85a4"><li style="list-style-type:disc">金益香創立於1921年，與木柵傳統糕餅文化有關。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80f0-9705-f0a7fe7c083d"><li style="list-style-type:disc">傳統糕餅應用於節慶、婚喪喜慶及廟會祭典。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-802e-8355-eeb7bae3f203"><li style="list-style-type:disc">可觀察餅皮、糕餅模具、傳統糕點的紋樣。</li></ul><p class="" dir="auto" id="41aa3e84-2819-80c3-b807-ced7f1d2964c"><strong>可轉化的視覺元素：</strong></p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-806e-be0d-d42cdd9d5441"><li style="list-style-type:disc">圓形餅體</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8076-9937-d1072887568a"><li style="list-style-type:disc">花形壓紋</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80f1-9d39-d5bbfd6a4f2e"><li style="list-style-type:disc">同心圓</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-803e-959d-f7fb5e559d56"><li style="list-style-type:disc">對稱幾何紋樣</li></ul><h3 class="" dir="auto" id="41aa3e84-2819-80f3-8dae-e8f51edfd601">2. 手工麵線｜劉協昌手工麵線廠</h3><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8013-9776-efcb8f9bb033"><li style="list-style-type:disc">木柵過去曾有「麵線窟」的稱號。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80c6-bb22-f88ffe2c5c98"><li style="list-style-type:disc">傳統製麵產業曾是當地重要的生活與經濟活動。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80ec-932c-f3b368407fb5"><li style="list-style-type:disc">麵線晾曬的過程具有鮮明的視覺特色。</li></ul><p class="" dir="auto" id="41aa3e84-2819-800b-b9b7-e18074470c40"><strong>可轉化的視覺元素：</strong></p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80eb-a86a-c53012762f00"><li style="list-style-type:disc">細長平行線</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80b5-8997-d5078e8137db"><li style="list-style-type:disc">垂直線條</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8046-b50c-c3386a1a4e4e"><li style="list-style-type:disc">交錯線條</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8027-83c8-fa2d15cd2f50"><li style="list-style-type:disc">延伸與流動的線條</li></ul><h3 class="" dir="auto" id="41aa3e84-2819-80e2-9d8c-c456595ff68e">3. 茶油｜山芳良油</h3><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-809d-812a-f0302daa146a"><li style="list-style-type:disc">前身為三芳製油廠，與木柵傳統製油產業有關。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8092-8be2-f642b83ac958"><li style="list-style-type:disc">茶籽、油品與傳統製油技術是重要的文化素材。</li></ul><p class="" dir="auto" id="41aa3e84-2819-8038-a650-d9cda8f3b96b"><strong>可轉化的視覺元素：</strong></p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-806b-96e0-da71be1c41ef"><li style="list-style-type:disc">茶籽橢圓形</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80f9-9694-e40531a726b3"><li style="list-style-type:disc">油滴</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80fb-839e-d74bc696341e"><li style="list-style-type:disc">流動弧線</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8004-bb30-de513db40f5c"><li style="list-style-type:disc">葉片與植物輪廓</li></ul><h3 class="" dir="auto" id="41aa3e84-2819-80fa-9110-c1d4302cb149">4. 老街建築｜文山公民會館</h3><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8067-a47c-dd0ef50bca41"><li style="list-style-type:disc">建築前身為1927年興建的日式宿舍。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-803a-9458-faf2b1f2110f"><li style="list-style-type:disc">建築具有菱形通風窗、木構造及窗台等特色。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8013-ae59-ed82f0d93c30"><li style="list-style-type:disc">2002年修復後轉為社區公共空間。</li></ul><p class="" dir="auto" id="41aa3e84-2819-80be-962d-fe0a70d49ded"><strong>可轉化的視覺元素：</strong></p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8034-8028-eef2816d4128"><li style="list-style-type:disc">菱形通風窗</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80f2-a370-c2ced3465507"><li style="list-style-type:disc">屋頂斜線</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-801a-a9ea-e9ba42acb395"><li style="list-style-type:disc">木窗框</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80a3-94dd-c027df070a22"><li style="list-style-type:disc">建築輪廓</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80cb-870d-f591dc00c3bd"><li style="list-style-type:disc">巷弄透視線</li></ul><hr dir="auto" id="41aa3e84-2819-8031-ac6c-dd2ef615cf4d"/><h2 class="" dir="auto" id="41aa3e84-2819-80e2-bec8-cd998ad14324">四、品牌色彩規劃</h2><p class="" dir="auto" id="41aa3e84-2819-80fd-8874-cf86ae730d22">色彩不以一般復古老街的印象為主，而是從木柵傳統產業的實際物件與色澤發展。</p><table class="simple-table" dir="ltr" id="41aa3e84-2819-8026-a9fd-d09c7994b58e"><thead class="simple-table-header"><tr dir="ltr" id="41aa3e84-2819-806c-8acc-e5fcd712689c"><th class="simple-table-header-color simple-table-header" id="Eu;l">色彩名稱</th><th class="simple-table-header-color simple-table-header" id="Y`Ly">色碼</th><th class="simple-table-header-color simple-table-header" id="UV\:">文化來源</th><th class="simple-table-header-color simple-table-header" id="~fVJ">設計用途</th></tr></thead><tbody><tr dir="ltr" id="41aa3e84-2819-801c-b73e-e850989d6364"><td class="" id="Eu;l">漢餅金棕</td><td class="" id="Y`Ly">#B77A42</td><td class="" id="UV\:">烘烤餅皮、糕餅</td><td class="" id="~fVJ">品牌主色</td></tr><tr dir="ltr" id="41aa3e84-2819-801a-bfb0-da2fa196bf04"><td class="" id="Eu;l">麵線米白</td><td class="" id="Y`Ly">#F0E8D6</td><td class="" id="UV\:">麵粉、晾曬麵線</td><td class="" id="~fVJ">大面積背景</td></tr><tr dir="ltr" id="41aa3e84-2819-806a-abed-caad64469d45"><td class="" id="Eu;l">茶油橄欖綠</td><td class="" id="Y`Ly">#85834F</td><td class="" id="UV\:">茶籽、苦茶油</td><td class="" id="~fVJ">輔助色</td></tr><tr dir="ltr" id="41aa3e84-2819-80cd-85e5-cf8d639e6e86"><td class="" id="Eu;l">茶籽金黃</td><td class="" id="Y`Ly">#C69A32</td><td class="" id="UV\:">茶籽油色澤</td><td class="" id="~fVJ">局部點綴</td></tr><tr dir="ltr" id="41aa3e84-2819-8034-986f-cefce5b8f603"><td class="" id="Eu;l">深墨褐</td><td class="" id="Y`Ly">#48443D</td><td class="" id="UV\:">傳統招牌、文字</td><td class="" id="~fVJ">文字與細節</td></tr></tbody></table><h3 class="" dir="auto" id="41aa3e84-2819-80aa-a7ce-c240a4e28b60">建議色彩比例</h3><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8084-b6d2-d4bcc9334f20"><li style="list-style-type:disc">麵線米白：40%</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-806c-a3fb-f6e56e7bbfbd"><li style="list-style-type:disc">漢餅金棕：35%</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8031-a0b5-efc958d60c51"><li style="list-style-type:disc">茶油橄欖綠：15%</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8006-b642-d14f8d782686"><li style="list-style-type:disc">茶籽金黃：5%</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80c9-8a46-e9ae6e31c69a"><li style="list-style-type:disc">深墨褐：5%</li></ul><p class="" dir="auto" id="41aa3e84-2819-808f-96cd-f6bde6e4772d">※ 色碼為初步設計提案，後續可依實際店鋪、產品與建築照片取樣調整。</p><hr dir="auto" id="41aa3e84-2819-809b-99b2-c501328a539f"/><h2 class="" dir="auto" id="41aa3e84-2819-80bf-960a-f055cd9f357f">五、Logo 圖形設計方向</h2><h3 class="" dir="auto" id="41aa3e84-2819-8052-be84-f24af7dc12b5">核心概念</h3><p class="" dir="auto" id="41aa3e84-2819-80c2-ad8c-d969ca070db2"><strong>一扇窗，串起一座城市的日常紋理。</strong></p><h3 class="" dir="auto" id="41aa3e84-2819-8025-ac17-c89be7f5da7b">主要圖形：菱形窗框</h3><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-802e-bab6-e57b51708d56"><li style="list-style-type:disc">以文山公民會館的菱形通風窗作為品牌核心識別。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8059-a334-f5ac5a28f724"><li style="list-style-type:disc">菱形輪廓需要明確，成為整個 Logo 的視覺重心。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80f2-8492-fdef8023d068"><li style="list-style-type:disc">可加入內外雙層線框，呈現建築窗格的層次。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80b5-a9d1-ccc25dd1021d"><li style="list-style-type:disc">中央放置「巷日」品牌名稱。</li></ul><h3 class="" dir="auto" id="41aa3e84-2819-806a-8fc9-d11b42065681">周圍線條元素</h3><p class="" dir="auto" id="41aa3e84-2819-8093-9461-de95bc709256">不將四種文化元素畫成獨立插圖，而是拆解成不同的線條語言，讓它們彼此交織。</p><table class="simple-table" dir="ltr" id="41aa3e84-2819-806f-814a-e1c0b5e88738"><thead class="simple-table-header"><tr dir="ltr" id="41aa3e84-2819-8091-b416-c605ec0c46e5"><th class="simple-table-header-color simple-table-header" id="aJ:K">文化元素</th><th class="simple-table-header-color simple-table-header" id="fM|S">抽象化方式</th></tr></thead><tbody><tr dir="ltr" id="41aa3e84-2819-80b2-8ad2-db0e0064a17d"><td class="" id="aJ:K">漢餅</td><td class="" id="fM|S">圓形、花形壓紋、同心弧線</td></tr><tr dir="ltr" id="41aa3e84-2819-8067-9789-c2cdba17cf88"><td class="" id="aJ:K">麵線</td><td class="" id="fM|S">平行細線、垂落線條、延伸線</td></tr><tr dir="ltr" id="41aa3e84-2819-80ea-a4a1-d84b97e1f5a4"><td class="" id="aJ:K">茶油</td><td class="" id="fM|S">油滴、橢圓、流動弧線</td></tr><tr dir="ltr" id="41aa3e84-2819-80fd-b0a0-f07c437ee4f3"><td class="" id="aJ:K">老街</td><td class="" id="fM|S">屋頂斜線、門框、街道透視線</td></tr><tr dir="ltr" id="41aa3e84-2819-80b8-8ebc-c0b9317066aa"><td class="" id="aJ:K">文山公民會館</td><td class="" id="fM|S">菱形通風窗、建築幾何結構</td></tr></tbody></table><h3 class="" dir="auto" id="41aa3e84-2819-80c8-8889-d7331aaae4eb">線條融合方式</h3><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8081-b190-cbb2a820d938"><li style="list-style-type:disc">麵線的平行線可以延伸成老街的透視線。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-805d-b837-d480be7a1916"><li style="list-style-type:disc">漢餅的圓形壓紋可以轉化為菱形窗框內部的幾何紋理。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8019-8c57-d2696770a929"><li style="list-style-type:disc">茶油的弧線可以穿過其他線條，增加流動感。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8077-9c76-c1db36939000"><li style="list-style-type:disc">老街屋頂的斜線可以延伸成 Logo 的外部輪廓。</li></ul><h3 class="" dir="auto" id="41aa3e84-2819-80f6-99cd-d63ab12dcdfa">整體構圖</h3><ol class="numbered-list" dir="auto" id="41aa3e84-2819-808a-b4dd-c83d16a0becd" start="1" type="1"><li>中央：菱形窗框與品牌名稱。</li></ol><ol class="numbered-list" dir="auto" id="41aa3e84-2819-80a8-83a0-ed9ea45a1e56" start="2" type="1"><li>兩側：由不同產業轉化而成的交織線條。</li></ol><ol class="numbered-list" dir="auto" id="41aa3e84-2819-80aa-85e4-e54601fe8256" start="3" type="1"><li>外圍：以老街建築輪廓形成整體視覺框架。</li></ol><h3 class="" dir="auto" id="41aa3e84-2819-80b2-9f93-fd3fe0c8483e">Logo 風格</h3><p class="" dir="auto" id="41aa3e84-2819-8081-8655-c45a9e7f51ac"><strong>Organic Geometric Line Art｜有機幾何線描</strong></p><p class="" dir="auto" id="41aa3e84-2819-8093-9ae5-fdaac0cbfbc3">設計特徵：</p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8011-85b7-d1477f970d39"><li style="list-style-type:disc">線條有粗細變化。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80f6-b2e2-dcaafbd9f975"><li style="list-style-type:disc">幾何結構與自然弧線並存。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80e0-a800-f318513ed6e4"><li style="list-style-type:disc">不完全對稱，保留自然流動感。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-805a-a909-f3a806093588"><li style="list-style-type:disc">減少過度裝飾，避免縮小後失去辨識度。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8019-b808-e04f402fc87a"><li style="list-style-type:disc">讓觀者第一眼看到完整圖形，第二眼才發現隱藏的地方文化元素。</li></ul><hr dir="auto" id="41aa3e84-2819-803d-bfb0-d54b9fdf6886"/><h2 class="" dir="auto" id="41aa3e84-2819-80d1-ac71-c6e1731cacb0">六、目前 Logo 的修改重點</h2><h3 class="" dir="auto" id="41aa3e84-2819-805f-8ec6-f4a5028f27bc">已確立的方向</h3><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-800b-ba1e-c637cdd45b7b"><li style="list-style-type:disc">中央菱形窗框作為最重要的識別。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-802e-a86b-f510f8b22224"><li style="list-style-type:disc">四種文化元素融入同一組線條。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8023-969f-ddc26484e35f"><li style="list-style-type:disc">以漢餅金棕、麵線米白及茶油橄欖綠為主要色彩。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80b1-b1fe-dcf0e3361c3a"><li style="list-style-type:disc">使用當代、簡約、藝術化的線描風格。</li></ul><h3 class="" dir="auto" id="41aa3e84-2819-8010-946a-eea8ad844136">下一步需要調整</h3><ol class="numbered-list" dir="auto" id="41aa3e84-2819-80ed-b240-f51eac5b1454" start="1" type="1"><li>簡化花朵、葉片及建築窗格，減少裝飾細節。</li></ol><ol class="numbered-list" dir="auto" id="41aa3e84-2819-80cb-85e5-edcc2340e22a" start="2" type="1"><li>依照文山公民會館實際通風窗照片，修正中央菱形結構。</li></ol><ol class="numbered-list" dir="auto" id="41aa3e84-2819-80ad-b818-e0d09eae5513" start="3" type="1"><li>統一各元素的線條粗細與風格。</li></ol><ol class="numbered-list" dir="auto" id="41aa3e84-2819-8049-bc66-f801ef4fb777" start="4" type="1"><li>減少過多獨立圖案，讓不同線條自然銜接。</li></ol><ol class="numbered-list" dir="auto" id="41aa3e84-2819-8005-912f-e2e382fa794f" start="5" type="1"><li>測試黑白版、縮小版及單獨圖形版，確保 Logo 的辨識度。</li></ol><hr dir="auto" id="41aa3e84-2819-80c3-94c3-df533d3e3127"/><h2 class="" dir="auto" id="41aa3e84-2819-8028-a27b-e99882e45600">七、圖卡重點整理</h2><h3 class="" dir="auto" id="41aa3e84-2819-80ba-87cd-ecad36a493c5">圖卡 1｜參賽標竿選擇</h3><p class="" dir="auto" id="41aa3e84-2819-800c-827b-e50ccacb122a"><strong>標題：為什麼選擇金點設計獎？</strong></p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8097-ba2d-fbdd8f385bb5"><li style="list-style-type:disc">具有專業的設計評選標準。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-807a-abdd-d96416f427f3"><li style="list-style-type:disc">接受概念提案，適合學生發展尚未實際執行的設計構想。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80b9-b3b5-db1c738982e1"><li style="list-style-type:disc">透過創新性、美感及完整性、技術可行性與市場性檢視作品。</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8081-bb74-fd7920f740ce"><li style="list-style-type:disc">以品牌識別作為參賽方向，建立完整的地方文化品牌。</li></ul><p class="" dir="auto" id="41aa3e84-2819-8088-8f9b-ce4d5006f180">視覺：金點設計獎名稱、傳達設計類別、品牌識別關鍵字。</p><h3 class="" dir="auto" id="41aa3e84-2819-8007-9374-dc43fbcbac86">圖卡 2｜品牌概念</h3><p class="" dir="auto" id="41aa3e84-2819-805c-835b-f8152722f1dd"><strong>標題：巷日 LANE DAYS</strong></p><p class="" dir="auto" id="41aa3e84-2819-80c3-955b-ccbc53731d7c">主標語：從一條巷子，讀懂一座城市的日常。</p><p class="" dir="auto" id="41aa3e84-2819-80bd-874a-f6acd7fe0be5">重點：</p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80a9-9699-e22da7db4bd6"><li style="list-style-type:disc">探索木柵日常巷弄</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8088-9f06-ef3f9882583e"><li style="list-style-type:disc">重新發現地方文化</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80fa-b3f2-e07a536e4757"><li style="list-style-type:disc">保存傳統產業與街區記憶</li></ul><p class="" dir="auto" id="41aa3e84-2819-80c6-841a-d5af3229c0c7">視覺：中央菱形窗框、巷弄線條、品牌名稱。</p><h3 class="" dir="auto" id="41aa3e84-2819-80ea-a520-fed720e4a0b6">圖卡 3｜木柵的傳統產業</h3><p class="" dir="auto" id="41aa3e84-2819-80d6-9d98-cf9c2a7bdbe8"><strong>標題：一座老街，三種生活記憶</strong></p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80ea-8d29-d5c2cdc2b5d9"><li style="list-style-type:disc">漢餅：節慶與人情</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80d3-832b-e1a02469e53f"><li style="list-style-type:disc">麵線：手工與時間</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-807f-bc06-d437f3db2f1e"><li style="list-style-type:disc">茶油：土地與傳統技術</li></ul><p class="" dir="auto" id="41aa3e84-2819-80dd-b0e2-ecda28a642f0">視覺：三種產業的實際照片與抽象線條圖案。</p><h3 class="" dir="auto" id="41aa3e84-2819-8012-8fe6-f5b9a49ab198">圖卡 4｜品牌色彩</h3><p class="" dir="auto" id="41aa3e84-2819-80eb-9ab9-cbaee5886043"><strong>標題：從地方產業提取色彩</strong></p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8031-b4cb-cd5ff609ab2f"><li style="list-style-type:disc">漢餅金棕：溫暖、手作</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80fc-98c1-f0dbad81791c"><li style="list-style-type:disc">麵線米白：純粹、細緻</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-802f-abde-c2c6dcd0baf6"><li style="list-style-type:disc">茶油橄欖綠：自然、土地</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80f7-8a44-da7ab857d533"><li style="list-style-type:disc">茶籽金黃：成熟、傳統</li></ul><p class="" dir="auto" id="41aa3e84-2819-80af-8722-d206e3b2b3fb">視覺：色票排列搭配實際物件照片。</p><h3 class="" dir="auto" id="41aa3e84-2819-80e9-ab1a-c438fdc86f5e">圖卡 5｜Logo 設計概念</h3><p class="" dir="auto" id="41aa3e84-2819-8088-ab80-c1b1509cc0d4"><strong>標題：一扇窗，看見木柵的日常</strong></p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-800f-b985-e0b854772ac2"><li style="list-style-type:disc">菱形窗框：文山公民會館的建築特色</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80bd-b787-df29f26e56e7"><li style="list-style-type:disc">圓形紋理：漢餅的糕模壓紋</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80bc-88d3-c7a2cee17bb2"><li style="list-style-type:disc">平行線條：手工麵線</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8026-8425-ea78da741fe2"><li style="list-style-type:disc">流動弧線：茶油</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-80c1-ad4c-ca394c4e2283"><li style="list-style-type:disc">建築斜線：木柵老街</li></ul><p class="" dir="auto" id="41aa3e84-2819-8012-aa8a-c77e19927744">視覺：Logo 主圖與元素拆解圖。</p><h3 class="" dir="auto" id="41aa3e84-2819-80c3-ab96-e0551911135a">圖卡 6｜視覺識別風格</h3><p class="" dir="auto" id="41aa3e84-2819-80a4-a1ca-f59e1f8c787a"><strong>標題：讓地方文化成為視覺語言</strong></p><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8051-b392-c08fe5ad1e1c"><li style="list-style-type:disc">有機幾何線描</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8007-93d9-fba2c03bd55b"><li style="list-style-type:disc">線條交織與延伸</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8097-9138-d7574d7d99b6"><li style="list-style-type:disc">幾何結構搭配自然曲線</li></ul><ul class="bulleted-list" dir="auto" id="41aa3e84-2819-8050-be95-c48f6a500fcf"><li style="list-style-type:disc">當代地方文化編輯設計</li></ul><p class="" dir="auto" id="41aa3e84-2819-806a-aaf1-f22bbe5682d0">視覺：Logo、線條細節、色彩應用及字體搭配。</p><hr dir="auto" id="41aa3e84-2819-809f-8cbd-c91e4b2196ba"/><h2 class="" dir="auto" id="41aa3e84-2819-80f7-8828-f296632b576a">八、心得</h2><p class="" dir="auto" id="41aa3e84-2819-807a-b229-dc463b593e39">這次在設計「巷日 LANE DAYS」的品牌識別時，我希望它不只是以木柵老街的建築作為視覺主題，而是能進一步結合當地的傳統產業與地方建築，將日常生活中容易被忽略的文化元素轉化為具有辨識度的品牌符號。因此，我選擇文山公民會館的菱形通風窗作為主要識別，並將漢餅、麵線、茶油及老街建築的形態拆解成不同線條，透過交織、延伸與融合，嘗試創造出具有木柵地方特色的抽象圖形。我希望藉由這些視覺元素，讓地方記憶不只是被記錄下來，也能透過設計重新被看見。</p><p class="" dir="auto" id="41aa3e84-2819-80a3-9c7b-fc13cf2d6290">不過，目前的 Logo 設計仍然有許多可以調整的地方。我認為現階段的圖形稍微過於繁複，部分元素也還不夠精簡，因此接下來希望能減少不必要的裝飾，讓整體視覺更加乾淨、俐落，同時保留最重要的地方特色。除此之外，這次使用 AI 輔助發想與修改，也讓我發現它在設計過程中的限制。雖然 AI 能快速提供不同的構圖與視覺靈感，但當我要求它修改某個細節時，有時卻會連帶改變原本已經覺得不錯的部分，導致修改後的成果不一定比原先理想。因此，我認為 AI 比較適合作為前期發想與尋找靈感的工具，能協助我拓展設計方向，卻很難完全按照自己的想法完成每個細節。最後仍需要透過自己的觀察、判斷與繪製，才能真正掌握 Logo 的樣式與整體質感。接下來我也會持續修改圖形，讓設計更符合自己期待的簡約風格。</p><h2 class="" dir="auto" id="41aa3e84-2819-8056-9ff2-f1e7f8087dca">AI對話連結：</h2><p class="" dir="auto" id="41aa3e84-2819-80c0-80a5-d2cee1ad874d"><a href="https://chatgpt.com/share/6afb2365-a4a8-83ee-bb81-d6e80584fff8">https://chatgpt.com/share/6afb2365-a4a8-83ee-bb81-d6e80584fff8</a></p><p class="" dir="auto" id="41aa3e84-2819-8037-b2b1-ccdd85c394e3">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
